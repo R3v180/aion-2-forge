@@ -246,7 +246,14 @@ function cabecera(activa) {
       montarCampana();
     } else {
       var volver = SIN_SESION_LOCAL ? "/" + paginaActual() + location.search : location.pathname + location.search;
-      z.innerHTML = '<a class="boton chico oro" href="' + (SIN_SESION_LOCAL ? WEB_PRINCIPAL + "/" : "") + "entrar.html?volver=" + encodeURIComponent(volver) + '">' + esc(t("nav.entrar")) + "</a>";
+      var hrefEntrar = (SIN_SESION_LOCAL ? WEB_PRINCIPAL + "/" : "") + "entrar.html";
+      z.innerHTML = '<a class="boton chico oro" rel="nofollow" href="' + hrefEntrar + '">' + esc(t("nav.entrar")) + "</a>";
+      var btnEntrar = z.querySelector("a");
+      if (btnEntrar) btnEntrar.addEventListener("click", function (ev) {
+        if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+        ev.preventDefault();
+        location.href = hrefEntrar + "?volver=" + encodeURIComponent(volver);
+      });
     }
     z.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", cerrarMenuMovil); });
     return u;

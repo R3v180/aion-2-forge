@@ -166,7 +166,7 @@
           botones += '<a class="boton" id="cta-discord" hidden target="_blank" rel="noopener">' + esc(t("inicio.cta_discord")) + "</a>" +
             '<a class="enlace" href="#herramientas">' + esc(t("inicio.cta_herramientas")) + "</a>";
         } else if (s.id === "espia") {
-          botones += '<a class="boton" href="nueva-build.html">' + esc(t("inicio.crear")) + "</a>";
+          botones += '<a class="boton" rel="nofollow" href="nueva-build.html">' + esc(t("inicio.crear")) + "</a>";
         }
         var copy = s.modo === "banner"
           ? '<div class="heroe-copy solo-cta"><div class="botones">' + botones + "</div></div>"

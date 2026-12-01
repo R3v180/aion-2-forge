@@ -24,13 +24,7 @@ Allow: /chat.html
 Allow: /legal.html
 Allow: /faq.html
 
-Disallow: /entrar.html
-Disallow: /mis-builds.html
-Disallow: /nueva-build.html
-Disallow: /panel.html
-Disallow: /panel-super.html
 Disallow: /certero.html
 Disallow: /api/
 
 Sitemap: https://aion-2-forge.onrender.com/sitemap.xml
-Sitemap: https://r3v180.github.io/aion-2-forge/sitemapgithub.xml

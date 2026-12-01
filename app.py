@@ -3138,11 +3138,11 @@ def mascota_html_seo():
     return app.response_class(html, mimetype="text/html; charset=utf-8")
 
 
-def _intro_html(html, titulo, descripcion, lang):
+def _intro_html(html, titulo, descripcion, lang, extra=""):
     intro = (
         f'<section class="cabeza-seccion" data-ficha-ssr lang="{lang}">'
         f'<h1>{html_lib.escape(titulo)}</h1>'
-        f'<p class="suave">{html_lib.escape(descripcion)}</p></section>'
+        f'<p class="suave">{html_lib.escape(descripcion)}</p>{extra}</section>'
     )
     return re.sub(
         r'(<main id="main">).*?(</main>)',
@@ -3175,6 +3175,7 @@ def build_html_seo():
     server = request.args.get("server")
     pj = request.args.get("pj")
     bid = request.args.get("id")
+    extra_ssr = ""
     if cid and server:
         try:
             sid = int(server)
@@ -3183,7 +3184,7 @@ def build_html_seo():
         if not juego.CID_RE.fullmatch(cid) or not 0 < sid <= 999999:
             abort(404)
         fila = db.uno(
-            """SELECT character_id, server_id, nombre, servidor, clase, poder, nivel_objeto
+            """SELECT character_id, server_id, region, nombre, servidor, clase, raza, nivel, poder, nivel_objeto
                FROM ranking_pj WHERE character_id = %s AND server_id = %s""",
             (cid, sid),
         )
@@ -3208,14 +3209,34 @@ def build_html_seo():
         can = seo.url_pagina("build.html", lang, cid=cid, server=sid)
         html = seo.inyectar_head(
             html, titulo=titulo, descripcion=desc, keywords=keys, canonical=can, lang=lang,
-            json_ld=seo.json_ld_jugador(fila, can, lang),
+            langs=("es", "en"), json_ld=seo.json_ld_jugador(fila, can, lang),
         )
+        datos_dl = []
+        for eti, val in (
+            ("Clase", seo.clase_nom(fila.get("clase"), lang)),
+            ("Servidor", fila.get("servidor")),
+            ("Región", (fila.get("region") or "").upper()),
+            ("Nivel", fila.get("nivel")),
+            ("Poder", fila.get("poder")),
+            ("iLvl", fila.get("nivel_objeto")),
+            ("Top", ", ".join(puestos[:4])),
+        ):
+            if val not in (None, ""):
+                datos_dl.append(f"<dt>{html_lib.escape(eti)}</dt><dd>{html_lib.escape(str(val))}</dd>")
+        clase_slug = fila.get("clase") or ""
+        enlaces_rel = (
+            f'<p><a href="espia.html?lang={lang}">Espía Builds</a> · '
+            f'<a href="tops.html?lang={lang}">Tops</a>'
+            + (f' · <a href="clase.html?c={html_lib.escape(clase_slug)}&lang={lang}">{html_lib.escape(seo.clase_nom(clase_slug, lang))}</a>' if clase_slug in seo.CLASE_ES else "")
+            + "</p>"
+        )
+        extra_ssr = (f"<dl>{''.join(datos_dl)}</dl>" if datos_dl else "") + enlaces_rel
     elif pj:
         return _build_sin_indexar(html, lang)
     else:
         bid = _id_html(bid)
         fila = db.uno(
-            """SELECT b.id, b.usuario_id, b.nombre, b.clase, b.fuente, b.publica, u.usuario AS autor
+            """SELECT b.id, b.usuario_id, b.nombre, b.clase, b.modo, b.descripcion, b.fuente, b.publica, u.usuario AS autor
                FROM builds b JOIN usuarios u ON u.id = b.usuario_id
                WHERE b.id = %s""",
             (bid,),
@@ -3228,8 +3249,21 @@ def build_html_seo():
         can = seo.url_pagina("build.html", lang, id=bid)
         html = seo.inyectar_head(
             html, titulo=titulo, descripcion=desc, keywords=keys, canonical=can, lang=lang,
+            langs=("es", "en"),
         )
-    html = _intro_html(html, fila["nombre"], desc, lang)
+        datos_dl = []
+        for eti, val in (
+            ("Clase", seo.clase_nom(fila.get("clase"), lang)),
+            ("Modo", (fila.get("modo") or "").upper()),
+            ("Autor", fila.get("autor")),
+        ):
+            if val:
+                datos_dl.append(f"<dt>{html_lib.escape(eti)}</dt><dd>{html_lib.escape(str(val))}</dd>")
+        desc_b = (fila.get("descripcion") or "").strip()
+        extra_ssr = (f"<dl>{''.join(datos_dl)}</dl>" if datos_dl else "") + (
+            f"<p>{html_lib.escape(desc_b[:500])}</p>" if desc_b else ""
+        )
+    html = _intro_html(html, fila["nombre"], desc, lang, extra_ssr)
     return app.response_class(html, mimetype="text/html; charset=utf-8")
 
 
@@ -3277,18 +3311,18 @@ def noticia_html_seo():
     fila = db.uno("SELECT * FROM noticias WHERE id = %s", (nid,))
     if not fila:
         abort(404)
-    lang = _lang_req()
-    lang_n = fila["idioma"] if fila.get("idioma") in ("es", "en") else lang
-    if not request.args.get("lang"):
-        lang = lang_n
-    titulo, desc, keys = seo.meta_noticia(fila, lang)
+    lang_n = fila["idioma"] if fila.get("idioma") in ("es", "en") else "es"
+    titulo, desc, keys = seo.meta_noticia(fila, lang_n)
     desc = html_lib.unescape(re.sub(r"<[^>]+>", " ", desc))
-    can = seo.url_pagina("noticia.html", lang, id=nid)
+    can = seo.url_pagina("noticia.html", lang_n, id=nid)
+    cuerpo = html_lib.unescape(re.sub(r"<[^>]+>", " ", fila.get("contenido") or fila.get("resumen") or ""))
+    cuerpo = re.sub(r"\s+", " ", cuerpo).strip()
+    extra = f"<p>{html_lib.escape(cuerpo[:2400])}</p>" if cuerpo and cuerpo != desc else ""
     html = seo.inyectar_head(
         _leer_html("noticia.html"), titulo=titulo, descripcion=desc, keywords=keys,
-        canonical=can, lang=lang, json_ld=seo.json_ld_noticia(fila, can, lang),
+        canonical=can, lang=lang_n, langs=(lang_n,), json_ld=seo.json_ld_noticia(fila, can, lang_n),
     )
-    html = _intro_html(html, fila["titulo"], desc, lang_n)
+    html = _intro_html(html, fila["titulo"], desc, lang_n, extra)
     return app.response_class(html, mimetype="text/html; charset=utf-8")
 
 
@@ -3299,42 +3333,362 @@ def _guias_por_slug():
     return {guia["slug"]: guia for guia in guias}
 
 
+def _leer_js_json(ruta):
+    raw = ruta.read_text(encoding="utf-8")
+    return json.loads(raw.partition("=")[2].strip().removesuffix(";"))
+
+
+@lru_cache(maxsize=64)
+def _guia_detalle(slug):
+    if slug not in _guias_por_slug():
+        return None
+    ruta = RAIZ / "data" / "guias" / f"{slug}.js"
+    return _leer_js_json(ruta) if ruta.is_file() else None
+
+
+@lru_cache(maxsize=16)
+def _catalogo_clase(clase):
+    if clase not in seo.CLASE_ES:
+        return None
+    ruta = RAIZ / "data" / "catalogo" / f"{clase}.json"
+    return json.loads(ruta.read_text(encoding="utf-8")) if ruta.is_file() else None
+
+
+@lru_cache(maxsize=16)
+def _build_referencia(clase):
+    if clase not in seo.CLASE_ES:
+        return None
+    ruta = RAIZ / "data" / "builds" / f"{clase}.js"
+    return _leer_js_json(ruta) if ruta.is_file() else None
+
+
+def _render_bloques_guia(bloques):
+    partes = []
+    for b in bloques or []:
+        if not isinstance(b, dict):
+            continue
+        if b.get("titulo"):
+            partes.append(f"<h2>{html_lib.escape(str(b['titulo']).replace('**', ''))}</h2>")
+        tipo = b.get("tipo")
+        if tipo in ("lista", "pasos") and b.get("items"):
+            tag = "ol" if tipo == "pasos" else "ul"
+            items = "".join(f"<li>{html_lib.escape(str(it).replace('**', ''))}</li>" for it in b["items"])
+            partes.append(f"<{tag}>{items}</{tag}>")
+        elif tipo == "tabla" and b.get("filas"):
+            cols = "".join(f"<th>{html_lib.escape(str(c))}</th>" for c in (b.get("columnas") or []))
+            rows = "".join(
+                "<tr>" + "".join(f"<td>{html_lib.escape(str(cel).replace('**', ''))}</td>" for cel in fila) + "</tr>"
+                for fila in b["filas"]
+            )
+            partes.append(f"<table><thead><tr>{cols}</tr></thead><tbody>{rows}</tbody></table>")
+        elif b.get("texto"):
+            partes.append(f"<p>{html_lib.escape(str(b['texto']).replace('**', ''))}</p>")
+    return "".join(partes)
+
+
 @app.get("/guia.html")
 def guia_html_seo():
     slug = request.args.get("g", "")
     guia = _guias_por_slug().get(slug)
     if not guia:
         abort(404)
-    lang = _lang_req()
     titulo = guia["titulo"].replace("**", "")
     desc = guia["resumen"].replace("**", "")
+    detalle = _guia_detalle(slug) or {}
+    cuerpo = _render_bloques_guia(detalle.get("bloques"))
     html = seo.inyectar_head(
         _leer_html("guia.html"), titulo=f"{titulo} · Aion 2 Forge", descripcion=desc,
-        canonical=seo.url_pagina("guia.html", lang, g=slug), lang=lang,
+        canonical=seo.url_pagina("guia.html", "es", g=slug), lang="es", langs=("es",),
     )
-    html = _intro_html(html, titulo, desc, "es")
+    html = _intro_html(html, titulo, desc, "es", cuerpo)
     return app.response_class(html, mimetype="text/html; charset=utf-8")
 
 
 @app.get("/tema.html")
 def tema_html_seo():
     tid = _id_html(request.args.get("id"))
-    fila = db.uno(
-        """SELECT t.titulo, (SELECT left(m.texto, 320) FROM mensajes m
-                           WHERE m.tema_id = t.id AND NOT m.oculto ORDER BY m.id LIMIT 1) AS extracto
-           FROM temas t WHERE t.id = %s AND NOT t.oculto""",
-        (tid,),
-    )
+    fila = db.uno("SELECT id, titulo FROM temas WHERE id = %s AND NOT oculto", (tid,))
     if not fila:
         abort(404)
-    lang = _lang_req()
-    desc = " ".join((fila["extracto"] or "").split())
+    msgs = db.todos(
+        """SELECT m.texto, u.usuario FROM mensajes m
+           JOIN usuarios u ON u.id = m.usuario_id
+           WHERE m.tema_id = %s AND NOT m.oculto
+           ORDER BY m.id LIMIT 10""",
+        (tid,),
+    ) or []
+    primero = " ".join(((msgs[0]["texto"] if msgs else "") or "").split())
+    desc = primero[:320] or fila["titulo"]
+    cuerpo = "".join(
+        f"<article><p><b>{html_lib.escape(m['usuario'])}</b>: {html_lib.escape(' '.join((m['texto'] or '').split())[:1000])}</p></article>"
+        for m in msgs
+    )
     html = seo.inyectar_head(
         _leer_html("tema.html"), titulo=f'{fila["titulo"]} · Aion 2 Forge', descripcion=desc,
-        canonical=seo.url_pagina("tema.html", lang, id=tid), lang=lang,
+        canonical=seo.url_pagina("tema.html", "es", id=tid), lang="es", langs=("es",),
     )
-    html = _intro_html(html, fila["titulo"], desc, lang)
+    html = _intro_html(html, fila["titulo"], desc, "es", cuerpo)
     return app.response_class(html, mimetype="text/html; charset=utf-8")
+
+
+HERRAMIENTAS_IDS = ("mejora", "craft", "odds", "drops", "potential", "stats", "pantheon", "arcana")
+LEGAL_SECS = ("aviso", "privacidad", "cookies")
+MAPA_Q_PERMITIDAS = {"rubí", "ruby", "odyle", "zaif"}
+
+
+def _ssr_pagina_publica(pagina, html, lang):
+    pack = _pack_ui(lang)
+    if pagina in ("campo", "datos", "espia", "nota"):
+        return seo.inyectar_head(
+            _rellenar_data_t(html, lang),
+            titulo=pack.get(f"seo.{pagina}.title"),
+            descripcion=pack.get(f"seo.{pagina}.desc"),
+            canonical=seo.url_pagina(f"{pagina}.html", lang),
+            lang=lang,
+        )
+    if pagina == "herramientas":
+        items = "".join(
+            f'<li><a href="herramienta.html?t={tid}&lang={lang}"><b>{html_lib.escape(pack.get(f"ht.{tid}.titulo", tid))}</b></a> — '
+            f'{html_lib.escape(pack.get(f"ht.{tid}.card", ""))}</li>'
+            for tid in HERRAMIENTAS_IDS
+        )
+        extra = f'<p class="suave">{html_lib.escape(pack.get("ht.hub_nota", ""))}</p><ul>{items}</ul>'
+        html = _intro_html(html, pack.get("ht.hub_titulo", "Herramientas"), pack.get("ht.hub_sub", ""), lang, extra)
+        return seo.inyectar_head(
+            html,
+            titulo=f'{pack.get("ht.hub_title", "Herramientas AION 2")} · Aion 2 Forge',
+            descripcion=pack.get("ht.hub_desc", ""),
+            canonical=seo.url_pagina("herramientas.html", lang),
+            lang=lang,
+        )
+    if pagina == "herramienta":
+        tid = (request.args.get("t") or "").strip().lower()
+        if not tid:
+            return redirect(f"/herramientas.html?lang={lang}")
+        if tid not in HERRAMIENTAS_IDS:
+            abort(404)
+        titulo_ht = pack.get(f"ht.{tid}.titulo", tid)
+        sub_ht = pack.get(f"ht.{tid}.sub", "")
+        desc_ht = pack.get(f"ht.{tid}.desc") or sub_ht
+        extra = f'<p><a href="herramientas.html?lang={lang}">{html_lib.escape(pack.get("ht.volver", ""))}</a></p>'
+        html = _intro_html(html, titulo_ht, sub_ht or desc_ht, lang, extra)
+        return seo.inyectar_head(
+            html,
+            titulo=f"{titulo_ht} · Aion 2 Forge",
+            descripcion=desc_ht,
+            keywords=pack.get(f"ht.{tid}.kw"),
+            canonical=seo.url_pagina("herramienta.html", lang, t=tid),
+            lang=lang,
+        )
+    if pagina == "clases":
+        html = _rellenar_data_t(html, lang)
+        tarjetas = "".join(
+            f'<a class="tarjeta-clase grande" href="clase.html?c={cid}&lang={lang}"><b>{html_lib.escape(seo.clase_nom(cid, lang))}</b></a>'
+            for cid in sorted(seo.CLASE_ES)
+        )
+        html = re.sub(
+            r'<div class="vacio-lista"[^>]*>.*?</div>',
+            tarjetas,
+            html,
+            count=1,
+            flags=re.S,
+        )
+        return seo.inyectar_head(
+            html,
+            titulo=f'{pack.get("clases.titulo", "Clases")} · AION 2 · Aion 2 Forge',
+            descripcion=pack.get("clases.sub", ""),
+            canonical=seo.url_pagina("clases.html", lang),
+            lang=lang,
+        )
+    if pagina == "clase":
+        cid = (request.args.get("c") or "").strip().lower()
+        if not cid:
+            return redirect(f"/clases.html?lang={lang}")
+        if cid not in seo.CLASE_ES:
+            abort(404)
+        cat = _catalogo_clase(cid) or {}
+        habs = cat.get("habilidades") or []
+        l_txt = "es" if lang == "es" else "en"
+        items = "".join(
+            f"<li><b>{html_lib.escape((h.get('nombre') or {}).get(l_txt) or (h.get('nombre') or {}).get('es') or '')}</b></li>"
+            for h in habs[:40]
+        )
+        cnom = seo.clase_nom(cid, lang)
+        enlaces = (
+            f'<p><a href="referencia.html?c={cid}&lang=es">{html_lib.escape(pack.get("clase.guia_ref", "Guía de referencia"))}</a> · '
+            f'<a href="builds.html?clase={cid}&lang={lang}">{html_lib.escape(pack.get("clase.builds", "Builds"))}</a></p>'
+        )
+        html = _intro_html(html, cnom, pack.get("clases.sub", ""), lang, f"{enlaces}<ul>{items}</ul>")
+        return seo.inyectar_head(
+            html,
+            titulo=f"{cnom} · AION 2 · Aion 2 Forge",
+            descripcion=f"{cnom} AION 2: {len(habs)} habilidades, builds y referencia. Aion 2 Forge.",
+            canonical=seo.url_pagina("clase.html", lang, c=cid),
+            lang=lang,
+        )
+    if pagina == "referencia":
+        cid = (request.args.get("c") or "").strip().lower()
+        if not cid:
+            return redirect("/clases.html?lang=es")
+        ref = _build_referencia(cid)
+        if not ref:
+            abort(404)
+        textos = ref.get("textos") or {}
+        resumen = str(textos.get("resumen") or "").replace("**", "")
+        habs = "".join(f"<li>{html_lib.escape(h.get('nombre') or '')}</li>" for h in (ref.get("habilidades") or [])[:30])
+        pros = "".join(f"<li>{html_lib.escape(str(x).replace('**', ''))}</li>" for x in (textos.get("pros") or []))
+        extra = (f"<ul>{pros}</ul>" if pros else "") + (f"<ul>{habs}</ul>" if habs else "")
+        titulo_ref = f"Build PvE de {ref.get('nombre') or cid}"
+        html = _intro_html(html, titulo_ref, resumen, "es", extra)
+        return seo.inyectar_head(
+            html,
+            titulo=f"{titulo_ref} · Aion 2 Forge",
+            descripcion=resumen[:300] or f"Guía de referencia {cid} AION 2",
+            canonical=seo.url_pagina("referencia.html", "es", c=cid),
+            lang="es",
+            langs=("es",),
+        )
+    if pagina == "builds":
+        html = _rellenar_data_t(html, lang)
+        try:
+            filas = db.todos("SELECT id, nombre, clase FROM builds WHERE publica ORDER BY actualizado DESC LIMIT 20") or []
+        except Exception:  # noqa: BLE001
+            filas = []
+        if filas:
+            enlaces = "".join(
+                f'<a class="tarjeta" href="build.html?id={int(f["id"])}&lang={lang}"><b>{html_lib.escape(f["nombre"])}</b>'
+                f'<small>{html_lib.escape(seo.clase_nom(f["clase"], lang))}</small></a>'
+                for f in filas
+            )
+            html = re.sub(
+                r'<div class="vacio-lista" data-t="comun\.cargando">.*?</div>',
+                enlaces,
+                html,
+                count=1,
+                flags=re.S,
+            )
+        return seo.inyectar_head(
+            html,
+            titulo=f'{pack.get("builds.titulo", "Builds")} · Aion 2 Forge',
+            descripcion=pack.get("builds.subtitulo", ""),
+            canonical=seo.url_pagina("builds.html", lang),
+            lang=lang,
+        )
+    if pagina == "guias":
+        items = "".join(
+            f'<li><a href="guia.html?g={html_lib.escape(g["slug"])}&lang=es"><b>{html_lib.escape(g["titulo"].replace("**", ""))}</b></a> — '
+            f'{html_lib.escape(g["resumen"].replace("**", ""))}</li>'
+            for g in _guias_por_slug().values()
+        )
+        html = _intro_html(html, pack.get("nav.guias", "Guías"), pack.get("guias.sub", ""), lang, f"<ul>{items}</ul>")
+        return seo.inyectar_head(
+            html,
+            titulo=f'{pack.get("nav.guias", "Guías")} AION 2 · Aion 2 Forge',
+            descripcion=pack.get("guias.sub", ""),
+            canonical=seo.url_pagina("guias.html", lang),
+            lang=lang,
+        )
+    if pagina == "noticias":
+        try:
+            filas = db.todos("SELECT id, titulo, resumen, idioma FROM noticias ORDER BY publicado DESC NULLS LAST LIMIT 20") or []
+        except Exception:  # noqa: BLE001
+            filas = []
+        items = "".join(
+            f'<li><a href="noticia.html?id={html_lib.escape(str(f["id"]))}&lang={html_lib.escape(f["idioma"] if f.get("idioma") in ("es", "en") else "es")}">'
+            f'<b>{html_lib.escape(f["titulo"])}</b></a></li>'
+            for f in filas
+        )
+        html = _intro_html(html, pack.get("noticias.titulo", "Noticias"), pack.get("noticias.sub", ""), lang, f"<ul>{items}</ul>")
+        return seo.inyectar_head(
+            html,
+            titulo=f'{pack.get("noticias.titulo", "Noticias AION 2")} · Aion 2 Forge',
+            descripcion=pack.get("noticias.sub", ""),
+            canonical=seo.url_pagina("noticias.html", lang),
+            lang=lang,
+        )
+    if pagina == "foro":
+        try:
+            temas = db.todos("SELECT id, titulo FROM temas WHERE NOT oculto ORDER BY actualizado DESC LIMIT 25") or []
+        except Exception:  # noqa: BLE001
+            temas = []
+        items = "".join(
+            f'<li><a href="tema.html?id={int(t["id"])}&lang=es">{html_lib.escape(t["titulo"])}</a></li>'
+            for t in temas
+        )
+        sub = pack.get("nav.hint.foro", "")
+        html = _intro_html(html, pack.get("foro.titulo", "Foro"), sub, lang, f"<ul>{items}</ul>")
+        return seo.inyectar_head(
+            html,
+            titulo=f'{pack.get("foro.titulo", "Foro")} · Aion 2 Forge',
+            descripcion=sub,
+            canonical=seo.url_pagina("foro.html", lang),
+            lang=lang,
+        )
+    if pagina == "legal":
+        sec = (request.args.get("s") or "aviso").strip().lower()
+        if sec not in LEGAL_SECS:
+            abort(404)
+        html = _rellenar_data_t(html, lang)
+        n = int(pack.get(f"legal.{sec}_n") or 0)
+        parrafos = "".join(f"<p>{html_lib.escape(pack.get(f'legal.{sec}_{i}', ''))}</p>" for i in range(1, n + 1))
+        titulo_sec = pack.get(f"legal.{sec}_h", "Legal")
+        html = re.sub(
+            r'<article class="panel legal-doc" id="legal-doc"></article>',
+            f'<article class="panel legal-doc" id="legal-doc"><h2>{html_lib.escape(titulo_sec)}</h2>{parrafos}</article>',
+            html,
+            count=1,
+        )
+        return seo.inyectar_head(
+            html,
+            titulo=f"{titulo_sec} · Aion 2 Forge",
+            descripcion=pack.get("legal.intro", ""),
+            canonical=seo.url_pagina("legal.html", lang, s=sec),
+            lang=lang,
+            langs=("es", "en"),
+        )
+    if pagina == "mapa":
+        html = _rellenar_data_t(html, lang)
+        z = (request.args.get("z") or "").strip().lower()
+        q = (request.args.get("q") or "").strip()
+        params = {}
+        if z and re.fullmatch(r"[a-z0-9-]+", z) and (RAIZ / "data" / "mapa" / f"{z}.json").is_file():
+            params["z"] = z
+            if q.lower() in MAPA_Q_PERMITIDAS and not request.args.get("c"):
+                params["q"] = q
+        return seo.inyectar_head(
+            html,
+            titulo=f'{pack.get("mapa.titulo", "Mapa AION 2")} · Aion 2 Forge',
+            descripcion=pack.get("mapa.sub", ""),
+            canonical=seo.url_pagina("mapa.html", lang, **params),
+            lang=lang,
+        )
+    if pagina in ("tops", "timers"):
+        titulo_p = pack.get(f"{pagina}.titulo", pagina.title())
+        sub_p = pack.get(f"{pagina}.sub", "")
+        html = _intro_html(html, titulo_p, sub_p, lang)
+        return seo.inyectar_head(
+            html,
+            titulo=f"{titulo_p} · Aion 2 Forge",
+            descripcion=sub_p,
+            canonical=seo.url_pagina(f"{pagina}.html", lang),
+            lang=lang,
+        )
+    if pagina == "chat":
+        sub = pack.get("nav.hint.chat", "")
+        extra = (
+            f'<p>{html_lib.escape(pack.get("nav.comunidad", "Comunidad"))} · '
+            f'<a href="foro.html?lang={lang}">{html_lib.escape(pack.get("nav.foro", "Foro"))}</a> · '
+            f'<a href="builds.html?lang={lang}">{html_lib.escape(pack.get("nav.builds", "Builds"))}</a></p>'
+        )
+        html = _intro_html(html, pack.get("nav.chat", "Chat"), sub or "Chat de la comunidad Aion 2 Forge", lang, extra)
+        return seo.inyectar_head(
+            html,
+            titulo=f'{pack.get("nav.chat", "Chat")} · Aion 2 Forge',
+            descripcion=sub,
+            canonical=seo.url_pagina("chat.html", lang),
+            lang=lang,
+        )
+    return seo.localizar_assets_html(html, lang)
 
 
 @app.get("/<pagina>.html")
@@ -3344,17 +3698,10 @@ def pagina(pagina):
     lang = _lang_req()
     # Las rutas específicas con SSR se resuelven antes que esta.
     html = _leer_html(f"{pagina}.html")
-    if pagina in ("campo", "datos", "espia", "nota"):
-        pack = _pack_ui(lang)
-        html = seo.inyectar_head(
-            _rellenar_data_t(html, lang),
-            titulo=pack.get(f"seo.{pagina}.title"),
-            descripcion=pack.get(f"seo.{pagina}.desc"),
-            canonical=seo.url_pagina(f"{pagina}.html", lang), lang=lang,
-        )
-    else:
-        html = seo.localizar_assets_html(html, lang)
-    return app.response_class(html, mimetype="text/html; charset=utf-8")
+    res = _ssr_pagina_publica(pagina, html, lang)
+    if isinstance(res, str):
+        return app.response_class(res, mimetype="text/html; charset=utf-8")
+    return res
 
 
 @app.get("/js/i18n-<any(es,en,fr,de,pt,ru,ko,ja):lang>.min.js")

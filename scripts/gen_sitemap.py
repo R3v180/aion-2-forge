@@ -35,7 +35,8 @@ PAGES = [
     ("faq.html", "weekly", "0.85"),
     ("noticias.html", "daily", "0.7"),
     ("foro.html", "daily", "0.6"),
-    ("chat.html", "weekly", "0.5"),
+]
+LEGAL_PAGES = [
     ("legal.html?s=aviso", "yearly", "0.4"),
     ("legal.html?s=privacidad", "yearly", "0.5"),
     ("legal.html?s=cookies", "yearly", "0.4"),
@@ -68,15 +69,15 @@ def xml_url(u: str) -> str:
     return u.replace("&", "&amp;")
 
 
-def multi_lang_block(base: str, path: str, freq: str, pri: str) -> str:
-    links = {l: xml_url(url(base, path, l)) for l in LANGS}
-    def_x = links["es"]
+def multi_lang_block(base: str, path: str, freq: str, pri: str, langs: tuple[str, ...] = LANGS) -> str:
+    links = {l: xml_url(url(base, path, l)) for l in langs}
+    def_x = links.get("es") or next(iter(links.values()))
     alt_links = "\n".join(
-        [f'    <xhtml:link rel="alternate" hreflang="{l}" href="{links[l]}"/>' for l in LANGS]
+        [f'    <xhtml:link rel="alternate" hreflang="{l}" href="{links[l]}"/>' for l in langs]
         + [f'    <xhtml:link rel="alternate" hreflang="x-default" href="{def_x}"/>']
     )
     blocks = []
-    for l in LANGS:
+    for l in langs:
         loc = links[l]
         blocks.append(
             f"""  <url>
@@ -121,17 +122,19 @@ def generar(base: str) -> str:
     ]
     for path, freq, pri in PAGES:
         out.append(multi_lang_block(base, path, freq, pri))
+    for path, freq, pri in LEGAL_PAGES:
+        out.append(multi_lang_block(base, path, freq, pri, ("es", "en")))
     for tool, pri in TOOLS:
         out.append(multi_lang_block(base, f"herramienta.html?t={tool}", "weekly", pri))
     for path in MAPA:
         out.append(multi_lang_block(base, path, "monthly", "0.75"))
     for c in CLASES:
         out.append(multi_lang_block(base, f"clase.html?c={c}", "weekly", "0.6"))
-        out.append(multi_lang_block(base, f"referencia.html?c={c}", "weekly", "0.55"))
+        out.append(multi_lang_block(base, f"referencia.html?c={c}", "weekly", "0.55", ("es",)))
     for pid in _ids_mascota():
         out.append(multi_lang_block(base, f"mascota.html?p={pid}", "weekly", "0.6"))
     for slug in _slugs_guia():
-        out.append(multi_lang_block(base, f"guia.html?g={slug}", "weekly", "0.65"))
+        out.append(multi_lang_block(base, f"guia.html?g={slug}", "weekly", "0.65", ("es",)))
     out.append("</urlset>")
     return "\n".join(out) + "\n"
 

@@ -192,7 +192,7 @@ def meta_mascota(ficha, lang="es"):
     return titulo, descripcion
 
 
-def inyectar_head(html, *, titulo, descripcion, keywords=None, canonical=None, json_ld=None, lang=None):
+def inyectar_head(html, *, titulo, descripcion, keywords=None, canonical=None, json_ld=None, lang=None, langs=LANGS_UI):
     """Sustituye title/description/keywords y añade canonical + JSON-LD para bots."""
     if not html:
         return html
@@ -239,21 +239,30 @@ def inyectar_head(html, *, titulo, descripcion, keywords=None, canonical=None, j
             )
         else:
             html = html.replace("</head>", f'<link rel="canonical" href="{can}">\n</head>', 1)
-        # hreflang ES/EN/FR en HTML (además del sitemap) para bots
-        if lang in LANGS_UI and "hreflang=" not in html:
+        # hreflang dinámico según parámetros reales de canonical y langs disponibles
+        if langs:
             try:
                 from urllib.parse import urlsplit, parse_qsl, urlencode, urlunsplit
+                html = re.sub(r'[ \t]*<link\s+rel="alternate"\s+hreflang="[^"]+"\s+href="[^"]*"\s*/?>\r?\n?', "", html, flags=re.I)
                 parts = urlsplit(canonical)
                 q = dict(parse_qsl(parts.query, keep_blank_values=True))
+                es_raiz = parts.path in ("", "/") and not any(k != "lang" for k in q)
                 alts = []
-                for l in LANGS_UI:
-                    q2 = dict(q)
-                    q2["lang"] = l
-                    href = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(q2), ""))
+                for l in langs:
+                    if es_raiz and l == "es":
+                        href = urlunsplit((parts.scheme, parts.netloc, "/", "", ""))
+                    else:
+                        q2 = dict(q)
+                        q2["lang"] = l
+                        href = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(q2), ""))
                     alts.append(f'<link rel="alternate" hreflang="{l}" href="{_esc(href)}">')
-                q3 = dict(q)
-                q3["lang"] = "es"
-                href_def = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(q3), ""))
+                def_lang = "es" if "es" in langs else langs[0]
+                if es_raiz and def_lang == "es":
+                    href_def = urlunsplit((parts.scheme, parts.netloc, "/", "", ""))
+                else:
+                    q3 = dict(q)
+                    q3["lang"] = def_lang
+                    href_def = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(q3), ""))
                 alts.append(f'<link rel="alternate" hreflang="x-default" href="{_esc(href_def)}">')
                 html = html.replace("</head>", "\n".join(alts) + "\n</head>", 1)
             except Exception:  # noqa: BLE001
@@ -570,9 +579,7 @@ def entradas_dinamicas(db):
             lang = n["idioma"] if n["idioma"] in ("es", "en") else "es"
             nid = str(n["id"])
             loc = url_pagina("noticia.html", lang, id=nid)
-            other = "en" if lang == "es" else "es"
-            alt = url_pagina("noticia.html", other, id=nid)
-            bloques.append(_url_entry(loc, "weekly", "0.7", [(lang, loc), (other, alt)], lastmod=n["actualizado"]))
+            bloques.append(_url_entry(loc, "weekly", "0.7", [(lang, loc)], lastmod=n["actualizado"]))
 
     def _foro():
         temas = db.todos(
@@ -582,10 +589,12 @@ def entradas_dinamicas(db):
                LIMIT 500"""
         ) or []
         for t in temas:
-            bloques.append(_lang_entries(
-                {"_path": "tema.html", "id": int(t["id"])},
+            loc = url_pagina("tema.html", "es", id=int(t["id"]))
+            bloques.append(_url_entry(
+                loc,
                 "weekly",
                 "0.5",
+                [("es", loc)],
                 lastmod=t["actualizado"],
             ))
 

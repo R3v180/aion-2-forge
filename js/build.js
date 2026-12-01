@@ -297,7 +297,7 @@
         (B.propia ? "disabled " : "") + 'title="' + esc(t("build.dislike")) + '" aria-label="' + esc(t("build.dislike")) + '">' +
         '<span class="voto-ico" aria-hidden="true">👎</span> <span id="n-dislikes">' + (B.dislikes || 0) + "</span></button>" +
         (B.propia ? '<small class="suave">' + esc(t("build.voto_propia")) + "</small>" :
-          (!YO ? '<a class="suave" href="entrar.html?volver=' + encodeURIComponent("build.html?id=" + B.id) + '">' + esc(t("build.voto_entrar")) + "</a>" : "")) +
+          (!YO ? '<a class="suave" rel="nofollow" href="entrar.html" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();location.href=\'entrar.html?volver=\'+encodeURIComponent(\'build.html?id=' + B.id + '\');}">' + esc(t("build.voto_entrar")) + "</a>" : "")) +
         "</div>";
     }
     // Espía y ficha ?pj=: el héroe lo pinta juego.js (foto PJ). Build normal: banner + hueco.
