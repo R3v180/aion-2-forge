@@ -412,10 +412,8 @@
   }
 
   cabecera("campo");
-  document.title = t("ht.campo.titulo") + " · Aion 2 Forge";
-  var meta = document.querySelector('meta[name="description"]');
-  if (meta) meta.setAttribute("content", t("campo.sub"));
   traducirPagina();
+  seoSocial({ titulo: t("seo.campo.title"), descripcion: t("seo.campo.desc") });
 
   try { marcados = JSON.parse(localStorage.getItem("forge-campo-hoy") || "{}") || {}; } catch (e) { marcados = {}; }
   var guardado = {};

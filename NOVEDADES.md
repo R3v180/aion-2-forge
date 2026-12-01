@@ -2,6 +2,8 @@
 
 Lista para revisar lo que entra en producción. La home publica lo mismo, más corto, en la sección Novedades.
 
+Los títulos que ve Google están en el HTML de cada página (home, encargos, líneas, mapa y base de datos), con hreflang de los 8 idiomas. La home ya no repite el buscador de encargos: el catálogo es la misma página.
+
 ## 1 dic 2026 — Catálogo de encargos del Abismo
 
 `campo.html` deja de ser solo un buscador. Sale el catálogo del cliente, por facción (Elyos / Asmodian) y pestaña (emergencia, semanal, jefes, fabricación).

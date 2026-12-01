@@ -674,6 +674,7 @@
 
   cabecera("datos");
   traducirPagina();
+  seoSocial({ titulo: t("seo.datos.title"), descripcion: t("seo.datos.desc") });
   document.querySelectorAll("[data-t^='datos.']").forEach(function (el) {
     var v = window.datosUi && datosUi(el.getAttribute("data-t"));
     if (v) el.textContent = v;

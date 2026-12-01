@@ -3,6 +3,7 @@
    ya existen (un defer suelto en noticias/vistas rompía este orden). */
 cabecera("inicio");
 traducirPagina();
+seoSocial({ titulo: t("seo.home.title"), descripcion: t("seo.home.desc") });
 OC_HERO.pintar($("#heroe-carrusel"));
 bloqueNoticiasInicio($("#noticias-inicio"));
 api("GET", "/api/config").then(function (c) {

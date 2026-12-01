@@ -681,6 +681,7 @@
 
   cabecera("mapa");
   traducirPagina();
+  seoSocial({ titulo: t("seo.mapa.title"), descripcion: t("seo.mapa.desc") });
   document.querySelectorAll("[data-t-ph]").forEach(function (el) {
     el.placeholder = t(el.getAttribute("data-t-ph"));
   });

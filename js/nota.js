@@ -133,10 +133,8 @@
   window.OC_NOTA = { render: render };
 
   cabecera("nota");
-  document.title = t("ht.nota.titulo") + " · Aion 2 Forge";
-  var meta = document.querySelector('meta[name="description"]');
-  if (meta) meta.setAttribute("content", t("nota.sub"));
   traducirPagina();
+  seoSocial({ titulo: t("seo.nota.title"), descripcion: t("seo.nota.desc") });
   var region = param("region") || "eu";
   if (REGIONES.indexOf(region) < 0) region = "eu";
   var sel = $("#nota-region");
