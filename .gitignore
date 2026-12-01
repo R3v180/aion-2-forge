@@ -7,6 +7,12 @@ __pycache__/
 .env
 .venv/
 
+# Claves (Search Console, cuentas de servicio). Nunca al repo.
+.secrets/
+*service-account*.json
+gsc-*.json
+gen-lang-client-*.json
+
 # Cache de descargas de questlog (se regenera con los scripts)
 scripts/fuentes/
 
