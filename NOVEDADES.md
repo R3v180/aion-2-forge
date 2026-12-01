@@ -2,6 +2,18 @@
 
 Lista para revisar lo que entra en producción. La home publica lo mismo, más corto, en la sección Novedades.
 
+## 1 dic 2026 — Catálogo de encargos del Abismo
+
+`campo.html` deja de ser solo un buscador. Sale el catálogo del cliente, por facción (Elyos / Asmodian) y pestaña (emergencia, semanal, jefes, fabricación).
+
+- La lista es la de aion2data, cliente global 2026.11.11, leída el 17 nov 2026: https://aion2data.com/item-collections
+- No es lo que el NPC ofrece ahora. El cliente no publica el turno de hoy. Se marcan los que salen y quedan guardados en el navegador.
+- Si el objeto cae en el mapa, la fila abre la zona con más sitios. El mapa sigue siendo el de gaming.tools.
+- Si se fabrica, se ve la receta de una pieza (la de menor maestría) y cada material que está en el mapa. Las recetas son las de https://aion2data.com/crafting
+- La lista no multiplica materiales por los fallos del craft: es la receta de una pieza, y al lado dice cuántas pide el encargo.
+- Lo que no está en el mapa ni en una receta publicada se dice, no se inventa un sitio.
+- Buscar sigue abriendo bichos, drops y nodos, y además filtra el catálogo en todas las pestañas de la facción.
+
 ## 1 dic 2026 — Líneas del equipo
 
 Página `nota.html`. Buscas un personaje y, hueco a hueco, ves qué líneas de vínculo lleva más del 80 % de los mejores de su clase y cuáles te faltan.

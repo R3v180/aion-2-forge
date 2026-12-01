@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="google-site-verification" content="9HwkU16VJZRi4-U26bBcN6CG6tanW_FNaK-GP4egUjI">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Encargos AION 2: dónde cae el objeto · Aion 2 Forge</title>
-<meta name="description" content="Busca el objeto o el bicho de un encargo de AION 2 y abre el mapa en la zona donde cae. Materiales, equipo y nodos de recolección.">
+<title>Encargos del Abismo AION 2 · Aion 2 Forge</title>
+<meta name="description" content="Catálogo de encargos del Abismo de AION 2, por facción y pestaña. Cada objeto abre el mapa donde cae o la receta con la que se fabrica.">
 <meta name="keywords" content="AION 2 encargos, drops, mapa, materiales, carne balaur, Aion 2 Forge">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://aion-2-forge.onrender.com/campo.html">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="Aion 2 Forge">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/marco.css?v=19"><link rel="stylesheet" href="css/app.css?v=106">
+<link rel="stylesheet" href="css/marco.css?v=19"><link rel="stylesheet" href="css/app.css?v=108">
 <meta property="og:image" content="https://aion-2-forge.onrender.com/img/og-aion-2-forge-es.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,18 +27,23 @@
 <main id="main">
   <section class="cabeza-seccion">
     <span class="antetitulo">AION 2</span>
-    <h1 data-t="ht.campo.titulo">Buscador de encargos</h1>
-    <p class="suave" data-t="campo.sub">El mismo índice que el mapa: objeto, bicho o nodo. Cada fila abre esa zona.</p>
+    <h1 data-t="ht.campo.titulo">Encargos del Abismo</h1>
+    <p class="suave" data-t="campo.sub">El catálogo del cliente, por facción y pestaña. Marca los que te salen hoy: si cae en el mapa, la fila abre la zona; si se fabrica, ves la receta de una pieza.</p>
+    <p class="suave campo-aviso" id="campo-aviso">Es todo lo que el cliente puede pedir, no la lista que el NPC ofrece ahora.</p>
   </section>
+  <div class="campo-filtros" id="campo-fac"></div>
+  <div class="campo-filtros" id="campo-tabs"></div>
   <form class="campo-busca" id="campo-form">
     <input id="campo-q" type="search" autocomplete="off" data-t="campo.ph" placeholder="Espadón de luminosidad, Danar fundido, carne suave de Balaur…">
     <button class="boton oro" type="submit" data-t="mapa.buscar">Buscar</button>
   </form>
+  <div id="campo-hoy" class="campo-hoy" hidden></div>
   <div id="campo-out"><p class="suave" data-t="comun.cargando">Cargando…</p></div>
+  <p class="campo-fuente" id="campo-fuente"></p>
 </main>
-<script src="js/i18n-boot.min.js?v=90"></script>
+<script src="js/i18n-boot.min.js?v=91"></script>
 <script src="js/i18n.min.js?v=79"></script>
 <script src="js/app.js?v=46"></script>
-<script src="js/campo.js?v=4"></script>
+<script src="js/campo.js?v=8"></script>
 </body>
 </html>
