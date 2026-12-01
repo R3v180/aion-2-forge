@@ -3187,10 +3187,10 @@ def build_html_seo():
                FROM ranking_pj WHERE character_id = %s AND server_id = %s""",
             (cid, sid),
         )
-        if not fila:
+        if not fila or not fila.get("nombre"):
             fila = db.uno(
                 """SELECT character_id, server_id, nombre, clase, poder
-                   FROM top_log WHERE character_id = %s AND server_id = %s
+                   FROM top_log WHERE character_id = %s AND server_id = %s AND btrim(nombre) <> ''
                    ORDER BY semana DESC LIMIT 1""",
                 (cid, sid),
             )

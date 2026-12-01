@@ -7,6 +7,7 @@ Cache en disco (no se versiona). Términos de la fuente: citar con enlace.
 import hashlib
 import html as html_lib
 import json
+import os
 import re
 import threading
 import time
@@ -1691,6 +1692,48 @@ def _colores_gt(meta):
     return out
 
 
+def _glb_gt_valido(glb):
+    return (
+        len(glb) >= 20
+        and glb[:4] == b"glTF"
+        and int.from_bytes(glb[4:8], "little") == 2
+        and int.from_bytes(glb[8:12], "little") == len(glb)
+        and glb[16:20] == b"JSON"
+        and int.from_bytes(glb[12:16], "little") <= len(glb) - 20
+    )
+
+
+def _modelo_local(pet_id):
+    """Un GLB instalado por el operador, con texturas y buffers autocontenidos."""
+    carpeta = Path(os.environ.get("MASCOTAS_MODELOS_DIR") or RAIZ / "modelos-mascotas")
+    try:
+        with (carpeta / f"{pet_id}.glb").open("rb") as archivo:
+            glb = archivo.read(MAX_GLB + 1)
+    except FileNotFoundError:
+        return None
+    except OSError as exc:
+        raise DatosError("modelo_local_no_disponible", 502) from exc
+    if len(glb) > MAX_GLB or not _glb_gt_valido(glb):
+        raise DatosError("modelo_local_invalido", 502)
+    largo_json = int.from_bytes(glb[12:16], "little")
+    try:
+        documento = json.loads(glb[20:20 + largo_json])
+    except ValueError as exc:
+        raise DatosError("modelo_local_invalido", 502) from exc
+    if not isinstance(documento, dict):
+        raise DatosError("modelo_local_invalido", 502)
+    for grupo in ("buffers", "images"):
+        recursos = documento.get(grupo, [])
+        if not isinstance(recursos, list):
+            raise DatosError("modelo_local_invalido", 502)
+        for recurso in recursos:
+            if not isinstance(recurso, dict):
+                raise DatosError("modelo_local_invalido", 502)
+            if "uri" in recurso and not str(recurso["uri"]).startswith("data:"):
+                raise DatosError("modelo_local_recursos_externos", 502)
+    return glb
+
+
 def _incrustar_color(glb, pngs):
     """pngs: nombre de material → bytes PNG. Devuelve un GLB con el color dentro."""
     import struct
@@ -1702,8 +1745,10 @@ def _incrustar_color(glb, pngs):
         return glb
     doc = json.loads(glb[off + 8:off + 8 + ln].rstrip(b" \x00"))
     off = off + 8 + ln
+    if off + 8 > len(glb):
+        return glb
     ln2, typ2 = struct.unpack_from("<II", glb, off)
-    if typ2 != 0x004E4942:
+    if typ2 != 0x004E4942 or off + 8 + ln2 > len(glb):
         return glb
     blob = bytearray(glb[off + 8:off + 8 + ln2])
     doc.setdefault("images", [])
@@ -1745,27 +1790,40 @@ def _incrustar_color(glb, pngs):
 
 
 def modelo_glb(pet_id):
-    """GLB de la montura de una mascota, con el color incrustado. El id es el de aion2.gaming.tools."""
+    """Sirve primero el GLB propio de la mascota y luego consulta al proveedor."""
     if not re.fullmatch(r"\d{1,6}", str(pet_id or "")):
         raise DatosError("datos_origen", 404)
+    local = _modelo_local(pet_id)
+    if local is not None:
+        return local
     CACHE_GT.mkdir(parents=True, exist_ok=True)
     salida = CACHE_GT / f"modelo-{pet_id}.glb"
     if salida.is_file() and time.time() - salida.stat().st_mtime < TTL:
-        return salida.read_bytes()
+        glb = salida.read_bytes()
+        if _glb_gt_valido(glb):
+            return glb
     pet = json.loads(_leer_gt(f"{CDN_GT}/data/en/pets/{pet_id}.d.json", 200_000))
-    ride = next((x for x in pet if isinstance(x, str) and x.startswith("ride-V_")), None)
-    if not ride or not RIDE_OK.fullmatch(ride):
-        raise DatosError("datos_origen", 404)
+    ride = next((x for x in pet if isinstance(x, str) and RIDE_OK.fullmatch(x)), None)
+    if not ride:
+        raise DatosError("modelo_sin_montura", 404)
     meta = json.loads(_leer_gt(f"{CDN_GT}/data/en/npc-models/{ride}.d.json", 200_000))
     glb_ruta = next((x for x in meta if isinstance(x, str) and GLB_OK.fullmatch(x)), None)
     if not glb_ruta:
-        raise DatosError("datos_origen", 404)
+        raise DatosError("modelo_sin_archivo", 404)
     glb = _leer_gt(CDN_GT + glb_ruta, MAX_GLB)
+    if not _glb_gt_valido(glb):
+        raise DatosError("modelo_invalido", 502)
+    colores = _colores_gt(meta)
     pngs = {}
-    for nombre, ruta in _colores_gt(meta).items():
-        pngs[nombre] = _leer_gt(CDN_GT + ruta, 8_000_000)
+    for nombre, ruta in colores.items():
+        try:
+            pngs[nombre] = _leer_gt(CDN_GT + ruta, 8_000_000)
+        except DatosError:
+            # La textura es opcional; una caída del CDN no debe ocultar la geometría.
+            continue
     hecho = _incrustar_color(glb, pngs)
-    salida.write_bytes(hecho)
+    if len(pngs) == len(colores):
+        salida.write_bytes(hecho)
     return hecho
 
 

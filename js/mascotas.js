@@ -243,11 +243,12 @@
     var og = origen(p);
     var famCls = "fam-" + String(p.familia || "special").toLowerCase();
     var num = String(p.id).split("-")[0];
+    var retrato = src ? '<img alt="" width="148" height="148" src="' + esc(src) + '">' : '<span class="mascota-letra">' + esc(nom(p).charAt(0)) + "</span>";
     var escena = /^\d+$/.test(num)
-      ? '<div class="mascota-escena"><model-viewer src="api/mascota/' + num + '/modelo.glb" poster="' + esc(src) + '" camera-controls auto-rotate touch-action="pan-y" shadow-intensity="0.7" exposure="1.05" alt="' + esc(nom(p)) + '"></model-viewer>' +
-        (src ? '<img class="mascota-escena-foto" alt="" width="148" height="148" src="' + esc(src) + '">' : "") +
-        '<p class="mascota-credito"><span>' + esc(ui("girar")) + "</span></p></div>"
-      : '<div class="mascota-retrato">' + (src ? '<img alt="" width="148" height="148" src="' + esc(src) + '">' : '<span class="mascota-letra">' + esc(nom(p).charAt(0)) + "</span>") + "</div>";
+      ? '<div class="mascota-escena"><model-viewer data-modelo="api/mascota/' + num + '/modelo.glb" poster="' + esc(src) + '" camera-controls auto-rotate touch-action="pan-y" shadow-intensity="0.7" exposure="1.05" alt="' + esc(nom(p)) + '"></model-viewer>' +
+        '<div class="mascota-retrato mascota-escena-foto">' + retrato + "</div>" +
+        '<p class="mascota-credito" hidden>' + esc(ui("girar")) + "</p></div>"
+      : '<div class="mascota-retrato">' + retrato + "</div>";
     var html = '<p class="mascota-volver"><a class="enlace" href="' + esc(urlConIdioma(IDIOMA, "mascotas.html")) + '">' + esc(ui("volver")) + "</a></p>" +
       '<header class="mascota-hero ' + famCls + '">' + escena +
       '<div class="mascota-hero-texto"><p class="antetitulo">' + esc(famVisible(p.familia)) + "</p><h1>" + esc(nom(p)) + "</h1>" +
@@ -302,10 +303,14 @@
     html += "</section>";
     root.innerHTML = html;
     var visor = root.querySelector("model-viewer");
-    var foto = root.querySelector(".mascota-escena-foto");
-    if (visor && foto) {
-      visor.addEventListener("load", function () { foto.hidden = true; });
-      visor.addEventListener("error", function () { visor.hidden = true; });
+    if (visor) {
+      var credito = root.querySelector(".mascota-credito");
+      visor.addEventListener("load", function () { credito.hidden = false; });
+      visor.addEventListener("error", function () {
+        visor.hidden = true;
+        credito.hidden = true;
+      });
+      visor.setAttribute("src", visor.dataset.modelo);
     }
     montarMapas(root, p.id);
   }

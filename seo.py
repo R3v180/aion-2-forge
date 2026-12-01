@@ -462,12 +462,15 @@ def json_ld_noticia(fila, canonical, lang="es"):
     }
 
 
-def _url_entry(loc, freq="weekly", pri="0.6", alternates=None):
+def _url_entry(loc, freq="weekly", pri="0.6", alternates=None, *, lastmod=None):
     lines = [
         "  <url>",
         f"    <loc>{_xml(loc)}</loc>",
-        f"    <changefreq>{freq}</changefreq><priority>{pri}</priority>",
     ]
+    if lastmod:
+        fecha = lastmod.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+        lines.append(f"    <lastmod>{fecha}</lastmod>")
+    lines.append(f"    <changefreq>{freq}</changefreq><priority>{pri}</priority>")
     for lang, href in (alternates or []):
         lines.append(f'    <xhtml:link rel="alternate" hreflang="{lang}" href="{_xml(href)}"/>')
     if alternates:
@@ -478,21 +481,21 @@ def _url_entry(loc, freq="weekly", pri="0.6", alternates=None):
     return "\n".join(lines)
 
 
-def _pair_entries(path_params, freq, pri):
+def _pair_entries(path_params, freq, pri, *, lastmod=None):
     """path_params: dict without lang, path is first key '_path'."""
     path = path_params.pop("_path")
     es = url_pagina(path, "es", **path_params)
     en = url_pagina(path, "en", **path_params)
     alts = [("es", es), ("en", en)]
-    return _url_entry(es, freq, pri, alts) + "\n" + _url_entry(en, freq, pri, alts)
+    return "\n".join(_url_entry(href, freq, pri, alts, lastmod=lastmod) for _, href in alts)
 
 
-def _lang_entries(path_params, freq, pri):
+def _lang_entries(path_params, freq, pri, *, lastmod=None):
     """Una URL por idioma de la interfaz, con hreflang cruzado."""
     params = dict(path_params)
     path = params.pop("_path")
     alts = [(lang, url_pagina(path, lang, **params)) for lang in LANGS_UI]
-    return "\n".join(_url_entry(href, freq, pri, alts) for _, href in alts)
+    return "\n".join(_url_entry(href, freq, pri, alts, lastmod=lastmod) for _, href in alts)
 
 
 def entradas_dinamicas(db):
@@ -512,6 +515,7 @@ def entradas_dinamicas(db):
                   character_id, server_id, nombre, clase, poder
                FROM top_log
                WHERE character_id IS NOT NULL AND character_id <> ''
+                 AND btrim(nombre) <> ''
                ORDER BY character_id, server_id, semana DESC
                LIMIT 400"""
         ) or []
@@ -529,6 +533,7 @@ def entradas_dinamicas(db):
             """SELECT character_id, server_id, nombre FROM ranking_pj
                WHERE COALESCE(poder, 0) > 0
                  AND character_id IS NOT NULL AND character_id <> ''
+                 AND btrim(nombre) <> ''
                ORDER BY poder DESC NULLS LAST
                LIMIT 120"""
         ) or []
@@ -545,17 +550,20 @@ def entradas_dinamicas(db):
 
     def _builds():
         builds = db.todos(
-            """SELECT id FROM builds WHERE publica
+            """SELECT id, fuente, actualizado FROM builds WHERE publica
                ORDER BY CASE WHEN fuente LIKE %s THEN 0 ELSE 1 END, actualizado DESC
                LIMIT 400""",
             ("top:%",),
         ) or []
         for b in builds:
-            bloques.append(_pair_entries({"_path": "build.html", "id": int(b["id"])}, "weekly", "0.65"))
+            fecha = None if (b["fuente"] or "").startswith("top:") else b["actualizado"]
+            bloques.append(_pair_entries(
+                {"_path": "build.html", "id": int(b["id"])}, "weekly", "0.65", lastmod=fecha,
+            ))
 
     def _noticias():
         noticias = db.todos(
-            """SELECT id, idioma FROM noticias
+            """SELECT id, idioma, actualizado FROM noticias
                ORDER BY publicado DESC NULLS LAST LIMIT 120"""
         ) or []
         for n in noticias:
@@ -564,11 +572,11 @@ def entradas_dinamicas(db):
             loc = url_pagina("noticia.html", lang, id=nid)
             other = "en" if lang == "es" else "es"
             alt = url_pagina("noticia.html", other, id=nid)
-            bloques.append(_url_entry(loc, "weekly", "0.7", [(lang, loc), (other, alt)]))
+            bloques.append(_url_entry(loc, "weekly", "0.7", [(lang, loc), (other, alt)], lastmod=n["actualizado"]))
 
     def _foro():
         temas = db.todos(
-            """SELECT id FROM temas
+            """SELECT id, actualizado FROM temas
                WHERE NOT oculto
                ORDER BY actualizado DESC
                LIMIT 500"""
@@ -578,6 +586,7 @@ def entradas_dinamicas(db):
                 {"_path": "tema.html", "id": int(t["id"])},
                 "weekly",
                 "0.5",
+                lastmod=t["actualizado"],
             ))
 
     _seguro("tops", _tops)
