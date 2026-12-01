@@ -1,6 +1,7 @@
 // Ver y editar una build. ?id=N  (&editar=1 para abrir en modo edición si es tuya)
 (function () {
   var main = $("#main");
+  var resumenInicial = main.querySelector("[data-ficha-ssr]");
   var B, CAT, BARRA, DAE, editando = false, sucio = false, verTodas = false, BONUS = {}, ARMOR = {};
   var PESTANAS = ["habilidades", "barra", "daevanion", "equipo"], EQUIPO;
 
@@ -28,8 +29,9 @@
       pintar();
     }).catch(function (e) {
       pararCargaEspia();
-      if (esEspia) return errorEspia(e);
-      noExiste();
+      if (esEspia) errorEspia(e);
+      else noExiste();
+      if (resumenInicial) main.prepend(resumenInicial);
     });
   });
 

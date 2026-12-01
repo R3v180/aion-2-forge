@@ -60,7 +60,9 @@
       });
       n.replaceWith.apply(n, Array.prototype.slice.call(span.childNodes));
     });
-  }, function () { main.innerHTML = "<p>" + esc(t("legado.no_existe")) + "</p>"; });
+  }, function () {
+    if (!main.querySelector("[data-ficha-ssr]")) main.innerHTML = "<p>" + esc(t("legado.no_existe")) + "</p>";
+  });
 })();
 </script>
 </body>

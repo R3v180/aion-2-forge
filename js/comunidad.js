@@ -397,7 +397,7 @@ function tema() {
       mid + '">' + esc(t("panel.guardar")) + "</button></div></div>";
   }
   cabecera("foro").then(function () { return api("GET", "/api/foro/tema/" + encodeURIComponent(id)); }).then(pintar)
-    .catch(function (e) { main.innerHTML = '<div class="vacio-lista">' + esc(textoError(e)) + "</div>"; });
+    .catch(function (e) { main.insertAdjacentHTML("beforeend", '<div class="vacio-lista">' + esc(textoError(e)) + "</div>"); });
 }
 
 // ---------- chat por salas ----------

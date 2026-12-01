@@ -157,5 +157,7 @@ function paginaNoticia() {
       '<div class="cuerpo-noticia">' + n.contenido + "</div>" +
       '<footer><a class="boton oro" href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(t("noticias.ver_original")) + "</a>" +
       '<a class="boton" href="foro.html?c=avisos">' + esc(t("noticias.comentar")) + "</a></footer></article>";
-  }).catch(function (e) { main.innerHTML = '<div class="vacio-lista">' + esc(textoError(e)) + "</div>"; });
+  }).catch(function (e) {
+    main.insertAdjacentHTML("beforeend", '<div class="vacio-lista">' + esc(textoError(e)) + "</div>");
+  });
 }

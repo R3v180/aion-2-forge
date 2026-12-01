@@ -199,11 +199,11 @@ def inyectar_head(html, *, titulo, descripcion, keywords=None, canonical=None, j
     if lang in LANGS_UI:
         html = re.sub(r'(<html[^>]*\slang=")[^"]*(")', rf"\1{lang}\2", html, count=1, flags=re.I)
     if titulo:
-        html = re.sub(r"<title>[^<]*</title>", f"<title>{_esc(titulo)}</title>", html, count=1, flags=re.I)
+        html = re.sub(r"<title>[^<]*</title>", lambda _: f"<title>{_esc(titulo)}</title>", html, count=1, flags=re.I)
         if re.search(r'property="og:title"', html, re.I):
             html = re.sub(
                 r'(property="og:title"\s+content=")[^"]*(")',
-                rf"\1{_esc(titulo)}\2", html, count=1, flags=re.I,
+                lambda m: m[1] + _esc(titulo) + m[2], html, count=1, flags=re.I,
             )
         else:
             html = html.replace("</head>", f'<meta property="og:title" content="{_esc(titulo)}">\n</head>', 1)
@@ -211,14 +211,14 @@ def inyectar_head(html, *, titulo, descripcion, keywords=None, canonical=None, j
         if re.search(r'name="description"', html, re.I):
             html = re.sub(
                 r'(name="description"\s+content=")[^"]*(")',
-                rf"\1{_esc(descripcion)}\2", html, count=1, flags=re.I,
+                lambda m: m[1] + _esc(descripcion) + m[2], html, count=1, flags=re.I,
             )
         else:
             html = html.replace("</head>", f'<meta name="description" content="{_esc(descripcion)}">\n</head>', 1)
         if re.search(r'property="og:description"', html, re.I):
             html = re.sub(
                 r'(property="og:description"\s+content=")[^"]*(")',
-                rf"\1{_esc(descripcion)}\2", html, count=1, flags=re.I,
+                lambda m: m[1] + _esc(descripcion) + m[2], html, count=1, flags=re.I,
             )
         else:
             html = html.replace("</head>", f'<meta property="og:description" content="{_esc(descripcion)}">\n</head>', 1)
@@ -226,7 +226,7 @@ def inyectar_head(html, *, titulo, descripcion, keywords=None, canonical=None, j
         if re.search(r'name="keywords"', html, re.I):
             html = re.sub(
                 r'(name="keywords"\s+content=")[^"]*(")',
-                rf"\1{_esc(keywords)}\2", html, count=1, flags=re.I,
+                lambda m: m[1] + _esc(keywords) + m[2], html, count=1, flags=re.I,
             )
         else:
             html = html.replace("</head>", f'<meta name="keywords" content="{_esc(keywords)}">\n</head>', 1)
@@ -259,7 +259,7 @@ def inyectar_head(html, *, titulo, descripcion, keywords=None, canonical=None, j
             except Exception:  # noqa: BLE001
                 pass
     if json_ld:
-        blob = json.dumps(json_ld, ensure_ascii=False, separators=(",", ":"))
+        blob = json.dumps(json_ld, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
         html = html.replace(
             "</head>",
             f'<script type="application/ld+json">{blob}</script>\n</head>',

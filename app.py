@@ -3138,63 +3138,98 @@ def mascota_html_seo():
     return app.response_class(html, mimetype="text/html; charset=utf-8")
 
 
+def _intro_html(html, titulo, descripcion, lang):
+    intro = (
+        f'<section class="cabeza-seccion" data-ficha-ssr lang="{lang}">'
+        f'<h1>{html_lib.escape(titulo)}</h1>'
+        f'<p class="suave">{html_lib.escape(descripcion)}</p></section>'
+    )
+    return re.sub(
+        r'(<main id="main">).*?(</main>)',
+        lambda m: m[1] + intro + m[2], html, count=1, flags=re.S,
+    )
+
+
+def _id_html(valor):
+    numero = (valor or "").lstrip("0")
+    if not re.fullmatch(r"[0-9]{1,10}", numero) or int(numero) > 2147483647:
+        abort(404)
+    return int(numero)
+
+
+def _build_sin_indexar(html, lang):
+    html = seo.localizar_assets_html(html, lang).replace(
+        '<meta name="robots" content="index,follow">',
+        '<meta name="robots" content="noindex,follow">',
+        1,
+    )
+    return app.response_class(html, mimetype="text/html; charset=utf-8")
+
+
 @app.get("/build.html")
 def build_html_seo():
-    """SSR de title/description para que Google indexe nombres de tops / builds."""
+    """Sirve la introducción de builds públicas y perfiles conocidos en el HTML inicial."""
     html = _leer_html("build.html")
     lang = _lang_req()
     cid = (request.args.get("cid") or "").strip()
     server = request.args.get("server")
+    pj = request.args.get("pj")
     bid = request.args.get("id")
-    try:
-        if cid and server is not None and str(server).strip() != "":
+    if cid and server:
+        try:
             sid = int(server)
+        except ValueError:
+            abort(404)
+        if not juego.CID_RE.fullmatch(cid) or not 0 < sid <= 999999:
+            abort(404)
+        fila = db.uno(
+            """SELECT character_id, server_id, nombre, servidor, clase, poder, nivel_objeto
+               FROM ranking_pj WHERE character_id = %s AND server_id = %s""",
+            (cid, sid),
+        )
+        if not fila:
             fila = db.uno(
-                """SELECT character_id, server_id, nombre, servidor, clase, poder, nivel_objeto
-                   FROM ranking_pj WHERE character_id = %s AND server_id = %s""",
+                """SELECT character_id, server_id, nombre, clase, poder
+                   FROM top_log WHERE character_id = %s AND server_id = %s
+                   ORDER BY semana DESC LIMIT 1""",
                 (cid, sid),
             )
-            if not fila:
-                fila = db.uno(
-                    """SELECT character_id, server_id, nombre, servidor, clase, poder
-                       FROM top_log WHERE character_id = %s AND server_id = %s
-                       ORDER BY semana DESC LIMIT 1""",
-                    (cid, sid),
-                )
-            if fila:
-                hist = db.todos(
-                    """SELECT semana, puesto FROM top_log
-                       WHERE character_id = %s AND server_id = %s
-                       ORDER BY semana DESC LIMIT 6""",
-                    (cid, sid),
-                ) or []
-                puestos = [
-                    (f"🏆 {h['semana']}" if int(h["puesto"]) == 1 else f"🥈 {h['semana']}")
-                    for h in hist
-                ]
-                titulo, desc, keys = seo.meta_jugador(fila, lang, puestos)
-                can = seo.url_pagina("build.html", lang, cid=cid, server=sid)
-                html = seo.inyectar_head(
-                    html, titulo=titulo, descripcion=desc, keywords=keys,
-                    canonical=can, lang=lang,
-                    json_ld=seo.json_ld_jugador(fila, can, lang),
-                )
-        elif bid and str(bid).isdigit():
-            f = db.uno(
-                """SELECT b.id, b.nombre, b.clase, b.fuente, b.publica, u.usuario AS autor
-                   FROM builds b JOIN usuarios u ON u.id = b.usuario_id
-                   WHERE b.id = %s AND b.publica""",
-                (int(bid),),
-            )
-            if f:
-                titulo, desc, keys = seo.meta_build(f, lang)
-                can = seo.url_pagina("build.html", lang, id=int(bid))
-                html = seo.inyectar_head(
-                    html, titulo=titulo, descripcion=desc, keywords=keys,
-                    canonical=can, lang=lang,
-                )
-    except Exception:  # noqa: BLE001
-        pass
+        if not fila or not fila.get("nombre"):
+            # NC todavía puede tener el perfil aunque Forge no lo tenga en el ranking.
+            return _build_sin_indexar(html, lang)
+        hist = db.todos(
+            """SELECT semana, puesto FROM top_log
+               WHERE character_id = %s AND server_id = %s
+               ORDER BY semana DESC LIMIT 6""",
+            (cid, sid),
+        ) or []
+        puestos = [f"#{h['puesto']} {h['semana']}" for h in hist]
+        titulo, desc, keys = seo.meta_jugador(fila, lang, puestos)
+        can = seo.url_pagina("build.html", lang, cid=cid, server=sid)
+        html = seo.inyectar_head(
+            html, titulo=titulo, descripcion=desc, keywords=keys, canonical=can, lang=lang,
+            json_ld=seo.json_ld_jugador(fila, can, lang),
+        )
+    elif pj:
+        return _build_sin_indexar(html, lang)
+    else:
+        bid = _id_html(bid)
+        fila = db.uno(
+            """SELECT b.id, b.usuario_id, b.nombre, b.clase, b.fuente, b.publica, u.usuario AS autor
+               FROM builds b JOIN usuarios u ON u.id = b.usuario_id
+               WHERE b.id = %s""",
+            (bid,),
+        )
+        if not fila or not (fila["publica"] or fila["usuario_id"] == session.get("uid")):
+            abort(404)
+        if not fila["publica"]:
+            return _build_sin_indexar(html, lang)
+        titulo, desc, keys = seo.meta_build(fila, lang)
+        can = seo.url_pagina("build.html", lang, id=bid)
+        html = seo.inyectar_head(
+            html, titulo=titulo, descripcion=desc, keywords=keys, canonical=can, lang=lang,
+        )
+    html = _intro_html(html, fila["nombre"], desc, lang)
     return app.response_class(html, mimetype="text/html; charset=utf-8")
 
 
@@ -3236,26 +3271,69 @@ def faq_html_seo():
 
 @app.get("/noticia.html")
 def noticia_html_seo():
-    html = _leer_html("noticia.html")
-    lang = _lang_req()
     nid = (request.args.get("id") or "").strip()
-    try:
-        if nid and re.fullmatch(r"[A-Za-z0-9_-]{6,64}", nid):
-            f = db.uno("SELECT * FROM noticias WHERE id = %s", (nid,))
-            if f:
-                # Preferir meta en el idioma de la noticia si no hay ?lang
-                lang_n = f["idioma"] if f.get("idioma") in ("es", "en") else lang
-                if not request.args.get("lang"):
-                    lang = lang_n
-                titulo, desc, keys = seo.meta_noticia(f, lang)
-                can = seo.url_pagina("noticia.html", lang, id=nid)
-                html = seo.inyectar_head(
-                    html, titulo=titulo, descripcion=desc, keywords=keys,
-                    canonical=can, lang=lang,
-                    json_ld=seo.json_ld_noticia(f, can, lang),
-                )
-    except Exception:  # noqa: BLE001
-        pass
+    if not re.fullmatch(r"[0-9a-f]{16,40}", nid):
+        abort(404)
+    fila = db.uno("SELECT * FROM noticias WHERE id = %s", (nid,))
+    if not fila:
+        abort(404)
+    lang = _lang_req()
+    lang_n = fila["idioma"] if fila.get("idioma") in ("es", "en") else lang
+    if not request.args.get("lang"):
+        lang = lang_n
+    titulo, desc, keys = seo.meta_noticia(fila, lang)
+    desc = html_lib.unescape(re.sub(r"<[^>]+>", " ", desc))
+    can = seo.url_pagina("noticia.html", lang, id=nid)
+    html = seo.inyectar_head(
+        _leer_html("noticia.html"), titulo=titulo, descripcion=desc, keywords=keys,
+        canonical=can, lang=lang, json_ld=seo.json_ld_noticia(fila, can, lang),
+    )
+    html = _intro_html(html, fila["titulo"], desc, lang_n)
+    return app.response_class(html, mimetype="text/html; charset=utf-8")
+
+
+@lru_cache(maxsize=1)
+def _guias_por_slug():
+    indice = (RAIZ / "data" / "indice.js").read_text(encoding="utf-8")
+    guias = json.loads(indice.partition("=")[2].strip().removesuffix(";"))
+    return {guia["slug"]: guia for guia in guias}
+
+
+@app.get("/guia.html")
+def guia_html_seo():
+    slug = request.args.get("g", "")
+    guia = _guias_por_slug().get(slug)
+    if not guia:
+        abort(404)
+    lang = _lang_req()
+    titulo = guia["titulo"].replace("**", "")
+    desc = guia["resumen"].replace("**", "")
+    html = seo.inyectar_head(
+        _leer_html("guia.html"), titulo=f"{titulo} · Aion 2 Forge", descripcion=desc,
+        canonical=seo.url_pagina("guia.html", lang, g=slug), lang=lang,
+    )
+    html = _intro_html(html, titulo, desc, "es")
+    return app.response_class(html, mimetype="text/html; charset=utf-8")
+
+
+@app.get("/tema.html")
+def tema_html_seo():
+    tid = _id_html(request.args.get("id"))
+    fila = db.uno(
+        """SELECT t.titulo, (SELECT left(m.texto, 320) FROM mensajes m
+                           WHERE m.tema_id = t.id AND NOT m.oculto ORDER BY m.id LIMIT 1) AS extracto
+           FROM temas t WHERE t.id = %s AND NOT t.oculto""",
+        (tid,),
+    )
+    if not fila:
+        abort(404)
+    lang = _lang_req()
+    desc = " ".join((fila["extracto"] or "").split())
+    html = seo.inyectar_head(
+        _leer_html("tema.html"), titulo=f'{fila["titulo"]} · Aion 2 Forge', descripcion=desc,
+        canonical=seo.url_pagina("tema.html", lang, id=tid), lang=lang,
+    )
+    html = _intro_html(html, fila["titulo"], desc, lang)
     return app.response_class(html, mimetype="text/html; charset=utf-8")
 
 
