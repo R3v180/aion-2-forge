@@ -1850,28 +1850,50 @@ function urlConIdioma(lang, href) {
   u.searchParams.set("lang", lang);
   return u.pathname + u.search + u.hash;
 }
+function idiomaGuardado() {
+  try {
+    var g = localStorage.getItem("idioma");
+    return idiomaValido(g) ? g : null;
+  } catch (e) { return null; }
+}
+var BASE_CANONICA = "https://aion-2-forge.onrender.com";
+function urlPublica(lang) {
+  var path = location.pathname.replace(/^\/aion-2-forge(?=\/|$)/, "") || "/";
+  var u = new URL(path, BASE_CANONICA);
+  var q = new URLSearchParams(location.search);
+  q.forEach(function (v, k) {
+    if (k !== "lang") u.searchParams.append(k, v);
+  });
+  if (lang) u.searchParams.set("lang", lang);
+  return u.href;
+}
 var IDIOMA = (function () {
-  if (typeof __IDIOMA_BOOT === "string" && idiomaValido(__IDIOMA_BOOT)) {
-    try { localStorage.setItem("idioma", __IDIOMA_BOOT); } catch (e) {}
-    return __IDIOMA_BOOT;
-  }
   var deUrl = langDesdeUrl();
   if (deUrl) {
     try { localStorage.setItem("idioma", deUrl); } catch (e) {}
     return deUrl;
   }
-  var guardado = null;
-  try { guardado = localStorage.getItem("idioma"); } catch (e) {}
-  if (idiomaValido(guardado)) return guardado;
-  var nav = (navigator.language || "es").slice(0, 2).toLowerCase();
-  return idiomaValido(nav) ? nav : "es";
+  var guardado = idiomaGuardado();
+  if (guardado) return guardado;
+  return "es";
 })();
 document.documentElement.lang = IDIOMA;
-if (!langDesdeUrl()) {
-  try { history.replaceState(null, "", urlConIdioma(IDIOMA)); } catch (e) {}
+if (!langDesdeUrl() && idiomaGuardado()) {
+  try { history.replaceState(null, "", urlConIdioma(idiomaGuardado())); } catch (e) {}
 }
 (function enlacesHreflang() {
   if (!document.head) return;
+  var langUrl = langDesdeUrl();
+  if (!langUrl) {
+    var existente = document.head.querySelector('link[rel="canonical"]');
+    if (!existente) {
+      existente = document.createElement("link");
+      existente.rel = "canonical";
+      document.head.appendChild(existente);
+      existente.href = urlPublica(null);
+    }
+    return;
+  }
   function linkAlt(lang, href) {
     var a = document.head.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
     if (!a) {
@@ -1882,17 +1904,15 @@ if (!langDesdeUrl()) {
     }
     a.href = href;
   }
-  IDIOMAS.forEach(function (x) {
-    linkAlt(x.id, new URL(urlConIdioma(x.id), location.origin).href);
-  });
-  linkAlt("x-default", new URL(urlConIdioma("es"), location.origin).href);
+  IDIOMAS.forEach(function (x) { linkAlt(x.id, urlPublica(x.id)); });
+  linkAlt("x-default", urlPublica("es"));
   var can = document.head.querySelector('link[rel="canonical"]');
   if (!can) {
     can = document.createElement("link");
     can.rel = "canonical";
     document.head.appendChild(can);
   }
-  can.href = new URL(urlConIdioma(IDIOMA), location.origin).href;
+  can.href = urlPublica(langUrl);
 })();
 
 function _metaSet(attr, clave, valor) {
@@ -1920,7 +1940,10 @@ function seoSocial(opts) {
   _metaSet("property", "og:type", "website");
   var ogLocale = { es: "es_ES", en: "en_GB", fr: "fr_FR", de: "de_DE", pt: "pt_BR", ru: "ru_RU", ko: "ko_KR", ja: "ja_JP" };
   _metaSet("property", "og:locale", ogLocale[IDIOMA] || "es_ES");
-  try { _metaSet("property", "og:url", new URL(urlConIdioma(IDIOMA), location.origin).href); } catch (e) {}
+  try {
+    var canOg = document.head.querySelector('link[rel="canonical"]');
+    _metaSet("property", "og:url", (canOg && canOg.href) || urlPublica(langDesdeUrl()));
+  } catch (e) {}
   var base = (typeof WEB_PRINCIPAL !== "undefined" ? WEB_PRINCIPAL : "https://aion-2-forge.onrender.com");
   // Solo es/en tienen OG+PWA propios; el resto (fr, …) usa inglés.
   var suf = IDIOMA === "es" ? "es" : "en";

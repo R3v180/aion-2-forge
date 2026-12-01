@@ -8,10 +8,10 @@
   if (!LANGS[l]) {
     try { l = localStorage.getItem("idioma"); } catch (e2) {}
   }
-  if (!LANGS[l]) {
-    var nav = (navigator.language || "es").slice(0, 2).toLowerCase();
-    l = LANGS[nav] ? nav : "es";
-  }
+  // Sin lang en la URL ni preferencia guardada, la página es la española.
+  // El idioma del navegador no vale: Googlebot es inglés y el canonical
+  // acababa en ?lang=en.
+  if (!LANGS[l]) l = "es";
   window.__IDIOMA_BOOT = l;
   if (document.documentElement) document.documentElement.lang = l;
   /* En la home (__I18N_DEFER) el paquete va con defer, delante de i18n.min.js.
