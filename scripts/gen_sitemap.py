@@ -19,7 +19,7 @@ TOOLS = [
     ("potential", "0.75"), ("stats", "0.75"), ("pantheon", "0.75"), ("arcana", "0.75"),
 ]
 PAGES = [
-    ("index.html", "daily", "1"),
+    ("", "daily", "1"),
     ("espia.html", "daily", "0.9"),
     ("builds.html", "daily", "0.8"),
     ("clases.html", "weekly", "0.8"),
@@ -58,6 +58,8 @@ LANGS = ("es", "en", "fr", "de", "pt", "ru", "ko", "ja")
 
 
 def url(base: str, path: str, lang: str) -> str:
+    if not path and lang == "es":
+        return f"{base}/"
     sep = "&" if "?" in path else "?"
     return f"{base}/{path}{sep}lang={lang}"
 

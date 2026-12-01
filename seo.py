@@ -145,6 +145,53 @@ def clase_nom(clase, lang="es"):
     return tab.get(clase, clase or "")
 
 
+MASCOTA_TEXTOS = {
+    # Tipo, familia, familia especial, zonas de obtención, ausencia de puntos en el mapa.
+    "es": ("Mascota", "Familia", "Especial", "Zonas", "Sin puntos registrados en el mapa"),
+    "en": ("Pet", "Family", "Special", "Zones", "No recorded map locations"),
+    "fr": ("Familier", "Famille", "Spéciale", "Zones", "Aucun emplacement répertorié sur la carte"),
+    "de": ("Begleiter", "Familie", "Spezial", "Gebiete", "Keine Fundorte auf der Karte verzeichnet"),
+    "pt": ("Mascote", "Família", "Especial", "Zonas", "Sem locais registados no mapa"),
+    "ru": ("Питомец", "Семейство", "Особое", "Зоны", "На карте нет отмеченных мест"),
+    "ko": ("펫", "계열", "특수", "지역", "지도에 등록된 위치 없음"),
+    "ja": ("ペット", "系統", "特殊", "地域", "マップに登録された場所なし"),
+}
+MASCOTA_ZONAS_LOCALIZADAS = {
+    "chaotic-lower-reshanta": {
+        "en": "Lower Abyss", "fr": "Abysse inférieur", "de": "Unterer Abyss",
+        "pt": "Abismo Inferior", "ru": "Нижний Абисс", "ko": "어비스 하층", "ja": "アビス下層",
+    },
+    "chaotic-middle-reshanta": {
+        "en": "Middle Abyss", "fr": "Abysse intermédiaire", "de": "Mittlerer Abyss",
+        "pt": "Abismo Médio", "ru": "Средний Абисс", "ko": "어비스 중층", "ja": "アビス中層",
+    },
+}
+
+
+def nombre_mascota(ficha, lang):
+    nombres = ficha["n"]
+    return nombres.get(lang) or nombres.get("es") or nombres.get("en") or ficha["id"]
+
+
+def familia_mascota(familia, lang):
+    return MASCOTA_TEXTOS[lang][2] if familia == "Special" else familia
+
+
+def zona_mascota(zona, lang):
+    return MASCOTA_ZONAS_LOCALIZADAS.get(zona["z"], {}).get(lang, zona["zona"])
+
+
+def meta_mascota(ficha, lang="es"):
+    tipo, etiqueta_familia, _, etiqueta_zonas, sin_zona = MASCOTA_TEXTOS[lang]
+    nombre = nombre_mascota(ficha, lang)
+    familia = familia_mascota(ficha["familia"], lang)
+    zonas = [zona_mascota(z, lang) for z in ficha["zonas"]]
+    ubicacion = f"{etiqueta_zonas}: {', '.join(zonas)}" if zonas else sin_zona
+    titulo = f"{nombre} · {tipo} · Aion 2 Forge"
+    descripcion = f"{nombre} ({tipo} · AION 2). {etiqueta_familia}: {familia}. {ubicacion}."
+    return titulo, descripcion
+
+
 def inyectar_head(html, *, titulo, descripcion, keywords=None, canonical=None, json_ld=None, lang=None):
     """Sustituye title/description/keywords y añade canonical + JSON-LD para bots."""
     if not html:

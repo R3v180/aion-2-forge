@@ -167,7 +167,7 @@
       var src = icono(p);
       var mapa = hrefMapa(p);
       var og = origen(p);
-      var ficha = "mascota.html?p=" + encodeURIComponent(p.id);
+      var ficha = esc(urlConIdioma(IDIOMA, "mascota.html?p=" + encodeURIComponent(p.id)));
       var accion = mapa
         ? '<a class="boton chico" href="' + mapa + '">' + esc(ui("ver_mapa")) + "</a>"
         : '<span class="mascota-sin">' + esc(og.tipo === "cofre" ? ui("solo_cofre") : ui("sin_mapa")) + "</span>";
@@ -248,7 +248,7 @@
         (src ? '<img class="mascota-escena-foto" alt="" width="148" height="148" src="' + esc(src) + '">' : "") +
         '<p class="mascota-credito"><span>' + esc(ui("girar")) + "</span></p></div>"
       : '<div class="mascota-retrato">' + (src ? '<img alt="" width="148" height="148" src="' + esc(src) + '">' : '<span class="mascota-letra">' + esc(nom(p).charAt(0)) + "</span>") + "</div>";
-    var html = '<p class="mascota-volver"><a class="enlace" href="mascotas.html">' + esc(ui("volver")) + "</a></p>" +
+    var html = '<p class="mascota-volver"><a class="enlace" href="' + esc(urlConIdioma(IDIOMA, "mascotas.html")) + '">' + esc(ui("volver")) + "</a></p>" +
       '<header class="mascota-hero ' + famCls + '">' + escena +
       '<div class="mascota-hero-texto"><p class="antetitulo">' + esc(famVisible(p.familia)) + "</p><h1>" + esc(nom(p)) + "</h1>" +
       '<p class="mascota-origen ficha"><span class="mascota-tag ' + og.tipo + '">' + esc(og.tag) + '</span><span class="mascota-origen-txt">' + esc(og.texto) + "</span></p>" +
@@ -401,6 +401,8 @@
     else if (rootHub) pintarHub(data);
   }).catch(function () {
     var el = rootFicha || rootHub;
-    if (el) el.innerHTML = '<p class="suave">' + esc(ui("nada")) + "</p>";
+    if (el && !el.querySelector("[data-mascotas-ssr]")) {
+      el.innerHTML = '<p class="suave">' + esc(ui("nada")) + "</p>";
+    }
   });
 })();

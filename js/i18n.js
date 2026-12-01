@@ -1102,8 +1102,14 @@ var TEXTOS = {
   "juego.json_puntos_copiado": { es: "Resumen de puntos copiado", en: "Point summary copied", fr: "Resonmen de puntos copiado", de: "Punktübersicht kopiert", pt: "Resumo do ponto copiado", ru: "Подводное резюме", ko: "Point 요약 copied", ja: "ポイント集計コピー" },
   "juego.puntos_puesto": { es: "puesto", en: "slotted", fr: "puesto", de: "geschlitzt", pt: "entalhado", ru: "слот", ko: "연락처", ja: "スロット" },
   "juego.puntos_leyenda": {
-    es: "Libres (puntos de habilidad y fragmentos de estigma) no salen aquí: dílos tú. Nv. del cliente = hab + arm. Fr = dae y no va dentro del Nv. pantalla = Nv. + dae. No restes el dae. Tope de hab 10, estigma 20. Coste del rango hab (no de la pantalla): 2-4=1, 5-7=2, 8-10=4. Estigma: 1-5=1, 6-10=2, 11-15=4, 16-20=8. Activa: specs en pantalla 8/12/20. Estigma: propiedades en 5/10/15/20. puesto = estigma en ranura.",
-    en: "Free skill points and stigma shards are not here: say them yourself. Client Lv. = skill + armor. Fr = dae and is not inside that Lv. screen = Lv. + dae. Do not subtract dae. Skill cap 10, stigma 20. Cost of the skill rank (not the screen number): 2-4=1, 5-7=2, 8-10=4. Stigma: 1-5=1, 6-10=2, 11-15=4, 16-20=8. Active specs at screen 8/12/20. Stigma properties at 5/10/15/20. slotted = stigma in a slot.", fr: "Libres (puntos de habilidad et fragmentos de estigma) ne sauen ici: dílos tú. Nv. du cliente = hab + arm. Fr = dae et ne va dentro du Nv. pantaula = Nv. + dae. No rces el dae. Tope de hab 10, estigma 20. Coste du rango hab (no de la pantaula): 2-4=1, 5-7=2, 8-10=4. Estigma: 1-5=1, 6-10=2, 11-15=4, 16-20=8. Activa: specs en pantaula 8/12/20. Estigma: propiedades en 5/10/15/20. puesto = estigma en ranura.", de: "Freie Fertigkeitspunkte und Stigmatisierungsscherben sind nicht hier: Sagen Sie sie selbst. Client Lv. = Fertigkeit + Rüstung. Fr = dae und ist nicht in diesem Lv. Bildschirm = Lv. + dae. Subtrahieren Sie Dae nicht. Fertigkeitskappe 10, Stigma 20. Kosten für den Fertigkeitsrang (nicht die Bildschirmnummer): 2-4 = 1, 5-7 = 2, 8-10 = 4. Stigma: 1-5 = 1, 6-10 = 2, 11-15 = 4, 16-20 = 8. Aktive Specs auf dem Bildschirm 8/12/20. Stigmaeigenschaften bei 5/10/15/20. geschlitzt = Stigma in einem Slot.", pt: "Pontos de habilidade livres e fragmentos de estigma não estão aqui: diga-os você mesmo. Cliente Lv. = habilidade + armadura. Fr = dae e não está dentro dessa tela Lv = Lv. + dae. Não subtrair dae. Capa de habilidade 10, estigma 20. Custo da classificação de habilidade (não o número da tela): 2-4=1, 5-7=2, 8-10=4. Estigma: 1-5=1, 6-10=2, 11-15=4, 16-20=8. Especificações ativas na tela 8/12/20. Propriedades do estigma em 5/10/15/20. entalhado = estigma em um slot.", ru: "Свободных очков мастерства и осколков стигмы здесь нет: скажите сами. Клиент Lv. = мастерство + броня. Fr = dae и не находится внутри экрана Lv. = Lv. + dae. Не вычитай Даэ. Навык 10, стигма 20. Стоимость звания мастера (не номер экрана): 2-4=1, 5-7=2, 8-10=4. Стигма: 1-5=1, 6-10=2, 11-15=4, 16-20=8. Активные характеристики на экране 8/12/20. Свойства стигмы на 5/10/15/20. slotted = stigma в слоте.", ko: "무료 기술 포인트와 stigma shards는 여기에 있지 않습니다 : 그들에게 자신을 말하십시오. 클라이언트 Lv. = 기술 + armor. Fr = dae는 Lv. 화면 = Lv. + dae 안에 있지 않습니다. 충청남도 천안시 서북구 스킬 캡 10, stigma 20. 기술 등급의 비용 (화면 번호 아닙니다): 2-4=1, 5-7=2, 8-10=4. Stigma: 1-5=1, 6-10=2, 11-15=4, 16-20=8. 화면 8/12/20의 활성 사양. 5/10/15/20의 Stigma 속성. 슬롯에 = stigma를 슬롯.", ja: "無料のスキルポイントとシグマシャードはここにいません。 クライアントLv. =スキル+鎧。 Fr = dae と Lv. スクリーン = Lv. + dae の内側にはありません。 dae を差し引かないでください。 スキルキャップ10、stigma 20。 スキルランクのコスト(画面番号ではありません):2-4 = 1、5-7 = 2、8-10 = 4。 Stigma:1-5 = 1、6-10 = 2、11-15 = 4、16-20 = 8。 画面でアクティブなスペック 8/12/20. 5/10/15/20 で Stigma プロパティ. スロット = スロットの stigma."
+    es: "Añade tus puntos de habilidad y fragmentos de estigma libres. El total publicado (skillLevel) = hab + dae + arm. hab es el rango entrenado. Tope: habilidad 10, estigma 20. Coste por rango de habilidad: 2–4 = 1, 5–7 = 2, 8–10 = 4. Estigma: 1–5 = 1, 6–10 = 2, 11–15 = 4, 16–20 = 8. Especializaciones de activa en el nivel total 8/12/20. Propiedades de estigma en 5/10/15/20. puesto = estigma en ranura.",
+    en: "Add your available skill points and stigma shards. Published total (skillLevel) = hab + dae + arm. hab is the trained rank. Caps: skill 10, stigma 20. Cost per skill rank: 2–4 = 1, 5–7 = 2, 8–10 = 4. Stigma: 1–5 = 1, 6–10 = 2, 11–15 = 4, 16–20 = 8. Active skill specializations at total levels 8/12/20. Stigma properties at 5/10/15/20. slotted = stigma in a slot.",
+    fr: "Ajoute tes points de compétence et fragments de stigma disponibles. Total publié (skillLevel) = hab + dae + arm. hab désigne le rang entraîné. Maximum : compétence 10, stigma 20. Coût par rang de compétence : 2–4 = 1, 5–7 = 2, 8–10 = 4. Stigma : 1–5 = 1, 6–10 = 2, 11–15 = 4, 16–20 = 8. Spécialisations actives aux niveaux totaux 8/12/20. Propriétés de stigma à 5/10/15/20. puesto = stigma équipé.",
+    de: "Ergänze deine verfügbaren Fertigkeitspunkte und Stigmafragmente. Veröffentlichtes Gesamtlevel (skillLevel) = hab + dae + arm. hab ist der trainierte Rang. Höchstrang: Fertigkeit 10, Stigma 20. Kosten je Fertigkeitsrang: 2–4 = 1, 5–7 = 2, 8–10 = 4. Stigma: 1–5 = 1, 6–10 = 2, 11–15 = 4, 16–20 = 8. Spezialisierungen aktiver Fertigkeiten bei Gesamtlevel 8/12/20. Stigmaeigenschaften bei 5/10/15/20. geschlitzt = Stigma ausgerüstet.",
+    pt: "Indica os pontos de habilidade e fragmentos de estigma disponíveis. Total publicado (skillLevel) = hab + dae + arm. hab é o nível treinado. Limites: habilidade 10, estigma 20. Custo por nível de habilidade: 2–4 = 1, 5–7 = 2, 8–10 = 4. Estigma: 1–5 = 1, 6–10 = 2, 11–15 = 4, 16–20 = 8. Especializações ativas nos níveis totais 8/12/20. Propriedades de estigma em 5/10/15/20. entalhado = estigma equipado.",
+    ru: "Укажи свободные очки навыков и осколки стигм. Опубликованный уровень (skillLevel) = hab + dae + arm. hab — изученный ранг. Максимум: навык 10, стигма 20. Цена ранга навыка: 2–4 = 1, 5–7 = 2, 8–10 = 4. Стигма: 1–5 = 1, 6–10 = 2, 11–15 = 4, 16–20 = 8. Специализации активных навыков на общих уровнях 8/12/20. Свойства стигм на уровнях 5/10/15/20. Отметка установки означает, что стигма в ячейке.",
+    ko: "남은 스킬 포인트와 스티그마 조각을 입력하세요. 공개 총 레벨(skillLevel) = hab + dae + arm. hab는 훈련 레벨입니다. 최대 레벨: 스킬 10, 스티그마 20. 스킬 레벨당 비용: 2–4 = 1, 5–7 = 2, 8–10 = 4. 스티그마: 1–5 = 1, 6–10 = 2, 11–15 = 4, 16–20 = 8. 액티브 스킬 특화는 총 레벨 8/12/20에 열립니다. 스티그마 속성은 5/10/15/20에 열립니다. 장착 표시는 슬롯에 넣은 스티그마입니다.",
+    ja: "未使用のスキルポイントとスティグマの破片を入力してください。公開総レベル（skillLevel）= hab + dae + arm。habは習得レベルです。上限はスキル10、スティグマ20。スキルのレベル別費用：2–4 = 1、5–7 = 2、8–10 = 4。スティグマ：1–5 = 1、6–10 = 2、11–15 = 4、16–20 = 8。アクティブスキルの特化は総レベル8/12/20。スティグマの特性は5/10/15/20。装着済みはスロットに入っているスティグマです。"
   },
   "juego.json_copiar": { es: "Copiar JSON NC", en: "Copy NC JSON", fr: "Copiar JSON NC", de: "Kopie von NC JSON", pt: "Copiar NC JSON", ru: "Копия NC JSON", ko: "NC JSON 복사", ja: "コピーNC JSON" },
   "juego.json_descargar": { es: "Descargar JSON", en: "Download JSON", fr: "Descargar JSON", de: "Download JSON", pt: "Baixar JSON", ru: "Скачать JSON", ko: "JSON 다운로드", ja: "JSONをダウンロード" },
@@ -1111,15 +1117,60 @@ var TEXTOS = {
     es: "Exporta todos los datos que NCSOFT publica de este personaje (para pegarlos en una IA o guardarlos).",
     en: "Export all data NCSOFT publishes for this character (to paste into an AI or save).", fr: "Export Tous data NCSOFT publishes pour ce personnage (à paste into an AI ou Enregistrer).", de: "Exportieren Sie alle Daten, die NCSOFT für dieses Zeichen veröffentlicht (zum Einfügen in eine KI oder zum Speichern).", pt: "Exportar todos os dados que o NCSOFT publica para este caractere (para colar em uma IA ou salvar).", ru: "Экспортировать все данные, которые NCSOFT публикует для этого персонажа (вставить в ИИ или сохранить).", ko: "이 문자에 대한 모든 데이터 NCSOFT 출판 (AI 또는 저장에 붙여 넣기).", ja: "すべてのデータをエクスポートする NCSOFT はこの文字(AI に貼り付けるか、保存する)のために公開します。"
   },
+  "mascotas.seo.desc": {
+    es: "Catálogo de mascotas de AION 2 por familia. Consulta cuántas almas necesitas y abre el mapa de sus puntos de aparición.",
+    en: "Browse AION 2 pets by family. Check how many souls you need and open the map of their spawn points.",
+    fr: "Catalogue des familiers d’AION 2 par famille. Consulte le nombre d’âmes nécessaires et les points d’apparition sur la carte.",
+    de: "Begleiter in AION 2 nach Familie. Sieh nach, wie viele Seelen du brauchst und wo sie auf der Karte erscheinen.",
+    pt: "Catálogo de mascotes de AION 2 por família. Consulte quantas almas precisa e veja no mapa os pontos onde aparecem.",
+    ru: "Каталог питомцев AION 2 по семействам. Узнай, сколько душ нужно и где находятся точки появления на карте.",
+    ko: "AION 2 펫을 계열별로 찾아보세요. 필요한 영혼 수와 지도에 표시된 출현 지점을 확인할 수 있습니다.",
+    ja: "AION 2のペットを系統別に探せます。必要な魂の数と、出現地点のマップを確認できます。"
+  },
+  "mascotas.almas.invocar": { es: "Almas para invocar", en: "Souls to summon", fr: "Âmes pour invoquer", de: "Seelen zum Beschwören", pt: "Almas para invocar", ru: "Души для призыва", ko: "소환에 필요한 영혼", ja: "召喚に必要な魂" },
+  "mascotas.almas.nivel3": { es: "Almas en total hasta el nivel 3", en: "Total souls to level 3", fr: "Total d’âmes jusqu’au niveau 3", de: "Seelen insgesamt bis Stufe 3", pt: "Total de almas até o nível 3", ru: "Всего душ до 3-го уровня", ko: "3레벨까지 필요한 영혼 합계", ja: "レベル3までに必要な魂の合計" },
+  "mascotas.almas.origen": { es: "Dónde conseguir la mascota o sus almas", en: "Where to get the pet or its souls", fr: "Où obtenir le familier ou ses âmes", de: "Fundorte für den Begleiter oder seine Seelen", pt: "Onde conseguir o mascote ou as suas almas", ru: "Где получить питомца или его души", ko: "펫 또는 영혼 획득처", ja: "ペットや魂の入手先" },
+  "mascotas.mapa.puntos": { es: "Puntos de aparición en el mapa", en: "Spawn points on the map", fr: "Points d’apparition sur la carte", de: "Spawnpunkte auf der Karte", pt: "Pontos de aparecimento no mapa", ru: "Точки появления на карте", ko: "지도에 표시된 출현 지점", ja: "マップの出現地点" },
+  "juego.configuracion_publicada": {
+    es: "NCSOFT muestra una sola configuración de habilidades. La ficha no indica cuál es ni si está activa en el juego.",
+    en: "NCSOFT shows one skill loadout. The profile does not identify it or confirm whether it is active in the game.",
+    fr: "NCSOFT affiche une seule configuration de compétences. La fiche ne précise ni laquelle ni si elle est active en jeu.",
+    de: "NCSOFT zeigt eine Fertigkeitskonfiguration. Das Profil nennt weder die Konfiguration noch ihren Aktivstatus im Spiel.",
+    pt: "A NCSOFT mostra uma única configuração de habilidades. A ficha não informa qual é nem se está ativa no jogo.",
+    ru: "NCSOFT показывает один набор навыков. В профиле не указано, какой это набор и активен ли он в игре.",
+    ko: "NCSOFT는 스킬 설정 하나만 공개합니다. 프로필에는 어떤 설정인지 또는 게임에서 활성 상태인지 표시되지 않습니다.",
+    ja: "NCSOFTが公開するスキル構成は1つです。プロフィールには構成の番号やゲーム内での有効状態は表示されません。"
+  },
   "juego.json_aviso": {
-    es: "Datos publicados por NCSOFT vía Aion 2 Forge. nivel = hab + daevanion + armadura. El Nv. del cliente ya incluye la armadura y no el Daevanion (Fr). No restes el dae. Especializaciones elegidas, barra y macro no vienen en la API.",
-    en: "Data published by NCSOFT via Aion 2 Forge. nivel = skill + daevanion + armor. The client Lv. already includes armor and not Daevanion (Fr). Do not subtract dae. Chosen specializations, hotbar and macro are not in the API.", fr: "Datos publicados por NCSOFT vía Aion 2 Forge. nivel = hab + daevanion + armadura. El Nv. du cliente déjà incluye la armadura et ne el Daevanion (Fr). No rces el dae. Spécializaciones elegidas, barra et macro ne vienen en la API.", de: "Daten veröffentlicht von NCSOFT über Aion 2 Forge. nivel = Fertigkeit + Daevanion + Rüstung. Der Client Lv. enthält bereits Rüstung und nicht Daevanion (Fr). Subtrahieren Sie Dae nicht. Ausgewählte Spezialisierungen, Hotbar und Makro sind nicht in der API.", pt: "Dados publicados pela NCSOFT via Aion 2 Forge. nivel = habilidade + daevanion + armadura. O cliente Lv. já inclui armadura e não Daevanion (Fr). Não subtrair dae. Especializações escolhidas, hotbar e macro não estão na API.", ru: "Данные опубликованы NCSOFT через Aion 2 Forge. nivel = skills + daevanion + armor. Клиент Lv. уже включает в себя доспехи, а не Daevanion. Не вычитай Даэ. Выбранные специализации, hotbar и macro не входят в API.", ko: "Aion 2 Forge를 통해 NCSOFT에 의해 출판 된 데이터. nivel = 기술 + daevanion + armor. 클라이언트 Lv. 이미 armor 및 Daevanion (Fr)가 포함되어 있습니다. 충청남도 천안시 서북구 Chosen specializations, hotbar 및 매크로는 API에 없습니다.", ja: "Aion 2 Forge 経由で NCSOFT によって公開されたデータ。 nivel = スキル + daevanion + 装甲。 クライアントLv. 既に装甲とデバニオン(Fr)が含まれていません。 dae を差し引かないでください。 API では、特殊化、ホットバー、マクロの選定は行いません。"
+    es: "Datos publicados por NCSOFT vía Aion 2 Forge. La API no indica las especializaciones elegidas, la barra ni la macro.",
+    en: "Data published by NCSOFT via Aion 2 Forge. The API does not include selected specializations, the hotbar or the macro.",
+    fr: "Données publiées par NCSOFT via Aion 2 Forge. L’API ne fournit ni les spécialisations choisies, ni la barre, ni la macro.",
+    de: "Von NCSOFT über Aion 2 Forge veröffentlichte Daten. Die API enthält keine gewählten Spezialisierungen, Aktionsleiste oder Makro.",
+    pt: "Dados publicados pela NCSOFT via Aion 2 Forge. A API não inclui as especializações escolhidas, a barra de atalhos nem a macro.",
+    ru: "Данные NCSOFT через Aion 2 Forge. API не предоставляет выбранные специализации, панель навыков и макрос.",
+    ko: "Aion 2 Forge가 제공하는 NCSOFT 공개 데이터입니다. API에는 선택한 특화, 스킬 바, 매크로가 포함되지 않습니다.",
+    ja: "Aion 2 Forge経由のNCSOFT公開データです。APIには選択済みの特化、スキルバー、マクロは含まれません。"
   },
   "juego.json_nivel": {
-    es: "Nivel efectivo: hab + daevanion + armadura. El Nv. del cliente es hab + armadura; el Fr es el Daevanion, aparte.",
-    en: "Effective level: skill + daevanion + armor. The client Lv. is skill + armor; Fr is Daevanion, on top.", fr: "Effective Niveau: compétence + daevanion + armor. Le client Lv. is compétence + armor; Fr is Daevanion, sur top.", de: "Effektives Level: Fertigkeit + Daevanion + Rüstung. Der Client Lv. ist Skill + Rüstung; Fr ist Daevanion, oben.", pt: "Nível eficaz: habilidade + daevanion + armadura. O cliente Lv. é habilidade + armadura; Fr é Daevanion, no topo.", ru: "Эффективный уровень: мастерство + дэванион + броня. Клиент Lv. - это мастерство + броня; Fr - Дэванион, сверху.", ko: "효과적인 수준: 기술 + daevanion + armor. 클라이언트 Lv.는 기술 + armor입니다; Fr는 대방, 위에.", ja: "効果的なレベル:スキル+デバンジョン+アーマー。 クライアントLv.はスキル+鎧です。FrはDaevanionです。"
+    es: "Nivel total publicado por NCSOFT (skillLevel). Incluye el rango entrenado, Daevanion y el equipo.",
+    en: "Total level published by NCSOFT (skillLevel), including trained rank, Daevanion and gear.",
+    fr: "Niveau total publié par NCSOFT (skillLevel), avec le rang entraîné, le Daevanion et l’équipement.",
+    de: "Von NCSOFT veröffentlichtes Gesamtlevel (skillLevel), inklusive trainiertem Rang, Daevanion und Ausrüstung.",
+    pt: "Nível total publicado pela NCSOFT (skillLevel), incluindo o nível treinado, Daevanion e equipamento.",
+    ru: "Общий уровень NCSOFT (skillLevel): изученный ранг, даэванион и экипировка.",
+    ko: "NCSOFT가 공개한 총 레벨(skillLevel)에는 훈련 레벨, 데바니온, 장비가 포함됩니다.",
+    ja: "NCSOFTが公開する総レベル（skillLevel）には、習得レベル、デーヴァニオン、装備が含まれます。"
   },
-  "juego.json_hab": { es: "Puntos gastados. El Nv. del cliente menos la armadura.", en: "Points spent. Client Lv. minus armor.", fr: "Puntos gastados. El Nv. du cliente moins la armadura.", de: "Ausgegebene Punkte. Client Lv. minus Rüstung.", pt: "Pontos gastos. Cliente LV menos armadura.", ru: "Очки потрачены. Клиент Льв. минус броня.", ko: "관련 상품 클라이언트 Lv. minus 기갑.", ja: "ポイントを費やしました。 クライアントLv.マイナスの装甲。" },
+  "juego.json_hab": {
+    es: "Rango entrenado: nivel total menos los bonus de Daevanion y equipo.",
+    en: "Trained rank: total level minus Daevanion and gear bonuses.",
+    fr: "Rang entraîné : niveau total moins les bonus de Daevanion et d’équipement.",
+    de: "Trainierter Rang: Gesamtlevel abzüglich der Boni von Daevanion und Ausrüstung.",
+    pt: "Nível treinado: nível total menos os bônus de Daevanion e equipamento.",
+    ru: "Изученный ранг: общий уровень за вычетом бонусов даэваниона и экипировки.",
+    ko: "훈련 레벨: 총 레벨에서 데바니온과 장비 보너스를 뺀 값입니다.",
+    ja: "習得レベルは、総レベルからデーヴァニオンと装備のボーナスを引いた値です。"
+  },
   "juego.json_dae": { es: "Niveles que dan los nodos de Daevanion abiertos.", en: "Levels from open Daevanion nodes.", fr: "Niveaus de Ouvrir Daevanion Nondes.", de: "Level von offenen Daevanion-Knoten.", pt: "Níveis de nós abertos Daevanion.", ru: "Уровни из открытых узлов Daevanion.", ko: "Open Daevanion 노드의 레벨.", ja: "Daevanion ノードのオープンレベル" },
   "juego.json_arm": { es: "Niveles que dan las líneas de habilidad del equipo.", en: "Levels from gear skill lines.", fr: "Niveaus de Équipement compétence lines.", de: "Niveaus von den Fertigkeitslinien.", pt: "Níveis das linhas de artes.", ru: "Уровни из линий навыков передачи.", ko: "기어 기술 라인의 레벨.", ja: "ギアのスキルラインからのレベル。" },
   "juego.json_origen": {
@@ -1859,6 +1910,9 @@ function idiomaGuardado() {
 var BASE_CANONICA = "https://aion-2-forge.onrender.com";
 function urlPublica(lang) {
   var path = location.pathname.replace(/^\/aion-2-forge(?=\/|$)/, "") || "/";
+  if (path === "/" || path === "/index.html") {
+    return BASE_CANONICA + "/" + (lang && lang !== "es" ? "?lang=" + lang : "");
+  }
   var u = new URL(path, BASE_CANONICA);
   var q = new URLSearchParams(location.search);
   q.forEach(function (v, k) {

@@ -521,8 +521,15 @@ def _completar_pieza(item, clase):
 def completar_ficha(clase, ficha):
     """Rellena nombre_es vacío y normaliza el grado. No escribe en la base."""
     f = dict(ficha or {})
+    f["configuraciones_habilidad"] = configuraciones_publicadas()
     f["equipo"] = [_completar_pieza(dict(x), clase) if isinstance(x, dict) else x for x in (f.get("equipo") or [])]
     return f
+
+
+def configuraciones_publicadas():
+    """La consulta pública documentada por el cliente web entrega una skillList sin índice."""
+    return {"cantidad_publicada": 1, "indice_publicado": None,
+            "seleccion_disponible": False, "activa_en_juego_confirmada": False}
 
 
 def _tableros(clase):
@@ -735,6 +742,7 @@ def leer(character_id, server_id, forzar=False, region=None):
             "tableros_dae": tableros_dae,
             "ranking": ranking,
             "habilidades": habilidades,
+            "configuraciones_habilidad": configuraciones_publicadas(),
             "nodos": nodos[:600],
             "bonus": bonus,
             "bonus_equipo": {k: v for k, v in bonus_eq.items() if v},
@@ -778,24 +786,25 @@ def leer_gremio(character_id, server_id, region=None):
 def datos_desde_ficha(clase, ficha, nivel=None):
     """Habilidades, Daevanion y equipo desde la ficha NC (solo lo que NC publica).
 
-    El Nv. de NC es los puntos gastados más la armadura. El Daevanion (el Fr del cliente)
-    no va dentro de ese Nv. y no se resta. Se quita solo el equipo para guardar los puntos.
+    skillLevel es el total publicado, incluidos equipo y Daevanion. Ambos se descuentan
+    para reconstruir el rango entrenado; el visor vuelve a sumarlos una sola vez.
     Especializaciones elegidas, barra y macro no vienen de NC: no se inventan.
     """
     ficha = ficha or {}
     armadura = ficha.get("bonus_equipo") or {}
+    bonus = ficha.get("bonus") or {}
     habs, ficha_habs, cat = {}, ficha.get("habilidades") or {}, reglas.catalogo(clase)
     for sid, h in ficha_habs.items():
         if not isinstance(h, dict) or not h.get("aprendida"):
             continue
-        nv = int(h.get("nivel") or 0) - int(armadura.get(str(sid)) or 0)
+        nv = int(h.get("nivel") or 0) - int(armadura.get(str(sid)) or 0) - int(bonus.get(str(sid)) or 0)
         info = cat.get(str(sid)) or {"tipo": h.get("cat") or "activa"}
         nv = max(0, min(reglas.tope_habilidad(info, nivel), nv))
         if nv:
             habs[str(sid)] = {"nivel": nv, "esp": []}
     datos = {
         "habilidades": habs,
-        "daevanion": {"presets": [{"nombre": "En el juego", "nodos": ficha.get("nodos") or []}]},
+        "daevanion": {"presets": [{"nombre": "NCSOFT", "nodos": ficha.get("nodos") or []}]},
         "presets": [],
         "equipo": equipo.desde_ficha(clase, ficha.get("equipo")),
     }

@@ -130,8 +130,8 @@ var Juego = (function () {
     api = parseInt(api, 10) || 0;
     dae = parseInt(dae, 10) || 0;
     arm = parseInt(arm, 10) || 0;
-    var hab = Math.max(0, api - arm);
-    return { hab: hab, dae: dae, arm: arm, pantalla: hab + dae + arm };
+    var hab = Math.max(0, api - dae - arm);
+    return { hab: hab, dae: dae, arm: arm, pantalla: api };
   }
   function payloadNc() {
     var B = CTX && CTX.B, p = (B && B.personaje) || {};
@@ -161,10 +161,15 @@ var Juego = (function () {
       if (de.length) habs[id].armadura_de = de;
     });
     f.habilidades = habs;
+    f.configuraciones_habilidad = f.configuraciones_habilidad || {
+      cantidad_publicada: 1, indice_publicado: null,
+      seleccion_disponible: false, activa_en_juego_confirmada: false
+    };
     return {
       fuente: "NCSOFT vía Aion 2 Forge",
       aviso: t("juego.json_aviso"),
       leyenda: {
+        configuracion: t("juego.configuracion_publicada"),
         nivel: t("juego.json_nivel"),
         hab: t("juego.json_hab"),
         daevanion: t("juego.json_dae"),

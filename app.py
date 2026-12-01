@@ -12,9 +12,9 @@ import urllib.parse
 import urllib.request
 from collections import defaultdict, deque
 from datetime import date, datetime, timedelta, timezone
-from functools import wraps
+from functools import lru_cache, wraps
 
-from flask import Flask, abort, jsonify, request, send_from_directory, session
+from flask import Flask, abort, jsonify, redirect, request, send_from_directory, session
 from flask_compress import Compress
 from psycopg.types.json import Jsonb
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -2826,7 +2826,7 @@ def _rellenar_data_t(html, lang):
         return f"<{tag}{attrs}>{html_lib.escape(str(txt))}</{tag}>"
 
     return re.sub(
-        r"<(span|a|b|small|h2|p|button)(\s[^>]*\bdata-t=\"[^\"]+\"[^>]*)>(.*?)</\1>",
+        r"<(span|a|b|small|h[12]|p|button)(\s[^>]*\bdata-t=\"[^\"]+\"[^>]*)>(.*?)</\1>",
         sub,
         html,
         flags=re.S,
@@ -2845,7 +2845,7 @@ def _inyectar_faq_home(html, lang):
     html = _hero_por_idioma(_rellenar_data_t(html, lang), lang)
     titulo, desc, keys = seo.meta_faq(lang)
     # Mantener título de home; solo añadir JSON-LD FAQ + bloque HTML
-    can = seo.url_pagina("index.html", lang)
+    can = seo.url_pagina("", None if lang == "es" else lang)
     items = seo.faq_items()
     # Inyectar schema FAQPage (además del head social)
     ld = seo.json_ld_faq(lang)
@@ -2980,6 +2980,18 @@ def inicio():
     return app.response_class(html, mimetype="text/html; charset=utf-8")
 
 
+@app.get("/index.html")
+def inicio_legacy():
+    params = request.args.to_dict(flat=False)
+    lang = _lang_req()
+    if lang == "es":
+        params.pop("lang", None)
+    else:
+        params["lang"] = [lang]
+    query = urllib.parse.urlencode(params, doseq=True)
+    return redirect("/" + (f"?{query}" if query else ""), code=301)
+
+
 @app.get("/robots.txt")
 def robots_txt():
     return send_from_directory(RAIZ, "robots.txt", mimetype="text/plain")
@@ -3028,6 +3040,102 @@ def _leer_html(nombre):
         return raw.decode("utf-8")
     except UnicodeDecodeError:
         return raw.decode("latin-1")
+
+
+@lru_cache(maxsize=1)
+def _mascotas_por_id():
+    catalogo = json.loads((RAIZ / "data" / "mascotas.json").read_text(encoding="utf-8"))
+    return {ficha["id"]: ficha for ficha in catalogo["mascotas"]}
+
+
+@app.get("/mascotas.html")
+def mascotas_html_seo():
+    lang = _lang_req()
+    pack = _pack_ui(lang)
+    titulo = f'{pack["nav.mascotas"]} · AION 2 · Aion 2 Forge'
+    descripcion = pack["mascotas.seo.desc"]
+    familias = defaultdict(list)
+    for pid, ficha in _mascotas_por_id().items():
+        familias[ficha["familia"]].append((seo.nombre_mascota(ficha, lang), pid))
+    secciones = []
+    for familia, fichas in familias.items():
+        enlaces = []
+        for nombre, pid in sorted(fichas, key=lambda ficha: ficha[0].casefold()):
+            query = urllib.parse.urlencode({"p": pid, "lang": lang})
+            enlaces.append(f'<li><a href="mascota.html?{html_lib.escape(query)}">{html_lib.escape(nombre)}</a></li>')
+        etiqueta = html_lib.escape(seo.familia_mascota(familia, lang))
+        secciones.append(f'<details><summary>{etiqueta} ({len(fichas)})</summary><ul>{"".join(enlaces)}</ul></details>')
+    html = _leer_html("mascotas.html").replace(
+        '<p class="suave">…</p>',
+        (
+            f'<section data-mascotas-ssr><h1>{html_lib.escape(titulo)}</h1>'
+            f'<p class="suave">{html_lib.escape(descripcion)}</p>{"".join(secciones)}</section>'
+        ),
+        1,
+    )
+    html = seo.inyectar_head(
+        html, titulo=titulo, descripcion=descripcion,
+        canonical=seo.url_pagina("mascotas.html", lang), lang=lang,
+    )
+    return app.response_class(html, mimetype="text/html; charset=utf-8")
+
+
+@app.get("/mascota.html")
+def mascota_html_seo():
+    lang = _lang_req()
+    pid = request.args.get("p", "")
+    if not pid:
+        return redirect(f"/mascotas.html?lang={lang}")
+    ficha = _mascotas_por_id().get(pid)
+    if ficha is None:
+        abort(404)
+    pack = _pack_ui(lang)
+    titulo, descripcion = seo.meta_mascota(ficha, lang)
+    nombre = seo.nombre_mascota(ficha, lang)
+    valores = []
+    for clave, etiqueta in (("almas", "mascotas.almas.invocar"), ("almas3", "mascotas.almas.nivel3")):
+        if ficha[clave]:
+            valores.append(f"<dt>{html_lib.escape(pack[etiqueta])}</dt><dd>{ficha[clave]}</dd>")
+    conteo = f'<dl>{"".join(valores)}</dl>' if valores else ""
+    enlaces = []
+    for zona in sorted(ficha["zonas"], key=lambda zona: zona["puntos"], reverse=True):
+        query = urllib.parse.urlencode({
+            "z": zona["z"], "c": "mascotas", "q": ficha["n"].get("en") or nombre, "lang": lang,
+        })
+        etiqueta = html_lib.escape(seo.zona_mascota(zona, lang))
+        puntos = zona["puntos"]
+        enlaces.append(f'<li><a href="mapa.html?{html_lib.escape(query)}">{etiqueta}</a> ({puntos})</li>')
+    mapa = ""
+    if enlaces:
+        mapa = (
+            f'<h2>{html_lib.escape(pack["mascotas.mapa.puntos"])}</h2>'
+            f'<ul>{"".join(enlaces)}</ul>'
+        )
+    fuentes = []
+    for entrada in ficha["drops"] + ficha["otros"]:
+        nombres = entrada["n"]
+        nombre_fuente = nombres.get(lang) or nombres.get("en")
+        if nombre_fuente and nombre_fuente not in fuentes:
+            fuentes.append(nombre_fuente)
+    obtencion = ""
+    if fuentes:
+        items = "".join(f"<li>{html_lib.escape(nombre_fuente)}</li>" for nombre_fuente in fuentes)
+        obtencion = f'<h2>{html_lib.escape(pack["mascotas.almas.origen"])}</h2><ul>{items}</ul>'
+    html = _leer_html("mascota.html").replace(
+        '<p class="suave">…</p>',
+        (
+            '<section data-mascotas-ssr>'
+            f'<p><a href="mascotas.html?lang={lang}">{html_lib.escape(pack["nav.mascotas"])}</a></p>'
+            f'<h1>{html_lib.escape(nombre)}</h1><p class="suave">{html_lib.escape(descripcion)}</p>'
+            f'{conteo}{mapa}{obtencion}</section>'
+        ),
+        1,
+    )
+    html = seo.inyectar_head(
+        html, titulo=titulo, descripcion=descripcion,
+        canonical=seo.url_pagina("mascota.html", lang, p=pid), lang=lang,
+    )
+    return app.response_class(html, mimetype="text/html; charset=utf-8")
 
 
 @app.get("/build.html")
@@ -3156,12 +3264,18 @@ def pagina(pagina):
     if not re.fullmatch(r"[a-z0-9-]+", pagina) or not (RAIZ / f"{pagina}.html").is_file():
         abort(404)
     lang = _lang_req()
-    # Home indexable con FAQ (misma que /)
-    if pagina == "index":
-        html = _inyectar_faq_home(_leer_html("index.html"), lang)
-        return app.response_class(html, mimetype="text/html; charset=utf-8")
-    # Rutas con SSR propio (build/noticia/faq) se registran antes; aquí el resto.
-    html = seo.localizar_assets_html(_leer_html(f"{pagina}.html"), lang)
+    # Las rutas específicas con SSR se resuelven antes que esta.
+    html = _leer_html(f"{pagina}.html")
+    if pagina in ("campo", "datos", "espia", "nota"):
+        pack = _pack_ui(lang)
+        html = seo.inyectar_head(
+            _rellenar_data_t(html, lang),
+            titulo=pack.get(f"seo.{pagina}.title"),
+            descripcion=pack.get(f"seo.{pagina}.desc"),
+            canonical=seo.url_pagina(f"{pagina}.html", lang), lang=lang,
+        )
+    else:
+        html = seo.localizar_assets_html(html, lang)
     return app.response_class(html, mimetype="text/html; charset=utf-8")
 
 

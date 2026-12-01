@@ -319,6 +319,7 @@
     if (B.espia) cuerpo += '<div class="panel aviso-lectura">' + esc(t("espia.solo_lectura")) + "</div>";
     else if (B.juego) cuerpo += '<div class="panel aviso-lectura">' + esc(t("build.solo_lectura")) + "</div>";
     else if (B.propia && !editando) cuerpo += '<p class="pista-editar">' + esc(t("build.pulsa_editar")) + "</p>";
+    if (B.espia || B.juego) cuerpo += '<div class="panel aviso-lectura">' + esc(t("juego.configuracion_publicada")) + "</div>";
     if (editando) cuerpo += formularioDatos();
     else if (B.descripcion) cuerpo += '<div class="panel descripcion-build" style="margin-bottom:22px">' + esc(B.descripcion) + "</div>";
     if (B.propia || !editando) {
