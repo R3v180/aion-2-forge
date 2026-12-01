@@ -119,6 +119,3516 @@
     "grietas": 0,
     "monolitos": 2
    }
+  },
+  {
+   "slug": "poeta",
+   "nombre": {
+    "es": "Poeta",
+    "en": "Poeta",
+    "fr": "Poéta",
+    "de": "Poeta",
+    "pt": "Poeta",
+    "ru": "Фоэта",
+    "ko": "포에타",
+    "ja": "ポエタ"
+   },
+   "fac": "elyos",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "ishalgen",
+   "nombre": {
+    "es": "Ishalgen",
+    "en": "Ishalgen",
+    "fr": "Ishalgen",
+    "de": "Ishalgen",
+    "pt": "Ishalgen",
+    "ru": "Исхальген",
+    "ko": "이스할겐",
+    "ja": "イスハルゲン"
+   },
+   "fac": "asmodian",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "chaotic-outer-reshanta",
+   "nombre": {
+    "es": "Piso Exterior de la Reshanta del Caos",
+    "en": "Chaotic Outer Reshanta",
+    "fr": "Reshanta Extérieur du Chaos",
+    "de": "Chaotisches Äußeres Reshanta",
+    "pt": "Abismo Exterior",
+    "ru": "Внешний уровень Арэшурата хаоса",
+    "ko": "혼돈의 에레슈란타 표층",
+    "ja": "混沌のエレシュランタ表層"
+   },
+   "fac": "abyss",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "subjugation-closed",
+   "nombre": {
+    "es": "Subyugación finalizada",
+    "en": "Subjugation Closed",
+    "fr": "Fin de la Neutralisation",
+    "de": "Unterwerfung beenden",
+    "pt": "Subjugation Closed",
+    "ru": "Покорение завершено",
+    "ko": "토벌전 종료",
+    "ja": "討伐戦終了"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "beritra-brigade-fortress",
+   "nombre": {
+    "es": "Fortaleza de la Brigada de Beritra",
+    "en": "Beritra Brigade Fortress",
+    "fr": "Forteresse du Bataillon Beritra",
+    "de": "Feste der Beritrabrigade",
+    "pt": "Beritra Brigade Fortress",
+    "ru": "Крепость армии Бритры",
+    "ko": "브리트라 군단 요새",
+    "ja": "ベリトラ軍団要塞"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "orcus-s-grave",
+   "nombre": {
+    "es": "Tumba de Orcus",
+    "en": "Orcus's Grave",
+    "fr": "Tombeau d'Orcus",
+    "de": "Orcus' Grab",
+    "pt": "Orcus's Grave",
+    "ru": "Гробница Оркуса",
+    "ko": "오르쿠스의 무덤",
+    "ja": "オルクスの墓"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "fafnite-forge",
+   "nombre": {
+    "es": "Refinería de Fafnite",
+    "en": "Fafnite Forge",
+    "fr": "Fonderie de Fafnite",
+    "de": "Fafnitschmelze",
+    "pt": "Fafnite Forge",
+    "ru": "Плавильня фафнита",
+    "ko": "파프나이트 제련소",
+    "ja": "ファフナイト精錬所"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "silent-graveyard",
+   "nombre": {
+    "es": "Cementerio Silencioso",
+    "en": "Silent Graveyard",
+    "fr": "Tombeau du Silence",
+    "de": "Schweigender Friedhof",
+    "pt": "Silent Graveyard",
+    "ru": "Пантеон безмолвия",
+    "ko": "침묵의 묘역",
+    "ja": "沈黙の墓域"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "fafnite-amphitheater",
+   "nombre": {
+    "es": "Cuenca de Fafnite",
+    "en": "Fafnite Amphitheater",
+    "fr": "Bassin de Fafnite",
+    "de": "Fafnitkessel",
+    "pt": "Fafnite Amphitheater",
+    "ru": "Низина фафнита",
+    "ko": "파프나이트 분지",
+    "ja": "ファフナイト盆地"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "dream-crossroad",
+   "nombre": {
+    "es": "Encrucijada Onírica",
+    "en": "Dream Crossroad",
+    "fr": "Croisée des Rêves",
+    "de": "Trivium der Träume",
+    "pt": "Dream Crossroad",
+    "ru": "Перепутье снов",
+    "ko": "꿈의 갈림길",
+    "ja": "夢の分かれ道"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "dream-of-torment",
+   "nombre": {
+    "es": "Sueño del Dolor",
+    "en": "Dream of Torment",
+    "fr": "Rêve de Souffrance",
+    "de": "Traum des Schmerzes",
+    "pt": "Dream of Torment",
+    "ru": "Сон страданий",
+    "ko": "고통의 꿈",
+    "ja": "苦痛の夢"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "narun-s-dream",
+   "nombre": {
+    "es": "Sueño de Narun",
+    "en": "Narun's Dream",
+    "fr": "Rêve de Narun",
+    "de": "Naruns Traum",
+    "pt": "Narun's Dream",
+    "ru": "Сон Наруна",
+    "ko": "나룬의 꿈",
+    "ja": "ナルンの夢"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "subspace-of-ascension",
+   "nombre": {
+    "es": "Subespacio del Ascenso",
+    "en": "Subspace of Ascension",
+    "fr": "Sous-Espace d'Éveil",
+    "de": "Limbus des Aszensus",
+    "pt": "Subspace of Ascension",
+    "ru": "Пространственный карман пробуждения",
+    "ko": "각성의 아공간",
+    "ja": "覚醒の亜空間"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "dream-of-shattered-fragments",
+   "nombre": {
+    "es": "Sueño del Fragmento Destrozado",
+    "en": "Dream of Shattered Fragments",
+    "fr": "Rêve du Fragment Brisé",
+    "de": "Traum des Zersplitterten Fragments",
+    "pt": "Dream of Shattered Fragments",
+    "ru": "Сон разбитых осколков",
+    "ko": "부서진 파편의 꿈",
+    "ja": "壊れた破片の夢"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "coastal-cave",
+   "nombre": {
+    "es": "Cueva Costera",
+    "en": "Coastal Cave",
+    "fr": "Grotte Côtière",
+    "de": "Küstenhöhle",
+    "pt": "Coastal Cave",
+    "ru": "Прибрежная пещера",
+    "ko": "해안 동굴",
+    "ja": "海岸洞窟"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "etheria-rift",
+   "nombre": {
+    "es": "Grieta de Etheria",
+    "en": "Etheria Rift",
+    "fr": "Faille d'Étheria",
+    "de": "Etheriariss",
+    "pt": "Etheria Rift",
+    "ru": "Разлом Этерии",
+    "ko": "에테리아 균열",
+    "ja": "エテリア亀裂"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "dream-remnants",
+   "nombre": {
+    "es": "Remanentes Oníricos",
+    "en": "Dream Remnants",
+    "fr": "Vestiges du rêve",
+    "de": "Überreste des Traums",
+    "pt": "Dream Remnants",
+    "ru": "Обломки снов",
+    "ko": "꿈의 잔해",
+    "ja": "夢の残骸"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "illusion-sanctum",
+   "nombre": {
+    "es": "Sagrario de la Ilusión",
+    "en": "Illusion Sanctum",
+    "fr": "Sanctuaire des Illusions",
+    "de": "Illusionssanktuarium",
+    "pt": "Illusion Sanctum",
+    "ru": "Святилище иллюзий",
+    "ko": "환영의 성소",
+    "ja": "幻影の聖所"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "root-cellar",
+   "nombre": {
+    "es": "Bodega de la Raíz",
+    "en": "Root Cellar",
+    "fr": "Réserve des Racines",
+    "de": "Wurzelspeicher",
+    "pt": "Root Cellar",
+    "ru": "Тайник корней",
+    "ko": "뿌리 저장고",
+    "ja": "根の貯蔵庫"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "aullaeu-altar",
+   "nombre": {
+    "es": "Altar de Aullaeu",
+    "en": "Aullaeu Altar",
+    "fr": "Autel d'Aullaeu",
+    "de": "Aulaualtar",
+    "pt": "Aullaeu Altar",
+    "ru": "Алтарь ауллау",
+    "ko": "아울라우 제단",
+    "ja": "アウルラウ祭壇"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "illusion-hideout",
+   "nombre": {
+    "es": "Escondite Ilusorio",
+    "en": "Illusion Hideout",
+    "fr": "Repaire des Illusions",
+    "de": "Versteck der Illusion",
+    "pt": "Illusion Hideout",
+    "ru": "Убежище иллюзий",
+    "ko": "환영의 은신처",
+    "ja": "幻影の隠れ家"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "zumion-relic-storage",
+   "nombre": {
+    "es": "Depósito de Reliquias de Zumion",
+    "en": "Zumion Relic Storage",
+    "fr": "Dépôt des reliques de Zumion",
+    "de": "Zumions Reliktkammer",
+    "pt": "Zumion Relic Storage",
+    "ru": "Хранилище реликвий Джумион",
+    "ko": "주미온 유물 보관소",
+    "ja": "ズミオン遺物保管所"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "nahid-disposal-plant",
+   "nombre": {
+    "es": "Planta de Desechos de Nahid",
+    "en": "Nahid Disposal Plant",
+    "fr": "Site de Traitement des Déchets de Nahid",
+    "de": "Nahid-Entsorgungsstätte",
+    "pt": "Nahid Disposal Plant",
+    "ru": "Свалка Нахида",
+    "ko": "나히드 폐기물 처리장",
+    "ja": "ナヒード廃棄物処理場"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "ardus-shrine",
+   "nombre": {
+    "es": "Templo Divino de Ardus",
+    "en": "Ardus Shrine",
+    "fr": "Temple Divin d'Ardus",
+    "de": "Ardustempel",
+    "pt": "Ardus Shrine",
+    "ru": "Храм Элдес",
+    "ko": "엘데스 신전",
+    "ja": "エルデス神殿"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "illicit-trade-spot",
+   "nombre": {
+    "es": "Punto de Intercambio Clandestino",
+    "en": "Illicit Trade Spot",
+    "fr": "Marché Clandestin",
+    "de": "Schwarzhandels-Treffpunkt",
+    "pt": "Illicit Trade Spot",
+    "ru": "Тайное место для контрабанды",
+    "ko": "밀거래 접선지",
+    "ja": "闇取引の接触地"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "forgotten-battlefield",
+   "nombre": {
+    "es": "Campo de Batalla Olvidado",
+    "en": "Forgotten Battlefield",
+    "fr": "Champ de bataille oublié",
+    "de": "Vergessenes Schlachtfeld",
+    "pt": "Forgotten Battlefield",
+    "ru": "Забытое поле боя",
+    "ko": "잊혀진 싸움터",
+    "ja": "忘れられた戦場"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "zikel-s-collapsed-barracks",
+   "nombre": {
+    "es": "Barracones Derrumbados de Zikel",
+    "en": "Zikel's Collapsed Barracks",
+    "fr": "Quartier Effondré de Zikel",
+    "de": "Eingestürzte Kaserne Zikels",
+    "pt": "Zikel's Collapsed Barracks",
+    "ru": "Рухнувшие бараки Джикела",
+    "ko": "무너진 지켈의 병영",
+    "ja": "崩れたジケルの兵営"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "zikel-s-distorted-dream",
+   "nombre": {
+    "es": "Sueño Distorsionado de Zikel",
+    "en": "Zikel's Distorted Dream",
+    "fr": "Rêve déformé de Zikel",
+    "de": "Verzerrter Traum Zikels",
+    "pt": "Zikel's Distorted Dream",
+    "ru": "Искаженный сон Джикела",
+    "ko": "일그러진 지켈의 꿈",
+    "ja": "歪んだジケルの夢"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "clione-lake-cave",
+   "nombre": {
+    "es": "Cueva del Lago Clione",
+    "en": "Clione Lake Cave",
+    "fr": "Grotte du Lac de Clione",
+    "de": "Höhle am Klionesee",
+    "pt": "Clione Lake Cave",
+    "ru": "Пещера озера Клионе",
+    "ko": "클리오네 호수 동굴",
+    "ja": "クリオネ湖洞窟"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "fountain-of-life",
+   "nombre": {
+    "es": "Manantial de Vida",
+    "en": "Fountain of Life",
+    "fr": "Source de Vie",
+    "de": "Quelle des Lebens",
+    "pt": "Fountain of Life",
+    "ru": "Источник жизни",
+    "ko": "생명의 샘",
+    "ja": "生命の泉"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "light-crash-site",
+   "nombre": {
+    "es": "Zona de Caída de la Luz",
+    "en": "Light Crash Site",
+    "fr": "Site de Crash de la Lumière",
+    "de": "Absturzstelle des Lichts",
+    "pt": "Light Crash Site",
+    "ru": "Место падения света",
+    "ko": "빛의 추락지",
+    "ja": "光の墜落地"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "lepharist-research-center",
+   "nombre": {
+    "es": "Centro de Investigación de los Lepharistas",
+    "en": "Lepharist Research Center",
+    "fr": "Centre de Recherche Léphariste",
+    "de": "Scientarium der Lepharisten",
+    "pt": "Lepharist Research Center",
+    "ru": "Лаборатория лефартистов",
+    "ko": "레파르단 연구소",
+    "ja": "レパル団研究所"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "chloris-s-abyss",
+   "nombre": {
+    "es": "Abismo de Chloris",
+    "en": "Chloris's Abyss",
+    "fr": "Abîme de Chloris",
+    "de": "Chloris’ Abgrund",
+    "pt": "Chloris's Abyss",
+    "ru": "Бездна Клорис",
+    "ko": "클로리스의 심연",
+    "ja": "クロリスの深淵"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "crypt",
+   "nombre": {
+    "es": "Cripta",
+    "en": "Crypt",
+    "fr": "Crypte",
+    "de": "Gruft",
+    "pt": "Crypt",
+    "ru": "Подземный склеп",
+    "ko": "지하 석실",
+    "ja": "地下の石室"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "zikel-s-sanctum",
+   "nombre": {
+    "es": "Sagrario de Zikel",
+    "en": "Zikel's Sanctum",
+    "fr": "Sanctuaire de Zikel",
+    "de": "Zikels Sanktuarium",
+    "pt": "Zikel's Sanctum",
+    "ru": "Святилище Джикела",
+    "ko": "지켈의 성소",
+    "ja": "ジケルの聖所"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "collapsed-oracle",
+   "nombre": {
+    "es": "Oráculo Derrumbado",
+    "en": "Collapsed Oracle",
+    "fr": "Oracle Effondré",
+    "de": "Eingestürzte Orakelstätte",
+    "pt": "Collapsed Oracle",
+    "ru": "Рухнувший оракул",
+    "ko": "무너진 신탁소",
+    "ja": "崩れた神託所"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "root-of-the-sacred-tree",
+   "nombre": {
+    "es": "Raíces del Árbol Sagrado",
+    "en": "Root of the Sacred Tree",
+    "fr": "Racines de l'Arbre Sacré",
+    "de": "Wurzel des Heiligenbaums",
+    "pt": "Root of the Sacred Tree",
+    "ru": "Корни священного дерева",
+    "ko": "성수의 뿌리",
+    "ja": "聖樹の根"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "dranactus-underkeep",
+   "nombre": {
+    "es": "Prisión Subterránea de Dranactus",
+    "en": "Dranactus Underkeep",
+    "fr": "Prison Souterraine de Dranactus",
+    "de": "Verlies von Dranactus",
+    "pt": "Dranactus Underkeep",
+    "ru": "Подземная тюрьма Дранактуса",
+    "ko": "드라낙투스 지하감옥",
+    "ja": "ドラナクタスの地下牢獄"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "destruction-archon-underground-fortress",
+   "nombre": {
+    "es": "Fortaleza Subterránea de Akan de Destrucción",
+    "en": "Destruction Archon Underground Fortress",
+    "fr": "Forteresse Souterraine de l'Archon de Destruction",
+    "de": "Untergrundfeste der Zerstörungsarchonen",
+    "pt": "Destruction Archon Underground Fortress",
+    "ru": "Подземная крепость аканов разрушения",
+    "ko": "파괴의 아칸 지하요새",
+    "ja": "破壊のアルコンの地下要塞"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "blades-hideout",
+   "nombre": {
+    "es": "Escondite de la Legión de la Cuchilla",
+    "en": "Blades Hideout",
+    "fr": "Repaire du Clan des Lames",
+    "de": "Versteck der Klingenlegion",
+    "pt": "Blades Hideout",
+    "ru": "Убежище клинков",
+    "ko": "칼날단 은신처",
+    "ja": "ブレイド団の隠れ家"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "impetusium",
+   "nombre": {
+    "es": "Impetusium",
+    "en": "Impetusium",
+    "fr": "Impetusium",
+    "de": "Impetusium",
+    "pt": "Impetusium",
+    "ru": "Имфетиус",
+    "ko": "임페투시움",
+    "ja": "インペトシウム"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "kaisinel-s-collapsed-sanctum",
+   "nombre": {
+    "es": "Sagrario de Kaisinel Derrumbado",
+    "en": "Kaisinel's Collapsed Sanctum",
+    "fr": "Sanctuaire Effondré de Kaisinel",
+    "de": "Eingestürztes Sanktuarium Kaisinels",
+    "pt": "Kaisinel's Collapsed Sanctum",
+    "ru": "Рухнувшее святилище Кайсинеля",
+    "ko": "무너진 카이시넬의 성소",
+    "ja": "崩れたカイジネルの聖所"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "shaded-cave",
+   "nombre": {
+    "es": "Cueva Sombreada",
+    "en": "Shaded Cave",
+    "fr": "Grotte Ombragée",
+    "de": "Schattige Höhle",
+    "pt": "Shaded Cave",
+    "ru": "Тенистая пещера",
+    "ko": "그늘진 동굴",
+    "ja": "影の洞窟"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "mysterious-grotto",
+   "nombre": {
+    "es": "Cueva de Roca Misteriosa",
+    "en": "Mysterious Grotto",
+    "fr": "Grotte Rocheuse Mystérieuse",
+    "de": "Rätselhafte Felsenhöhle",
+    "pt": "Mysterious Grotto",
+    "ru": "Загадочная каверна",
+    "ko": "의문의 바위굴",
+    "ja": "謎の岩窟"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "blades-secret-storage",
+   "nombre": {
+    "es": "Almacén Secreto de la Legión de la Cuchilla",
+    "en": "Blades Secret Storage",
+    "fr": "Entrepôt Secret du Clan des Lames",
+    "de": "Geheimlager der Klingenlegion",
+    "pt": "Blades Secret Storage",
+    "ru": "Тайный склад банды клинков",
+    "ko": "칼날단 비밀창고",
+    "ja": "ブレイド団の秘密倉庫"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "executioner-s-tower",
+   "nombre": {
+    "es": "Torre del Verdugo",
+    "en": "Executioner's Tower",
+    "fr": "Tour de l'Exécuteur",
+    "de": "Turm des Henkers",
+    "pt": "Executioner's Tower",
+    "ru": "Башня палача",
+    "ko": "처형자의 탑",
+    "ja": "処刑者の塔"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "floating-temple-of-arkanis",
+   "nombre": {
+    "es": "Templo Flotante de Arkanis",
+    "en": "Floating Temple of Arkanis",
+    "fr": "Temple Divin Aérien d'Arkanis",
+    "de": "Lufttempel von Arkanis",
+    "pt": "Floating Temple of Arkanis",
+    "ru": "Воздушный храм Арканиса",
+    "ko": "아르카니스 공중신전",
+    "ja": "アルカニス空中神殿"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "fire-temple",
+   "nombre": {
+    "es": "Templo de Fuego",
+    "en": "Fire Temple",
+    "fr": "Temple Divin du Feu",
+    "de": "Feuertempel",
+    "pt": "Fire Temple",
+    "ru": "Храм огня",
+    "ko": "불의 신전",
+    "ja": "炎の神殿"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "slumbering-frozen-lake-cave",
+   "nombre": {
+    "es": "Cueva del Lago Helado Dormido",
+    "en": "Slumbering Frozen Lake Cave",
+    "fr": "Grotte du Lac gelé dormant",
+    "de": "Höhle des Frostschlummersees",
+    "pt": "Slumbering Frozen Lake Cave",
+    "ru": "Пещера спящего замерзшего озера",
+    "ko": "잠든 얼음 호수 동굴",
+    "ja": "眠れる氷の湖洞窟"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "poacher-s-den",
+   "nombre": {
+    "es": "Guarida de los Cazadores Furtivos",
+    "en": "Poacher's Den",
+    "fr": "Antre des Braconniers",
+    "de": "Wildererversteck",
+    "pt": "Poacher's Den",
+    "ru": "Логово браконьеров",
+    "ko": "밀렵꾼 소굴",
+    "ja": "密猟者の巣窟"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "spirit-flower-cave",
+   "nombre": {
+    "es": "Cueva de la Flor de Espíritu",
+    "en": "Spirit Flower Cave",
+    "fr": "Grotte de la Fleur des Esprits",
+    "de": "Geisterblütenhöhle",
+    "pt": "Spirit Flower Cave",
+    "ru": "Пещера цветка духов",
+    "ko": "정령의 꽃 동굴",
+    "ja": "精霊の花の洞窟"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "mysterious-mushroom-cave",
+   "nombre": {
+    "es": "Cueva de Hongos Místicos",
+    "en": "Mysterious Mushroom Cave",
+    "fr": "Grotte aux Champignons Mystérieux",
+    "de": "Mystische Pilzhöhle",
+    "pt": "Mysterious Mushroom Cave",
+    "ru": "Пещера таинственных грибов",
+    "ko": "신비한 버섯 동굴",
+    "ja": "神秘的なキノコ洞窟"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "cave-of-the-defeated",
+   "nombre": {
+    "es": "Cueva de los Soldados Rezagados",
+    "en": "Cave of the Defeated",
+    "fr": "Grotte des Soldats Vaincus",
+    "de": "Höhle der Besiegten",
+    "pt": "Cave of the Defeated",
+    "ru": "Пещера беглых солдат",
+    "ko": "패잔병의 동굴",
+    "ja": "敗残兵の洞窟"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "filth-pit",
+   "nombre": {
+    "es": "Pozo de Suciedad",
+    "en": "Filth Pit",
+    "fr": "Fosse aux Immondices",
+    "de": "Unratgrube",
+    "pt": "Filth Pit",
+    "ru": "Грязевая яма",
+    "ko": "오물 구덩이",
+    "ja": "汚物穴"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "illusionary-ruins",
+   "nombre": {
+    "es": "Ruinas de la Ilusión",
+    "en": "Illusionary Ruins",
+    "fr": "Ruines d'Illusion",
+    "de": "Ruinen der Illusion",
+    "pt": "Illusionary Ruins",
+    "ru": "Руины иллюзий",
+    "ko": "환영의 폐허",
+    "ja": "幻影の廃墟"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "dehinon-s-hideout",
+   "nombre": {
+    "es": "Escondite de Dehinon",
+    "en": "Dehinon's Hideout",
+    "fr": "Repaire de Dehinon",
+    "de": "Dehinons Versteck",
+    "pt": "Dehinon's Hideout",
+    "ru": "Убежище Дехинона",
+    "ko": "데히논의 은신처",
+    "ja": "デヒノンの隠れ家"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "guardian-s-armory",
+   "nombre": {
+    "es": "Arsenal del Guardián",
+    "en": "Guardian's Armory",
+    "fr": "Armurerie du Gardien",
+    "de": "Waffenkammer der Wächter",
+    "pt": "Guardian's Armory",
+    "ru": "Арсенал стражников",
+    "ko": "가디언의 무기고",
+    "ja": "ガーディアンの武器庫"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "cave-of-the-desperate",
+   "nombre": {
+    "es": "Cueva de los Desesperados",
+    "en": "Cave of the Desperate",
+    "fr": "Grotte du Désespéré",
+    "de": "Höhle der Verzweifelten",
+    "pt": "Cave of the Desperate",
+    "ru": "Пещера отчаявшихся",
+    "ko": "절망한 자의 동굴",
+    "ja": "絶望した者の洞窟"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "distorted-cave",
+   "nombre": {
+    "es": "Cueva Distorsionada",
+    "en": "Distorted Cave",
+    "fr": "Grotte Déformée",
+    "de": "Verzerrte Höhle",
+    "pt": "Distorted Cave",
+    "ru": "Искаженная пещера",
+    "ko": "일그러진 동굴",
+    "ja": "歪んだ洞窟"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "corrupted-spiritmaster-s-residence",
+   "nombre": {
+    "es": "Residencia del Espiritualista Corrupto",
+    "en": "Corrupted Spiritmaster's Residence",
+    "fr": "Demeure du Spiritualiste Corrompu",
+    "de": "Unterschlupf des Verdorbenen Beschwörers",
+    "pt": "Corrupted Spiritmaster's Residence",
+    "ru": "Обиталище падшего Заклинателя",
+    "ko": "타락한 정령성의 거처",
+    "ja": "堕落したスピリットマスターの住処"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "kius-residence",
+   "nombre": {
+    "es": "Residencia de Kius",
+    "en": "Kius' Residence",
+    "fr": "Demeure de Kius",
+    "de": "Kius’ Unterschlupf",
+    "pt": "Kius' Residence",
+    "ru": "Обиталище Киуса",
+    "ko": "키우스의 거처",
+    "ja": "キウスの住処"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "abandoned-odylium-cave",
+   "nombre": {
+    "es": "Cueva de Odylium Abandonada",
+    "en": "Abandoned Odylium Cave",
+    "fr": "Antre d'Odylium Abandonné",
+    "de": "Verlassene Odiumhöhle",
+    "pt": "Abandoned Odylium Cave",
+    "ru": "Заброшенная пещера эфирия",
+    "ko": "버려진 오디움 굴",
+    "ja": "捨てられたオディウム洞窟"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "marsh-library",
+   "nombre": {
+    "es": "Archivo de la Ciénaga",
+    "en": "Marsh Library",
+    "fr": "Archives du Marais",
+    "de": "Bibliothek in den Sümpfen",
+    "pt": "Marsh Library",
+    "ru": "Библиотека болота",
+    "ko": "늪지의 서고",
+    "ja": "沼地の書庫"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "canyon-library",
+   "nombre": {
+    "es": "Archivo del Cañón",
+    "en": "Canyon Library",
+    "fr": "Archives du Canyon",
+    "de": "Bibliothek der Schlucht",
+    "pt": "Canyon Library",
+    "ru": "Библиотека ущелья",
+    "ko": "협곡의 서고",
+    "ja": "峡谷の書庫"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "cave-storage",
+   "nombre": {
+    "es": "Almacén de la Cueva",
+    "en": "Cave Storage",
+    "fr": "Entrepôt de la Grotte",
+    "de": "Höhlenlager",
+    "pt": "Cave Storage",
+    "ru": "Пещерный склад",
+    "ko": "동굴 창고",
+    "ja": "洞窟倉庫"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "akilo-thieves-den",
+   "nombre": {
+    "es": "Guarida de los Bandoleros de Akilo",
+    "en": "Akilo Thieves Den",
+    "fr": "Antre des Voleurs d'Akilo",
+    "de": "Versteck von Akilos Banditen",
+    "pt": "Akilo Thieves Den",
+    "ru": "Логово шайки воров Акило",
+    "ko": "아킬로 도적단 소굴",
+    "ja": "アキロ盗賊団の巣窟"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "herb-cave",
+   "nombre": {
+    "es": "Cueva de Hierbas",
+    "en": "Herb Cave",
+    "fr": "Grotte aux Herbes médicinales",
+    "de": "Kräuterhöhle",
+    "pt": "Herb Cave",
+    "ru": "Травяная пещера",
+    "ko": "약초 동굴",
+    "ja": "薬草洞窟"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "looted-pilgrim-s-rest",
+   "nombre": {
+    "es": "Albergue del Peregrino Despojado",
+    "en": "Looted Pilgrim's Rest",
+    "fr": "Halte du Pèlerin Dérobée",
+    "de": "Rast der Beraubten Pilger",
+    "pt": "Looted Pilgrim's Rest",
+    "ru": "Отобранное укрытие паломников",
+    "ko": "빼앗긴 순례자의 쉼터",
+    "ja": "奪われた巡礼者の休憩所"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "broken-hall-of-knowledge",
+   "nombre": {
+    "es": "Salón del Conocimiento Destrozado",
+    "en": "Broken Hall of Knowledge",
+    "fr": "Hall du Savoir Brisé",
+    "de": "Zerstörte Halle des Wissens",
+    "pt": "Broken Hall of Knowledge",
+    "ru": "Разбитые чертоги знаний",
+    "ko": "부서진 지식의 전당",
+    "ja": "崩れた知識の殿堂"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "fortress-jail",
+   "nombre": {
+    "es": "Prisión de la Fortaleza",
+    "en": "Fortress Jail",
+    "fr": "Prison de la Forteresse",
+    "de": "Festungsgefängnis",
+    "pt": "Fortress Jail",
+    "ru": "Тюрьма крепости",
+    "ko": "요새 감옥",
+    "ja": "要塞の牢獄"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "scribe-s-room",
+   "nombre": {
+    "es": "Sala del Copista",
+    "en": "Scribe's Room",
+    "fr": "Salle du Scribe",
+    "de": "Raum des Skribenten",
+    "pt": "Scribe's Room",
+    "ru": "Зал писца",
+    "ko": "필사자의 방",
+    "ja": "筆写者の部屋"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "fissure-cave",
+   "nombre": {
+    "es": "Cueva de la Fisura",
+    "en": "Fissure Cave",
+    "fr": "Grotte de l'Interstice",
+    "de": "Felsspaltenhöhle",
+    "pt": "Fissure Cave",
+    "ru": "Пещера расщелины",
+    "ko": "틈새 동굴",
+    "ja": "隙間の洞窟"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "klaw-den",
+   "nombre": {
+    "es": "Guarida de Klaw",
+    "en": "Klaw Den",
+    "fr": "Antre des Klaws",
+    "de": "Klawbau",
+    "pt": "Klaw Den",
+    "ru": "Логово ньютов",
+    "ko": "뉴트 소굴",
+    "ja": "ニュートの巣窟"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "deep-and-dark-pit",
+   "nombre": {
+    "es": "Pozo Profundo y Oscuro",
+    "en": "Deep and Dark Pit",
+    "fr": "Fosse Profonde et Sombre",
+    "de": "Abgründige Grube",
+    "pt": "Deep and Dark Pit",
+    "ru": "Глубокая темная яма",
+    "ko": "깊고 어두운 구덩이",
+    "ja": "深くて真っ暗な穴"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "fortress-grave",
+   "nombre": {
+    "es": "Tumba de la Fortaleza",
+    "en": "Fortress Grave",
+    "fr": "Tombeau de la Forteresse",
+    "de": "Grab der Feste",
+    "pt": "Fortress Grave",
+    "ru": "Гробница крепости",
+    "ko": "요새의 무덤",
+    "ja": "要塞の墓"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "kraka-s-altar",
+   "nombre": {
+    "es": "Altar de Kraka",
+    "en": "Kraka's Altar",
+    "fr": "Autel de Kraka",
+    "de": "Altar der Kraka",
+    "pt": "Kraka's Altar",
+    "ru": "Алтарь Кураки",
+    "ko": "쿠라카의 제단",
+    "ja": "クラカの祭壇"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "balaur-scouts-campsite",
+   "nombre": {
+    "es": "Campamento del Escuadrón Explorador Balaur",
+    "en": "Balaur Scouts Campsite",
+    "fr": "Campement de l'Armée des Éclaireurs Balaurs",
+    "de": "Lagerplatz des Balaur-Aufklärungstrupps",
+    "pt": "Balaur Scouts Campsite",
+    "ru": "Лагерь разведывательного отряда балауров",
+    "ko": "용족 정찰대 야영지",
+    "ja": "龍族偵察隊の野営地"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "experimental-prison-compound",
+   "nombre": {
+    "es": "Campo de Detención de Sujetos de Prueba",
+    "en": "Experimental Prison Compound",
+    "fr": "Camp de Détention des Cobayes",
+    "de": "Gefangenenlager für Versuchsobjekte",
+    "pt": "Experimental Prison Compound",
+    "ru": "Тюремный лагерь подопытных",
+    "ko": "실험체 수용소",
+    "ja": "実験体収容所"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "laborers-training-ground",
+   "nombre": {
+    "es": "Campo de Entrenamiento de Obreros",
+    "en": "Laborers Training Ground",
+    "fr": "Camp d'Entraînement des Ouvriers",
+    "de": "Trainingsgelände der Fronarbeiter",
+    "pt": "Laborers Training Ground",
+    "ru": "Тренировочная площадка каторжников",
+    "ko": "노역꾼 훈련소",
+    "ja": "労働者の訓練所"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "konutin-s-cave",
+   "nombre": {
+    "es": "Cueva de Konutin",
+    "en": "Konutin's Cave",
+    "fr": "Grotte de Konutin",
+    "de": "Höhle der Konutin",
+    "pt": "Konutin's Cave",
+    "ru": "Пещера конути",
+    "ko": "코누티의 동굴",
+    "ja": "コヌティの洞窟"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "plantation-storage",
+   "nombre": {
+    "es": "Almacén de la Plantación",
+    "en": "Plantation Storage",
+    "fr": "Entrepôt de Plantation",
+    "de": "Plantagenlager",
+    "pt": "Plantation Storage",
+    "ru": "Склад плантации",
+    "ko": "재배지 창고",
+    "ja": "栽培地の倉庫"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "forest-library",
+   "nombre": {
+    "es": "Archivo del Bosque",
+    "en": "Forest Library",
+    "fr": "Archives de la Forêt",
+    "de": "Bibliothek des Waldes",
+    "pt": "Forest Library",
+    "ru": "Библиотека леса",
+    "ko": "숲의 서고",
+    "ja": "森の書庫"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "hidden-lepharist-research-center",
+   "nombre": {
+    "es": "Centro de Investigación Oculto de los Lepharistas",
+    "en": "Hidden Lepharist Research Center",
+    "fr": "Centre de Recherche Léphariste Caché",
+    "de": "Verborgenes Scientarium der Lepharisten",
+    "pt": "Hidden Lepharist Research Center",
+    "ru": "Скрытая лаборатория лефартистов",
+    "ko": "숨겨진 레파르단 연구소",
+    "ja": "隠されたレパル団研究所"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "life-awakening-site",
+   "nombre": {
+    "es": "Zona del Despertar de la Vida",
+    "en": "Life Awakening Site",
+    "fr": "Site de l'Éveil de la vie",
+    "de": "Stätte der Lebenserweckung",
+    "pt": "Life Awakening Site",
+    "ru": "Место пробуждения жизни",
+    "ko": "생명의 각성처",
+    "ja": "生命の覚醒所"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "defunct-creion-laboratory",
+   "nombre": {
+    "es": "Laboratorio de Creion abandonado",
+    "en": "Defunct Creion Laboratory",
+    "fr": "Laboratoire Creion désaffecté",
+    "de": "Aufgegebene Versuchsstätte der Creion",
+    "pt": "Defunct Creion Laboratory",
+    "ru": "Заброшенная лаборатория крейонов",
+    "ko": "실패한 크레이온의 실험실",
+    "ja": "失敗したクレイオンの実験室"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "lepharist-special-operations-research-center",
+   "nombre": {
+    "es": "Centro de Investigación de Operaciones Especiales Lepharista",
+    "en": "Lepharist Special Operations Research Center",
+    "fr": "Centre de recherches des opérations spéciales lépharistes",
+    "de": "Scientarium der Lepharisten-Spezialoperation",
+    "pt": "Lepharist Special Operations Research Center",
+    "ru": "Исследовательский центр спецопераций лефаристов",
+    "ko": "레파르단 특무부대 연구소",
+    "ja": "レパル団特務部隊研究所"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "barrier-tower-fortress-vault",
+   "nombre": {
+    "es": "Bóveda de la Fortaleza de la Torre de la Barrera",
+    "en": "Barrier Tower Fortress Vault",
+    "fr": "Chambre forte de la forteresse de la Tour barrière",
+    "de": "Festungsgewölbe des Barriereturms",
+    "pt": "Barrier Tower Fortress Vault",
+    "ru": "Хранилище крепости Башни барьера",
+    "ko": "결계탑 요새 금고",
+    "ja": "結界塔要塞の金庫"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "forgotten-spring",
+   "nombre": {
+    "es": "Manantial Olvidado",
+    "en": "Forgotten Spring",
+    "fr": "Fontaine Oubliée",
+    "de": "Vergessene Quelle",
+    "pt": "Forgotten Spring",
+    "ru": "Забытый источник",
+    "ko": "잊혀진 샘",
+    "ja": "忘れられた泉"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "fugitive-hideout",
+   "nombre": {
+    "es": "Escondite de los fugitivos",
+    "en": "Fugitive Hideout",
+    "fr": "Repaire des fugitifs",
+    "de": "Versteck der Gesuchten",
+    "pt": "Fugitive Hideout",
+    "ru": "Убежище беглецов",
+    "ko": "탈주자의 은닉처",
+    "ja": "脱走者の隠れ家"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "lost-ruins",
+   "nombre": {
+    "es": "Ruinas Desaparecidas",
+    "en": "Lost Ruins",
+    "fr": "Ruines Disparues",
+    "de": "Verschwundene Ruinen",
+    "pt": "Lost Ruins",
+    "ru": "Исчезнувшие руины",
+    "ko": "사라진 유적",
+    "ja": "消えた遺跡"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "kumbahum-s-cave",
+   "nombre": {
+    "es": "Cueva de Kumbahum",
+    "en": "Kumbahum's Cave",
+    "fr": "Grotte de Kumbahum",
+    "de": "Kumbahums Höhle",
+    "pt": "Kumbahum's Cave",
+    "ru": "Пещера Кумбахумы",
+    "ko": "쿰바훔의 동굴",
+    "ja": "クンバフムの洞窟"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "destroyed-scriptorium",
+   "nombre": {
+    "es": "Sala de Registros Destruida",
+    "en": "Destroyed Scriptorium",
+    "fr": "Salle des Archives Détruite",
+    "de": "Zerstörtes Skriptorium",
+    "pt": "Destroyed Scriptorium",
+    "ru": "Разрушенный архив",
+    "ko": "파괴된 기록실",
+    "ja": "破壊された記録室"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "library-of-patience",
+   "nombre": {
+    "es": "Archivo de Paciencia",
+    "en": "Library of Patience",
+    "fr": "Archives de Patience",
+    "de": "Bibliothek der Geduld",
+    "pt": "Library of Patience",
+    "ru": "Библиотека терпения",
+    "ko": "인내의 서고",
+    "ja": "忍耐の書庫"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "land-of-raging-flame",
+   "nombre": {
+    "es": "Tierra del Espíritu de Llamas Iracundo",
+    "en": "Land of Raging Flame",
+    "fr": "Terre de l'Esprit des Flammes Enragé",
+    "de": "Erde des Wütenden Flammengeists",
+    "pt": "Land of Raging Flame",
+    "ru": "Земля разъяренного духа пламени",
+    "ko": "분노한 화염 정령의 땅",
+    "ja": "怒りの火炎の精霊の地"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "cave-of-the-exiled-ones",
+   "nombre": {
+    "es": "Cueva de los Exiliados",
+    "en": "Cave of the Exiled Ones",
+    "fr": "Grotte des Exilés",
+    "de": "Höhle der Verbannten",
+    "pt": "Cave of the Exiled Ones",
+    "ru": "Пещера изгнанников",
+    "ko": "쫓겨난 자들의 굴",
+    "ja": "追放された者たちの洞窟"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "fire-cave",
+   "nombre": {
+    "es": "Cueva de la Llama",
+    "en": "Fire Cave",
+    "fr": "Grotte de Feu",
+    "de": "Höhle der Flammen",
+    "pt": "Fire Cave",
+    "ru": "Пещера пламени",
+    "ko": "화염의 동굴",
+    "ja": "火炎の洞窟"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "indnath-secret-base",
+   "nombre": {
+    "es": "Base Secreta de Indnath",
+    "en": "Indnath Secret Base",
+    "fr": "Base Secrète d'Indnath",
+    "de": "Indnaths Geheimbasis",
+    "pt": "Indnath Secret Base",
+    "ru": "Тайная база Инднаха",
+    "ko": "인드나흐의 비밀 기지",
+    "ja": "インドナフの秘密基地"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "iralcig-naga-cave",
+   "nombre": {
+    "es": "Cueva Naga de Iralcig",
+    "en": "Iralcig Naga Cave",
+    "fr": "Grotte des Nagas d'Iralcig",
+    "de": "Iralzig-Naga-Höhle",
+    "pt": "Iralcig Naga Cave",
+    "ru": "Пещера нагов Иральсига",
+    "ko": "이랄시그 나가 동굴",
+    "ja": "イラルシグ ナーガ洞窟"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "ruins-of-the-ancient-city-of-ru",
+   "nombre": {
+    "es": "Ruinas de la Ciudad Ancestral de Roah",
+    "en": "Ruins of the Ancient City of Ru",
+    "fr": "Ruines de la Cité Ancienne de Roah",
+    "de": "Ruinen der Uralten Stadt Roah",
+    "pt": "Ruins of the Ancient City of Ru",
+    "ru": "Руины древнего города Ру",
+    "ko": "고대 도시 루의 폐허",
+    "ja": "古代都市ルーの廃墟"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "nyerk-shooter",
+   "nombre": {
+    "es": "Disparo Shugo",
+    "en": "Nyerk Shooter",
+    "fr": "Tir de Shugo",
+    "de": "Shugo-Plopp-Party",
+    "pt": "Nyerk Shooter",
+    "ru": "Шутер шиго",
+    "ko": "팡팡팡",
+    "ja": "パンパンパン"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "accursed-sword",
+   "nombre": {
+    "es": "Espada Maldita",
+    "en": "Accursed Sword",
+    "fr": "Épée maudite",
+    "de": "Verfluchtes Schwert",
+    "pt": "Accursed Sword",
+    "ru": "Проклятый меч",
+    "ko": "저주받은 검",
+    "ja": "呪われた剣"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "beritra-air-raid",
+   "nombre": {
+    "es": "Asalto Aéreo de Beritra",
+    "en": "Beritra Air Raid",
+    "fr": "Attaque aérienne de Beritra",
+    "de": "Beritra-Luftangriff",
+    "pt": "Beritra Air Raid",
+    "ru": "Воздушный налет Бритры",
+    "ko": "브리트라 공습",
+    "ja": "ベリトラ空襲"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "shugo-s-dilemma",
+   "nombre": {
+    "es": "El dilema del Shugo",
+    "en": "Shugo's Dilemma",
+    "fr": "Le dilemme du Shugo",
+    "de": "Shugos Dilemma",
+    "pt": "Shugo's Dilemma",
+    "ru": "Дилемма Шиго",
+    "ko": "슈고의 딜레마",
+    "ja": "シューゴのジレンマ"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "up-up-up",
+   "nombre": {
+    "es": "¡Alto, más alto!",
+    "en": "Up! Up! Up!",
+    "fr": "Toujours plus haut",
+    "de": "Hoch hinaus!",
+    "pt": "Up! Up! Up!",
+    "ru": "Выше и выше",
+    "ko": "높이높이",
+    "ja": "高く高く"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "jump-jump",
+   "nombre": {
+    "es": "Salta, salta",
+    "en": "Jump Jump",
+    "fr": "Sauts en série",
+    "de": "Jump Jump",
+    "pt": "Jump Jump",
+    "ru": "Прыг-скок",
+    "ko": "점프점프",
+    "ja": "ジャンプ！ジャンプ！"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "hidden-lugi",
+   "nombre": {
+    "es": "Lugi oculto",
+    "en": "Hidden Lugi",
+    "fr": "Lugi caché",
+    "de": "Finde den Lugi",
+    "pt": "Hidden Lugi",
+    "ru": "Скрытые руги",
+    "ko": "히든루기",
+    "ja": "ヒドゥン ルギ"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "mysterious-track",
+   "nombre": {
+    "es": "Pista misteriosa",
+    "en": "Mysterious Track",
+    "fr": "Piste mystérieuse",
+    "de": "Mystische Strecke",
+    "pt": "Mysterious Track",
+    "ru": "Невероятная гонка",
+    "ko": "신비로운 트랙",
+    "ja": "神秘的なトラック"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "goldrin-s-treasure",
+   "nombre": {
+    "es": "Tesoro de Goldrin",
+    "en": "Goldrin's Treasure",
+    "fr": "Trésor de Goldrin",
+    "de": "Goldrins Schatz",
+    "pt": "Goldrin's Treasure",
+    "ru": "Сокровище Голдринов",
+    "ko": "골드린의 보물",
+    "ja": "ゴールドリンの宝物"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "abyss-corridor",
+   "nombre": {
+    "es": "Corredor del Abismo",
+    "en": "Abyss Corridor",
+    "fr": "Corridor d'Abysse",
+    "de": "Abysskorridor",
+    "pt": "Abyss Corridor",
+    "ru": "Галерея Бездны",
+    "ko": "어비스 회랑",
+    "ja": "アビス回廊"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "krao-cave",
+   "nombre": {
+    "es": "Cueva de Krao",
+    "en": "Krao Cave",
+    "fr": "Grotte de Krao",
+    "de": "Kraohöhle",
+    "pt": "Krao Cave",
+    "ru": "Пещера крао",
+    "ko": "크라오 동굴",
+    "ja": "クラオ洞窟"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "urugugu-canyon",
+   "nombre": {
+    "es": "Cañón de Urugugu",
+    "en": "Urugugu Canyon",
+    "fr": "Canyon Urugugu",
+    "de": "Uruguguschlucht",
+    "pt": "Urugugu Canyon",
+    "ru": "Ущелье ауругу",
+    "ko": "우루구구 협곡",
+    "ja": "ウルググ峡谷"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "fire-temple-600021",
+   "nombre": {
+    "es": "Templo de Fuego",
+    "en": "Fire Temple",
+    "fr": "Temple Divin du Feu",
+    "de": "Feuertempel",
+    "pt": "Fire Temple",
+    "ru": "Храм огня",
+    "ko": "불의 신전",
+    "ja": "炎の神殿"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "draupnir",
+   "nombre": {
+    "es": "Draupnir",
+    "en": "Draupnir",
+    "fr": "Draupnir",
+    "de": "Draupnir",
+    "pt": "Draupnir",
+    "ru": "Драупнир",
+    "ko": "드라웁니르",
+    "ja": "ドラウプニル"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "dying-dramata-s-nest",
+   "nombre": {
+    "es": "Nido del Dramata Muerto",
+    "en": "Dying Dramata's Nest",
+    "fr": "Nid du Dramata Mort",
+    "de": "Nest des Toten Dramatha",
+    "pt": "Dying Dramata's Nest",
+    "ru": "Гнездо мертвой драматы",
+    "ko": "죽은 드라마타의 둥지",
+    "ja": "死んだドラマタの巣"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "deus-research-base",
+   "nombre": {
+    "es": "Base de Investigación Deus",
+    "en": "Deus Research Base",
+    "fr": "Base de Recherche Deus",
+    "de": "Forschungsbasis Deus",
+    "pt": "Deus Research Base",
+    "ru": "Исследовательская база Деус",
+    "ko": "데우스 연구기지",
+    "ja": "デウス研究基地"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "vakron-sky-island",
+   "nombre": {
+    "es": "Isla Aérea de Vakron",
+    "en": "Vakron Sky Island",
+    "fr": "Île Céleste de Vakron",
+    "de": "Vakrons Luftinsel",
+    "pt": "Vakron Sky Island",
+    "ru": "Парящий остров Вакрона",
+    "ko": "바크론의 공중섬",
+    "ja": "バクロンの空中島"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "abyssal-forge-ludra",
+   "nombre": {
+    "es": "Forja Abismal: Ludra",
+    "en": "Abyssal Forge: Ludra",
+    "fr": "Forge abyssale : Ludra",
+    "de": "Abgrundsveredelung: Ludra",
+    "pt": "Abyssal Forge: Ludra",
+    "ru": "Плавильня Бездны: Рудра",
+    "ko": "심연의 재련 : 루드라",
+    "ja": "深淵の再錬：ルドラ"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "ferocious-horn-den",
+   "nombre": {
+    "es": "Caverna del Cuerno Feroz",
+    "en": "Ferocious Horn Den",
+    "fr": "Grotte de la Corne Féroce",
+    "de": "Grimmhornhöhle",
+    "pt": "Ferocious Horn Den",
+    "ru": "Логово Свирепого Рога",
+    "ko": "사나운 뿔 암굴",
+    "ja": "獰猛な角岩窟"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "cradle-of-nihility",
+   "nombre": {
+    "es": "Cuna de la Nada",
+    "en": "Cradle of Nihility",
+    "fr": "Berceau du Néant",
+    "de": "Wiege des Nichts",
+    "pt": "Cradle of Nihility",
+    "ru": "Колыбель пустоты",
+    "ko": "무의 요람",
+    "ja": "無の揺りかご"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "hall-of-illusion",
+   "nombre": {
+    "es": "Corredor de la Ilusión",
+    "en": "Hall of Illusion",
+    "fr": "Corridor d'Illusion",
+    "de": "Illusionskorridor",
+    "pt": "Hall of Illusion",
+    "ru": "Галерея иллюзий",
+    "ko": "환영의 회랑",
+    "ja": "幻影の回廊"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "azure-breath-island",
+   "nombre": {
+    "es": "Isla del Aliento Azul",
+    "en": "Azure Breath Island",
+    "fr": "Île du Souffle Azuré",
+    "de": "Insel des Blauatems",
+    "pt": "Azure Breath Island",
+    "ru": "Остров лазурного дыхания",
+    "ko": "푸른 숨의 섬",
+    "ja": "青い息の島"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "citadel-of-the-fallen-daeva",
+   "nombre": {
+    "es": "Ciudadela del Daeva Corrupto",
+    "en": "Citadel of the Fallen Daeva",
+    "fr": "Citadelle du Daeva déchu",
+    "de": "Zitadelle der gefallenen Daeva",
+    "pt": "Citadel of the Fallen Daeva",
+    "ru": "Цитадель павших даэвов",
+    "ko": "타락한 데바의 성",
+    "ja": "堕落したディーヴァの城"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "submerged-life-temple",
+   "nombre": {
+    "es": "Templo Divino de Vida Hundido",
+    "en": "Submerged Life Temple",
+    "fr": "Temple Divin de la Vie Englouti",
+    "de": "Versunkener Lebenstempel",
+    "pt": "Submerged Life Temple",
+    "ru": "Затонувший храм жизни",
+    "ko": "가라앉은 생명의 신전",
+    "ja": "沈んだ生命の神殿"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "mirror-of-scarlet-desire",
+   "nombre": {
+    "es": "Espejo de Deseo Rojo",
+    "en": "Mirror of Scarlet Desire",
+    "fr": "Miroir du désir écarlate",
+    "de": "Roter Spiegel des Verlangens",
+    "pt": "Mirror of Scarlet Desire",
+    "ru": "Зерцало пылких чувств",
+    "ko": "붉은 연심의 거울",
+    "ja": "赤い恋心の鏡"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "abyssal-horn-den",
+   "nombre": {
+    "es": "Caverna del Cuerno Abismal",
+    "en": "Abyssal Horn Den",
+    "fr": "Antre de la Corne abyssale",
+    "de": "Abyss-Hornhöhle",
+    "pt": "Abyssal Horn Den",
+    "ru": "Логово рога Бездны",
+    "ko": "심연의 뿔 암굴",
+    "ja": "深淵の角岩窟"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "corroded-decontamination-facility",
+   "nombre": {
+    "es": "Purificatorio de Erosión",
+    "en": "Corroded Decontamination Facility",
+    "fr": "Sanctuaire de Purification de l'Érosion",
+    "de": "Läuterungsstätte der Korrosion",
+    "pt": "Corroded Decontamination Facility",
+    "ru": "Чистилище скверны",
+    "ko": "침식의 정화소",
+    "ja": "侵食の浄化所"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "chalice-of-muspel",
+   "nombre": {
+    "es": "Cáliz de Muspel",
+    "en": "Chalice of Muspel",
+    "fr": "Calice de Muspel",
+    "de": "Kelch von Muspel",
+    "pt": "Chalice of Muspel",
+    "ru": "Чаша Мусфеля",
+    "ko": "무스펠의 성배",
+    "ja": "ムスフェルの聖杯"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "daeva-bio-research-base",
+   "nombre": {
+    "es": "Base de Investigación Biológica Daeva",
+    "en": "Daeva Bio-Research Base",
+    "fr": "Base de Recherche Biologique Daeva",
+    "de": "Daeva-Bioforschungsbasis",
+    "pt": "Daeva Bio-Research Base",
+    "ru": "Секретная лаборатория",
+    "ko": "데바 생체 연구기지",
+    "ja": "ディーヴァ生体研究基地"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "crobakhi-s-secret-depository",
+   "nombre": {
+    "es": "Depósito secreto de Crobakhi",
+    "en": "Crobakhi's Secret Depository",
+    "fr": "Dépôt Secret de Crobakhi",
+    "de": "Crobakhis geheime Kammer",
+    "pt": "Crobakhi's Secret Depository",
+    "ru": "Тайное хранилище Кропакина",
+    "ko": "크로파킨의 비밀 보관소",
+    "ja": "クロパキンの秘密の保管所"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "nightmare-altar-easy",
+   "nombre": {
+    "es": "Altar de Pesadilla (fácil)",
+    "en": "Nightmare Altar (Easy)",
+    "fr": "Autel des Cauchemars (Facile)",
+    "de": "Altar der Albträume (Einfach)",
+    "pt": "Nightmare Altar (Easy)",
+    "ru": "Алтарь Кошмара (легко)",
+    "ko": "악몽의 제단(쉬움)",
+    "ja": "悪夢の祭壇(簡単)"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "tyrant-s-hideout-easy",
+   "nombre": {
+    "es": "Escondite del Tirano (fácil)",
+    "en": "Tyrant's Hideout (Easy)",
+    "fr": "Repaire du Tyran (Facile)",
+    "de": "Versteck des Tyrannen (Einfach)",
+    "pt": "Tyrant's Hideout (Easy)",
+    "ru": "Убежище тирана (легко)",
+    "ko": "폭군의 은신처(쉬움)",
+    "ja": "暴君の隠れ家(簡単)"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "sanctum-of-loathing-easy",
+   "nombre": {
+    "es": "Sagrario del Odio (Fácil)",
+    "en": "Sanctum of Loathing (Easy)",
+    "fr": "Sanctuaire de la Haine (Facile)",
+    "de": "Sanktuarium des Hasses (Einfach)",
+    "pt": "Sanctum of Loathing (Easy)",
+    "ru": "Святилище ненависти (легко)",
+    "ko": "증오의 성소(쉬움)",
+    "ja": "憎悪の聖所(簡単)"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "depository-of-fates-easy",
+   "nombre": {
+    "es": "Depósito de Trayectoria (fácil)",
+    "en": "Depository of Fates (Easy)",
+    "fr": "Dépôt des Trajectoires (Facile)",
+    "de": "Kammer der Laufbahn (Einfach)",
+    "pt": "Depository of Fates (Easy)",
+    "ru": "Хранилище траекторий (легко)",
+    "ko": "궤적 보관소(쉬움)",
+    "ja": "軌跡保管所(簡単)"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "forgotten-repository-easy",
+   "nombre": {
+    "es": "Repositorio Olvidado (fácil)",
+    "en": "Forgotten Repository (Easy)",
+    "fr": "Entrepôt Oublié (facile)",
+    "de": "Vergessener Speicher (Einfach)",
+    "pt": "Forgotten Repository (Easy)",
+    "ru": "Забытый тайник (низкая сложность)",
+    "ko": "잊힌 저장소(쉬움)",
+    "ja": "忘れられた保存庫(簡単)"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "chamber-of-the-dead-easy",
+   "nombre": {
+    "es": "Alcoba de los Muertos (fácil)",
+    "en": "Chamber of the Dead (Easy)",
+    "fr": "Chambre du Mort (facile)",
+    "de": "Schlafstätte der Toten (Einfach)",
+    "pt": "Chamber of the Dead (Easy)",
+    "ru": "Опочивальня мертвых (низкая сложность)",
+    "ko": "죽은 자의 침실(쉬움)",
+    "ja": "死者の寝室(簡単)"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
   }
  ],
  "capas": [

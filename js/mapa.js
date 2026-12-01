@@ -192,11 +192,16 @@
     var y = pt[1] / crs * size.h;
     return [size.h - y, x];
   }
+  var FAC = {
+    elyos: { es: "Elyos", en: "Elyos", fr: "Elyos", de: "Elyos", pt: "Elyos", ru: "Элийцы", ko: "엘리오스", ja: "エリオス" },
+    asmodian: { es: "Asmodian", en: "Asmodian", fr: "Asmodian", de: "Asmodier", pt: "Asmodian", ru: "Асмодиане", ko: "아스모디안", ja: "アスモディアン" },
+    abyss: { es: "Abismo", en: "Abyss", fr: "Abysse", de: "Abgrund", pt: "Abismo", ru: "Бездна", ko: "심연", ja: "アビス" },
+    instance: { es: "Mazmorra", en: "Dungeon", fr: "Donjon", de: "Dungeon", pt: "Masmorra", ru: "Подземелье", ko: "던전", ja: "ダンジョン" }
+  };
   function facLabel(fac) {
-    if (fac === "elyos") return "Elyos";
-    if (fac === "asmodian") return "Asmodian";
-    if (fac === "abyss") return IDIOMA === "es" ? "Abismo" : "Abyss";
-    return fac || "";
+    var nodo = FAC[fac];
+    if (!nodo) return fac || "";
+    return nodo[IDIOMA] || nodo.en || nodo.es || fac;
   }
   function pintarSelect() {
     var sel = $("#mapa-zona");
@@ -757,7 +762,7 @@
   var q0 = param("q");
   if (q0) { q = q0; $("#mapa-q").value = q0; }
 
-  loadJSON("data/mapa/fuentes.json").then(function (d) {
+  loadJSON("data/mapa/fuentes.json?v=2").then(function (d) {
     indexarFuentes(d);
     if (mapaDatos && q) alBuscar();
   }).catch(function () {});

@@ -116,6 +116,23 @@ def puntos_mapa():
                     "s": grupo.get("s") or "",
                     "en": grupo.get("n") or "",
                 }
+    extra = RAIZ / "cache" / "gt-puntos.json"
+    if extra.is_file():
+        mas = json.loads(extra.read_text(encoding="utf-8"))
+        for npc, zonas in mas.items():
+            for zona, info in (zonas or {}).items():
+                pts = info.get("pts") or []
+                if not pts:
+                    continue
+                prev = out.setdefault(str(npc), {}).get(zona)
+                if prev:
+                    prev["pts"].extend(pts)
+                else:
+                    out[str(npc)][zona] = {
+                        "pts": pts,
+                        "s": info.get("s") or "",
+                        "en": info.get("en") or "",
+                    }
     return out
 
 
@@ -291,7 +308,7 @@ def construir(ids, puntos, items_cli, npcs_cli):
     doc = {
         "fuente": "https://aion2.gaming.tools/",
         "puntos": "https://aion2data.com/",
-        "nota": "Botín por muerte (tabla propia y de nivel) de los bichos que tienen punto en los mapas ya publicados. El Abismo exterior no está dibujado.",
+        "nota": "Botín por muerte (tabla propia y de nivel) de los bichos con punto en los mapas publicados, Abismo exterior y mazmorras incluidas.",
         "nombres": nombres,
         "mobs": mobs,
         "nodos": nodos,
