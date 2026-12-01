@@ -23,6 +23,9 @@
   var BOTIN = null;
   var jefesSet = new WeakSet();
   var autoJefes = {};
+  var autoBotin = {};
+  var autoReco = {};
+  var FUENTES = null;
   var activo = {};
   var map = null;
   var overlay = null;
@@ -32,6 +35,18 @@
 
   function sinAcento(s) {
     return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+  function contiene(blob, qn) {
+    if (!blob || !qn) return false;
+    var from = 0;
+    while (from < blob.length) {
+      var i = blob.indexOf(qn, from);
+      if (i < 0) return false;
+      var prev = i === 0 ? "" : blob.charAt(i - 1);
+      if (!/[a-z0-9]/.test(prev)) return true;
+      from = i + 1;
+    }
+    return false;
   }
   function textoNombre(nodo) {
     if (!nodo) return "";
@@ -48,6 +63,18 @@
       (BOTIN.porZona[j.z] = BOTIN.porZona[j.z] || {})[j.id] = j;
     });
   }
+  function indexarFuentes(d) {
+    FUENTES = { nombres: d.nombres || {}, porZona: {}, nodos: d.nodos || [], buscar: {} };
+    Object.keys(FUENTES.nombres).forEach(function (id) {
+      FUENTES.buscar[id] = sinAcento(textoNombre(FUENTES.nombres[id]));
+    });
+    (d.mobs || []).forEach(function (m) {
+      (FUENTES.porZona[m.z] = FUENTES.porZona[m.z] || []).push(m);
+    });
+  }
+  function nodoNombre(id) {
+    return (FUENTES && FUENTES.nombres[id]) || (BOTIN && BOTIN.nombres[id]) || {};
+  }
   function marcarJefes() {
     jefesSet = new WeakSet();
     ((mapaDatos && mapaDatos.capas && mapaDatos.capas.jefes) || []).forEach(function (it) {
@@ -60,16 +87,15 @@
     return (mapa && mapa[it.id]) || null;
   }
   function nombreLocal(id) {
-    var n = BOTIN && BOTIN.nombres[id];
-    if (!n) return "";
+    var n = nodoNombre(id);
     return n[IDIOMA] || n.es || n.en || "";
   }
   function puntuacionDrop(id, qn) {
-    var nodo = (BOTIN && BOTIN.nombres[id]) || {};
+    var nodo = nodoNombre(id);
     var mejor = -1;
     ["es", "en", "fr", "de", "pt", "ru", "ko", "ja"].forEach(function (l) {
       var n = sinAcento(nodo[l] || "");
-      if (!n || n.indexOf(qn) < 0) return;
+      if (!n || !contiene(n, qn)) return;
       var score = qn.length / n.length;
       if (n === qn) score += 3;
       if (l === IDIOMA) score += 0.05;
@@ -86,7 +112,7 @@
     var out = [];
     (jefe.drops || []).forEach(function (par) {
       var blob = BOTIN.buscar[par[0]];
-      if (blob && blob.indexOf(qn) >= 0) out.push(par);
+      if (blob && contiene(blob, qn)) out.push(par);
     });
     out.sort(function (a, b) {
       var sa = puntuacionDrop(a[0], qn);
@@ -95,6 +121,38 @@
       return pctNumero(b[1]) - pctNumero(a[1]);
     });
     return out;
+  }
+  function dropsDe(mob, qn) {
+    if (!mob || !qn || !FUENTES) return [];
+    var out = [];
+    (mob.drops || []).forEach(function (par) {
+      var blob = FUENTES.buscar[par[0]];
+      if (blob && contiene(blob, qn)) out.push(par);
+    });
+    out.sort(function (a, b) {
+      var sa = puntuacionDrop(a[0], qn);
+      var sb = puntuacionDrop(b[0], qn);
+      if (sa >= 0.85 || sb >= 0.85 || Math.abs(sb - sa) > 0.15) return sb - sa;
+      return pctNumero(b[1]) - pctNumero(a[1]);
+    });
+    return out;
+  }
+  function mobCoincide(mob, qn) {
+    if (!mob || !qn || !FUENTES) return false;
+    var blob = FUENTES.buscar[mob.id];
+    if (blob && contiene(blob, qn)) return true;
+    return dropsDe(mob, qn).length > 0;
+  }
+  function fuentesVisibles() {
+    if (!FUENTES || !q) return [];
+    var qn = sinAcento(q);
+    var lista = (FUENTES.porZona[zona] || []).filter(function (mob) { return mobCoincide(mob, qn); });
+    lista.sort(function (a, b) {
+      var da = dropsDe(a, qn)[0];
+      var db = dropsDe(b, qn)[0];
+      return pctNumero(db && db[1]) - pctNumero(da && da[1]);
+    });
+    return lista;
   }
   function nombreItem(it) {
     var jefe = fichaJefe(it);
@@ -156,7 +214,16 @@
     var lista = (mapaDatos.capas && mapaDatos.capas[capaId]) || [];
     if (!q) return lista;
     var qq = q.toLowerCase();
-    return lista.filter(function (it) { return coincide(it, qq); });
+    lista = lista.filter(function (it) { return coincide(it, qq); });
+    if (capaId === "jefes" && FUENTES) {
+      var ids = {};
+      fuentesVisibles().forEach(function (m) { ids[String(m.id)] = true; });
+      lista = lista.filter(function (it) {
+        var jefe = fichaJefe(it);
+        return !jefe || !ids[String(jefe.npc)];
+      });
+    }
+    return lista;
   }
   function contarActivos(capaId) {
     var items = itemsVisibles(capaId);
@@ -169,7 +236,25 @@
   function pintarCapas() {
     var caja = $("#mapa-capas");
     if (!indice || !mapaDatos) { caja.innerHTML = ""; return; }
-    caja.innerHTML = (indice.capas || []).map(function (c) {
+    var botinItems = fuentesVisibles();
+    var extra = "";
+    if (botinItems.length) {
+      var onB = botinItems.filter(function (m) { return activo["botin::" + m.id]; }).length;
+      extra = '<section class="mapa-capa abierta" data-capa="botin">' +
+        "<header>" +
+          '<button type="button" class="mapa-capa-toggle" data-toggle="botin">' +
+            '<b style="--c:#e2b657">' + esc(t("mapa.donde")) +
+              ' <em class="etiqueta-nueva">' + esc(t("mapa.nuevo")) + "</em></b>" +
+            "<small>" + onB + " / " + botinItems.length + "</small>" +
+          "</button>" +
+          '<span class="mapa-capa-acciones">' +
+            '<button type="button" data-capa-all="botin">' + esc(t("mapa.todas")) + "</button>" +
+            '<button type="button" data-capa-none="botin">' + esc(t("mapa.ninguna")) + "</button>" +
+          "</span>" +
+        "</header>" +
+        "<ul>" + filasBotin(botinItems) + "</ul></section>";
+    }
+    caja.innerHTML = extra + (indice.capas || []).map(function (c) {
       var items = itemsVisibles(c.id);
       if (!items.length && q) return "";
       var ct = contarActivos(c.id);
@@ -187,6 +272,29 @@
           "</span>" +
         "</header>" +
         "<ul>" + filasCapa(c, items) + "</ul></section>";
+    }).join("");
+  }
+  function filasBotin(items) {
+    var qn = sinAcento(q);
+    return items.map(function (mob) {
+      var k = "botin::" + mob.id;
+      var nom = nombreLocal(mob.id) || mob.id;
+      var dropsQ = dropsDe(mob, qn);
+      var sub = "";
+      if (dropsQ.length) {
+        var primero = nombreLocal(dropsQ[0][0]);
+        var pct = dropsQ[0][1] ? " " + dropsQ[0][1] + "%" : "";
+        sub = primero + pct + (dropsQ.length > 1 ? " +" + (dropsQ.length - 1) : "");
+      } else if (mob.s) {
+        sub = mob.s;
+      }
+      var tip = [nom, sub].filter(Boolean).join(" · ");
+      return '<li><label title="' + esc(tip) + '">' +
+        '<input type="checkbox" data-item="' + esc(k) + '"' + (activo[k] ? " checked" : "") + ">" +
+        '<span class="punto" style="background:#e2b657"></span>' +
+        '<span class="nom' + (sub ? " con-drop" : "") + '">' + esc(nom) +
+          (sub ? "<small>" + esc(sub) + "</small>" : "") + "</span>" +
+        "<em>" + mob.pts.length + "</em></label></li>";
     }).join("");
   }
   function filasCapa(c, items) {
@@ -240,27 +348,36 @@
   function coincide(it, qq) {
     var qn = sinAcento(qq);
     if (!qn) return false;
-    if (sinAcento(nombreItem(it)).indexOf(qn) >= 0) return true;
-    if (it.n && sinAcento(it.n).indexOf(qn) >= 0) return true;
-    if (it.nes && sinAcento(it.nes).indexOf(qn) >= 0) return true;
-    if (it.f && sinAcento(it.f).indexOf(qn) >= 0) return true;
-    if (it.s && sinAcento(it.s).indexOf(qn) >= 0) return true;
+    if (contiene(sinAcento(nombreItem(it)), qn)) return true;
+    if (it.n && contiene(sinAcento(it.n), qn)) return true;
+    if (it.nes && contiene(sinAcento(it.nes), qn)) return true;
+    if (it.f && contiene(sinAcento(it.f), qn)) return true;
+    if (it.s && contiene(sinAcento(it.s), qn)) return true;
     var jefe = fichaJefe(it);
     if (!jefe || !BOTIN) return false;
     var blob = BOTIN.buscar[jefe.npc];
-    if (blob && blob.indexOf(qn) >= 0) return true;
+    if (blob && contiene(blob, qn)) return true;
     return dropsCoinciden(jefe, qn).length > 0;
   }
   function setRapido(modo) {
     activo = {};
-    if (modo === "none") { pintarCapas(); pintarMarcadores(); return; }
-    (indice.capas || []).forEach(function (c) {
-      var encender = modo === "all" || !!DEFECTO_ON[c.id];
-      if (!encender) return;
-      ((mapaDatos.capas && mapaDatos.capas[c.id]) || []).forEach(function (it) {
-        activo[claveItem(c.id, it)] = true;
+    autoJefes = {};
+    autoBotin = {};
+    autoReco = {};
+    if (modo !== "none") {
+      (indice.capas || []).forEach(function (c) {
+        var encender = modo === "all" || !!DEFECTO_ON[c.id];
+        if (!encender) return;
+        ((mapaDatos.capas && mapaDatos.capas[c.id]) || []).forEach(function (it) {
+          activo[claveItem(c.id, it)] = true;
+        });
       });
-    });
+    }
+    if (q) {
+      if (FUENTES) aplicarBotinBusqueda();
+      else aplicarJefesBusqueda();
+      aplicarRecoBusqueda();
+    }
     pintarCapas();
     pintarMarcadores();
   }
@@ -270,11 +387,17 @@
     else layerGroup = L.layerGroup().addTo(map);
     var crs = mapaDatos.crs || 9600;
     var n = 0;
+    var tapados = {};
+    fuentesVisibles().forEach(function (mob) {
+      if (activo["botin::" + mob.id]) tapados[String(mob.id)] = true;
+    });
     (indice.capas || []).forEach(function (c) {
       var color = COLORES[c.id] || "#fff";
       ((mapaDatos.capas && mapaDatos.capas[c.id]) || []).forEach(function (it) {
         if (!activo[claveItem(c.id, it)]) return;
         if (q && !coincide(it, q.toLowerCase())) return;
+        var jefePrev = fichaJefe(it);
+        if (c.id === "jefes" && jefePrev && tapados[String(jefePrev.npc)]) return;
         var ficha = FICHAS[it.id];
         var extra = "";
         if (ficha && ficha.almas) {
@@ -307,6 +430,28 @@
         });
       });
     });
+    var qnBotin = sinAcento(q);
+    fuentesVisibles().forEach(function (mob) {
+      if (!activo["botin::" + mob.id]) return;
+      var lineas = dropsDe(mob, qnBotin).slice(0, 6).map(function (par) {
+        return esc(nombreLocal(par[0])) + (par[1] ? " · " + esc(par[1]) + "%" : "");
+      });
+      var nom = nombreLocal(mob.id) || mob.id;
+      mob.pts.forEach(function (pt) {
+        L.circleMarker(toLatLng(pt, crs, imgSize), {
+          radius: 5,
+          color: "#0b0d12",
+          weight: 1,
+          fillColor: "#e2b657",
+          fillOpacity: 0.92
+        }).bindTooltip(
+          "<b>" + esc(nom) + "</b>" + (mob.s ? "<br>" + esc(mob.s) : "") +
+          (lineas.length ? "<br>" + lineas.join("<br>") : ""),
+          { sticky: true }
+        ).addTo(layerGroup);
+        n++;
+      });
+    });
     $("#mapa-estado").textContent = t("mapa.marcadores").replace("{n}", String(n));
   }
   function montarMapa() {
@@ -319,6 +464,7 @@
           minZoom: -2,
           maxZoom: 3,
           zoomSnap: 0.25,
+          preferCanvas: true,
           attributionControl: true
         });
         map.attributionControl.setPrefix("");
@@ -383,6 +529,35 @@
     if (hits.length) abiertas.jefes = true;
     return hits;
   }
+  function aplicarBotinBusqueda() {
+    Object.keys(autoBotin).forEach(function (k) { delete activo[k]; });
+    autoBotin = {};
+    if (!q || !FUENTES) return [];
+    var hits = fuentesVisibles();
+    hits.forEach(function (mob) {
+      var k = "botin::" + mob.id;
+      if (!activo[k]) autoBotin[k] = true;
+      activo[k] = true;
+    });
+    return hits;
+  }
+  function aplicarRecoBusqueda() {
+    Object.keys(autoReco).forEach(function (k) { delete activo[k]; });
+    autoReco = {};
+    if (!q || !mapaDatos) return [];
+    var qn = sinAcento(q);
+    var hits = [];
+    ((mapaDatos.capas && mapaDatos.capas.recoleccion) || []).forEach(function (it) {
+      var blob = sinAcento([it.n, it.nes, it.f, it.s].join("\n"));
+      if (!contiene(blob, qn)) return;
+      var k = claveItem("recoleccion", it);
+      if (!activo[k]) autoReco[k] = true;
+      activo[k] = true;
+      hits.push(it);
+    });
+    if (hits.length) abiertas.recoleccion = true;
+    return hits;
+  }
   function centrar(items) {
     if (!map || !items || !items.length || !mapaDatos) return;
     var crs = mapaDatos.crs || 9600;
@@ -399,8 +574,33 @@
     return m ? tr(m.nombre) : slug;
   }
   function zonasConQuery() {
-    if (!BOTIN || !q) return [];
+    if (!q) return [];
     var qn = sinAcento(q);
+    if (FUENTES) {
+      var seen = {};
+      var outF = [];
+      function sumar(z, n) {
+        if (!n) return;
+        if (!seen[z]) {
+          seen[z] = { slug: z, n: 0, nombre: nombreZona(z) };
+          outF.push(seen[z]);
+        }
+        seen[z].n += n;
+      }
+      Object.keys(FUENTES.porZona).forEach(function (z) {
+        var n = 0;
+        (FUENTES.porZona[z] || []).forEach(function (mob) {
+          if (mobCoincide(mob, qn)) n++;
+        });
+        sumar(z, n);
+      });
+      (FUENTES.nodos || []).forEach(function (it) {
+        var blob = sinAcento([it.n, it.nes, it.f].join("\n"));
+        if (contiene(blob, qn)) sumar(it.z, 1);
+      });
+      return outF;
+    }
+    if (!BOTIN) return [];
     var out = [];
     Object.keys(BOTIN.porZona).forEach(function (z) {
       var mapa = BOTIN.porZona[z];
@@ -408,7 +608,7 @@
       Object.keys(mapa).forEach(function (id) {
         var jefe = mapa[id];
         var blob = BOTIN.buscar[jefe.npc] || "";
-        if (blob.indexOf(qn) >= 0 || dropsCoinciden(jefe, qn).length) n++;
+        if (contiene(blob, qn) || dropsCoinciden(jefe, qn).length) n++;
       });
       if (n) out.push({ slug: z, n: n, nombre: nombreZona(z) });
     });
@@ -424,7 +624,7 @@
     }).join(" ");
   }
   function buscarEnOtraZona() {
-    if (!q || !BOTIN || !mapaDatos) return false;
+    if (!q || !mapaDatos || (!FUENTES && !BOTIN)) return false;
     var zonas = zonasConQuery();
     if (zonas.some(function (z) { return z.slug === zona; })) return false;
     if (!zonas.length) return false;
@@ -435,10 +635,12 @@
   var cargaToken = 0;
   function resaltarBusqueda() {
     if (capaFija === "jefes") { anunciarOtras(); return; }
-    var hits = aplicarJefesBusqueda();
+    var hits = FUENTES ? aplicarBotinBusqueda() : aplicarJefesBusqueda();
+    var reco = aplicarRecoBusqueda();
     pintarCapas();
     pintarMarcadores();
-    if (q && hits.length) centrar(hits);
+    var todo = (hits || []).concat(reco || []);
+    if (q && todo.length) centrar(todo);
     anunciarOtras();
   }
   function alBuscar() {
@@ -530,13 +732,15 @@
     var all = e.target.closest("[data-capa-all]");
     if (all) {
       var id = all.getAttribute("data-capa-all");
-      itemsVisibles(id).forEach(function (it) { activo[claveItem(id, it)] = true; });
+      if (id === "botin") fuentesVisibles().forEach(function (mob) { activo["botin::" + mob.id] = true; });
+      else itemsVisibles(id).forEach(function (it) { activo[claveItem(id, it)] = true; });
       asegurarActivos(); pintarCapas(); pintarMarcadores(); return;
     }
     var none = e.target.closest("[data-capa-none]");
     if (none) {
       var idn = none.getAttribute("data-capa-none");
-      itemsVisibles(idn).forEach(function (it) { delete activo[claveItem(idn, it)]; });
+      if (idn === "botin") fuentesVisibles().forEach(function (mob) { delete activo["botin::" + mob.id]; });
+      else itemsVisibles(idn).forEach(function (it) { delete activo[claveItem(idn, it)]; });
       pintarCapas(); pintarMarcadores();
     }
   });
@@ -553,6 +757,10 @@
   var q0 = param("q");
   if (q0) { q = q0; $("#mapa-q").value = q0; }
 
+  loadJSON("data/mapa/fuentes.json").then(function (d) {
+    indexarFuentes(d);
+    if (mapaDatos && q) alBuscar();
+  }).catch(function () {});
   loadJSON("data/mapa/botin.json").then(function (d) {
     indexarBotin(d);
     if (mapaDatos && q) alBuscar();
