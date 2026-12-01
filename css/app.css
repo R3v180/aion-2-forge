@@ -1608,6 +1608,38 @@ main > .panel { margin-bottom: 16px; }
   .inicio-top-stat em { display: none; }
 }
 /* @/critical-home */
+
+.nota-busca { display: flex; gap: 10px; max-width: 720px; margin: 8px 0 14px; align-items: flex-end; }
+.nota-busca input { flex: 1; }
+.nota-busca label { margin: 0; min-width: 160px; }
+.nota-aviso { max-width: 760px; margin: 0 0 16px; color: var(--suave); font-size: 14px; }
+.nota-resumen { max-width: 860px; margin: 0 0 16px; padding: 14px 16px; border-radius: var(--radio); border: 1px solid var(--borde); background: var(--panel); }
+.nota-resumen b { color: var(--oro2); }
+.nota-faltan { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
+.nota-faltan li { color: var(--texto); font-size: 14px; }
+.nota-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; max-width: 1100px; }
+.nota-card { border: 1px solid var(--borde); border-radius: var(--radio); background: var(--panel); padding: 12px 14px 8px; }
+.nota-card header { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 4px; }
+.nota-card header b { font: 700 15px Cinzel, serif; color: var(--oro2); }
+.nota-card header span { color: var(--cian); font-size: 13px; font-weight: 700; }
+.nota-card .pieza { margin: 0 0 8px; color: var(--suave); font-size: 13px; }
+.nota-linea { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 6px 0; border-top: 1px solid var(--borde); }
+.nota-linea .nom { font-size: 13.5px; }
+.nota-linea .val { font-size: 13px; font-weight: 700; text-align: right; }
+.nota-linea.si .val { color: var(--verde); }
+.nota-linea.no .nom { color: var(--suave); }
+.nota-linea.no .val { color: var(--rojo); font-weight: 600; }
+.nota-barra { height: 4px; border-radius: 4px; background: var(--fondo2); grid-column: 1 / -1; overflow: hidden; }
+.nota-barra i { display: block; height: 100%; background: var(--cian); }
+.nota-linea.no .nota-barra i { background: var(--borde2); }
+.nota-otras { margin-top: 6px; }
+.nota-otras summary { cursor: pointer; color: var(--suave); font-size: 12.5px; }
+.nota-fuente { margin-top: 18px; max-width: 760px; }
+@media (max-width: 700px) {
+  .nota-busca { flex-direction: column; align-items: stretch; }
+  .nota-grid { grid-template-columns: 1fr; }
+}
+
 .tops-cabeza h1 { color: var(--oro2); }
 .tops-filtros { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: flex-end; max-width: 980px; margin: 8px 0 4px; }
 .tops-filtros label { margin: 0; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--suave); min-width: 140px; }

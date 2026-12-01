@@ -266,6 +266,7 @@ window.HERRAMIENTAS_DATOS = {
 
   hub: [
     { id: "campo", href: "campo.html", icon: "⌖", img: "img/oficial/ss_01.webp", guia: null },
+    { id: "nota", href: "nota.html", icon: "▣", img: "img/oficial/ss_09.webp", guia: null },
     { id: "mejora", icon: "⬆", img: "img/oficial/ss_09.webp", guia: "progression__enhancement-amplify-y-transfer" },
     { id: "craft", icon: "⚒", img: "img/oficial/ss_01.webp", guia: "progression__fabricacion-cinco-profesiones-y-el-endgame-pve" },
     { id: "odds", icon: "◆", img: "img/oficial/ss_05.webp", guia: "progression__manastone-theostone-y-soul-binding" },
