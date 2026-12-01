@@ -16,3 +16,12 @@ js/i18n-*.min.js
 
 # Cache del proxy de aion2data (se regenera al consultar)
 cache/
+
+# Herramienta y fichas personales
+/personal/
+/ncsoft-*.json
+/certero.html
+/remedios.html
+/azhyra.html
+/chispita.html
+/cantaora.html

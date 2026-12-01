@@ -20,6 +20,9 @@
   var q = "";
   var capaFija = param("c") || "";
   var FICHAS = {};
+  var BOTIN = null;
+  var jefesSet = new WeakSet();
+  var autoJefes = {};
   var activo = {};
   var map = null;
   var overlay = null;
@@ -27,7 +30,78 @@
   var imgSize = { w: 2303, h: 2400 };
   var abiertas = { recoleccion: true };
 
+  function sinAcento(s) {
+    return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+  function textoNombre(nodo) {
+    if (!nodo) return "";
+    return ["es", "en", "fr", "de", "pt", "ru", "ko", "ja"].map(function (l) {
+      return nodo[l] || "";
+    }).join("\n");
+  }
+  function indexarBotin(d) {
+    BOTIN = { nombres: d.nombres || {}, porZona: {}, buscar: {} };
+    Object.keys(BOTIN.nombres).forEach(function (id) {
+      BOTIN.buscar[id] = sinAcento(textoNombre(BOTIN.nombres[id]));
+    });
+    (d.jefes || []).forEach(function (j) {
+      (BOTIN.porZona[j.z] = BOTIN.porZona[j.z] || {})[j.id] = j;
+    });
+  }
+  function marcarJefes() {
+    jefesSet = new WeakSet();
+    ((mapaDatos && mapaDatos.capas && mapaDatos.capas.jefes) || []).forEach(function (it) {
+      jefesSet.add(it);
+    });
+  }
+  function fichaJefe(it) {
+    if (!BOTIN || !jefesSet.has(it)) return null;
+    var mapa = BOTIN.porZona[zona];
+    return (mapa && mapa[it.id]) || null;
+  }
+  function nombreLocal(id) {
+    var n = BOTIN && BOTIN.nombres[id];
+    if (!n) return "";
+    return n[IDIOMA] || n.es || n.en || "";
+  }
+  function puntuacionDrop(id, qn) {
+    var nodo = (BOTIN && BOTIN.nombres[id]) || {};
+    var mejor = -1;
+    ["es", "en", "fr", "de", "pt", "ru", "ko", "ja"].forEach(function (l) {
+      var n = sinAcento(nodo[l] || "");
+      if (!n || n.indexOf(qn) < 0) return;
+      var score = qn.length / n.length;
+      if (n === qn) score += 3;
+      if (l === IDIOMA) score += 0.05;
+      if (score > mejor) mejor = score;
+    });
+    return mejor;
+  }
+  function pctNumero(s) {
+    var n = parseFloat(String(s || "").replace(",", ".").replace("%", ""));
+    return isNaN(n) ? 0 : n;
+  }
+  function dropsCoinciden(jefe, qn) {
+    if (!jefe || !qn || !BOTIN) return [];
+    var out = [];
+    (jefe.drops || []).forEach(function (par) {
+      var blob = BOTIN.buscar[par[0]];
+      if (blob && blob.indexOf(qn) >= 0) out.push(par);
+    });
+    out.sort(function (a, b) {
+      var sa = puntuacionDrop(a[0], qn);
+      var sb = puntuacionDrop(b[0], qn);
+      if (sa >= 0.85 || sb >= 0.85 || Math.abs(sb - sa) > 0.15) return sb - sa;
+      return pctNumero(b[1]) - pctNumero(a[1]);
+    });
+    return out;
+  }
   function nombreItem(it) {
+    var jefe = fichaJefe(it);
+    if (jefe) {
+      var local = nombreLocal(jefe.npc);
+      if (local) return local;
+    }
     var base = (IDIOMA === "es" && it.nes) ? it.nes : it.n;
     // Fallback: si el título sigue genérico, anteponer zona/tipo del detalle
     if (/^(empyrean trace|rastro empyreo|hidden cube|cubo oculto)/i.test(base)) {
@@ -70,7 +144,7 @@
     var sel = $("#mapa-zona");
     sel.innerHTML = (indice.mapas || []).map(function (m) {
       return '<option value="' + esc(m.slug) + '"' + (m.slug === zona ? " selected" : "") + ">" +
-        esc(m.nombre) + " · " + facLabel(m.fac) + "</option>";
+        esc(tr(m.nombre)) + " · " + facLabel(m.fac) + "</option>";
     }).join("");
   }
   function asegurarActivos() {
@@ -103,7 +177,8 @@
       return '<section class="mapa-capa' + (abierta ? " abierta" : "") + '" data-capa="' + c.id + '">' +
         '<header>' +
           '<button type="button" class="mapa-capa-toggle" data-toggle="' + c.id + '">' +
-            '<b style="--c:' + (COLORES[c.id] || "#fff") + '">' + esc(tr(c)) + "</b>" +
+            '<b style="--c:' + (COLORES[c.id] || "#fff") + '">' + esc(tr(c)) +
+              (c.id === "jefes" ? ' <em class="etiqueta-nueva">' + esc(t("mapa.nuevo")) + "</em>" : "") + "</b>" +
             "<small>" + ct.on + " / " + ct.total + "</small>" +
           "</button>" +
           '<span class="mapa-capa-acciones">' +
@@ -136,6 +211,14 @@
         var k = claveItem(c.id, it);
         var checked = !!activo[k];
         var nom = nombreItem(it);
+        var jefe = fichaJefe(it);
+        var dropsQ = jefe && q ? dropsCoinciden(jefe, sinAcento(q)) : [];
+        var subDrop = "";
+        if (dropsQ.length) {
+          var primero = nombreLocal(dropsQ[0][0]);
+          var pct = dropsQ[0][1] ? " " + dropsQ[0][1] : "";
+          subDrop = primero + pct + (dropsQ.length > 1 ? " +" + (dropsQ.length - 1) : "");
+        }
         var ficha = FICHAS[it.id];
         var alma = "";
         if (ficha && ficha.almas) {
@@ -148,15 +231,25 @@
         return '<li><label title="' + esc(tip) + '">' +
           '<input type="checkbox" data-item="' + esc(k) + '"' + (checked ? " checked" : "") + ">" +
           '<span class="punto" style="background:' + (COLORES[c.id] || "#fff") + '"></span>' +
-          '<span class="nom">' + esc(nom) + "</span>" +
+          '<span class="nom' + (subDrop ? " con-drop" : "") + '">' + esc(nom) +
+            (subDrop ? "<small>" + esc(subDrop) + "</small>" : "") + "</span>" +
           "<em>" + it.pts.length + "</em></label>" + enlace + "</li>";
       }).join("");
     }).join("");
   }
   function coincide(it, qq) {
-    return nombreItem(it).toLowerCase().indexOf(qq) >= 0 ||
-      (it.f && String(it.f).toLowerCase().indexOf(qq) >= 0) ||
-      (it.s && String(it.s).toLowerCase().indexOf(qq) >= 0);
+    var qn = sinAcento(qq);
+    if (!qn) return false;
+    if (sinAcento(nombreItem(it)).indexOf(qn) >= 0) return true;
+    if (it.n && sinAcento(it.n).indexOf(qn) >= 0) return true;
+    if (it.nes && sinAcento(it.nes).indexOf(qn) >= 0) return true;
+    if (it.f && sinAcento(it.f).indexOf(qn) >= 0) return true;
+    if (it.s && sinAcento(it.s).indexOf(qn) >= 0) return true;
+    var jefe = fichaJefe(it);
+    if (!jefe || !BOTIN) return false;
+    var blob = BOTIN.buscar[jefe.npc];
+    if (blob && blob.indexOf(qn) >= 0) return true;
+    return dropsCoinciden(jefe, qn).length > 0;
   }
   function setRapido(modo) {
     activo = {};
@@ -187,6 +280,13 @@
         if (ficha && ficha.almas) {
           var pct = ficha.drops && ficha.drops[0] ? " · " + ficha.drops[0].pct : "";
           extra = "<br>" + esc(String(ficha.almas)) + pct;
+        }
+        var jefe = fichaJefe(it);
+        if (jefe && q) {
+          var lineas = dropsCoinciden(jefe, sinAcento(q)).slice(0, 6).map(function (par) {
+            return esc(nombreLocal(par[0])) + (par[1] ? " · " + esc(par[1]) : "");
+          });
+          if (lineas.length) extra += "<br>" + lineas.join("<br>");
         }
         it.pts.forEach(function (pt) {
           var ll = toLatLng(pt, crs, imgSize);
@@ -259,21 +359,116 @@
     });
     if (bounds.length) map.fitBounds(bounds, { padding: [48, 48], maxZoom: 1 });
   }
-  function cargarZona(slug) {
-    zona = slug;
+  function sincronizarUrl() {
     var qs = "z=" + encodeURIComponent(zona);
     if (q) qs += "&q=" + encodeURIComponent(q);
     if (capaFija) qs += "&c=" + encodeURIComponent(capaFija);
     var lang = param("lang");
     if (lang) qs += "&lang=" + encodeURIComponent(lang);
     history.replaceState(null, "", "mapa.html?" + qs);
+  }
+  function aplicarJefesBusqueda() {
+    Object.keys(autoJefes).forEach(function (k) { delete activo[k]; });
+    autoJefes = {};
+    if (!q || !mapaDatos) return [];
+    var qn = sinAcento(q);
+    var hits = [];
+    ((mapaDatos.capas && mapaDatos.capas.jefes) || []).forEach(function (it) {
+      if (!coincide(it, qn)) return;
+      var k = claveItem("jefes", it);
+      if (!activo[k]) autoJefes[k] = true;
+      activo[k] = true;
+      hits.push(it);
+    });
+    if (hits.length) abiertas.jefes = true;
+    return hits;
+  }
+  function centrar(items) {
+    if (!map || !items || !items.length || !mapaDatos) return;
+    var crs = mapaDatos.crs || 9600;
+    var bounds = [];
+    items.forEach(function (it) {
+      (it.pts || []).forEach(function (pt) { bounds.push(toLatLng(pt, crs, imgSize)); });
+    });
+    if (!bounds.length) return;
+    if (bounds.length === 1) map.setView(bounds[0], 1);
+    else map.fitBounds(bounds, { padding: [48, 48], maxZoom: 1 });
+  }
+  function nombreZona(slug) {
+    var m = ((indice && indice.mapas) || []).filter(function (x) { return x.slug === slug; })[0];
+    return m ? tr(m.nombre) : slug;
+  }
+  function zonasConQuery() {
+    if (!BOTIN || !q) return [];
+    var qn = sinAcento(q);
+    var out = [];
+    Object.keys(BOTIN.porZona).forEach(function (z) {
+      var mapa = BOTIN.porZona[z];
+      var n = 0;
+      Object.keys(mapa).forEach(function (id) {
+        var jefe = mapa[id];
+        var blob = BOTIN.buscar[jefe.npc] || "";
+        if (blob.indexOf(qn) >= 0 || dropsCoinciden(jefe, qn).length) n++;
+      });
+      if (n) out.push({ slug: z, n: n, nombre: nombreZona(z) });
+    });
+    return out;
+  }
+  function anunciarOtras() {
+    var el = $("#mapa-otras");
+    if (!el) return;
+    var otras = zonasConQuery().filter(function (z) { return z.slug !== zona; });
+    if (!q || !otras.length) { el.innerHTML = ""; return; }
+    el.innerHTML = esc(t("mapa.tambien")) + " " + otras.map(function (z) {
+      return '<button type="button" data-zona="' + esc(z.slug) + '">' + esc(z.nombre) + "</button>";
+    }).join(" ");
+  }
+  function buscarEnOtraZona() {
+    if (!q || !BOTIN || !mapaDatos) return false;
+    var zonas = zonasConQuery();
+    if (zonas.some(function (z) { return z.slug === zona; })) return false;
+    if (!zonas.length) return false;
+    zonas.sort(function (a, b) { return b.n - a.n; });
+    cargarZona(zonas[0].slug);
+    return true;
+  }
+  var cargaToken = 0;
+  function resaltarBusqueda() {
+    if (capaFija === "jefes") { anunciarOtras(); return; }
+    var hits = aplicarJefesBusqueda();
+    pintarCapas();
+    pintarMarcadores();
+    if (q && hits.length) centrar(hits);
+    anunciarOtras();
+  }
+  function alBuscar() {
+    sincronizarUrl();
+    if (buscarEnOtraZona()) return;
+    if (capaFija && COLORES[capaFija]) aplicarEnlace();
+    resaltarBusqueda();
+  }
+  function cargarZona(slug) {
+    var token = ++cargaToken;
+    zona = slug;
+    var sel = $("#mapa-zona");
+    if (sel && sel.value !== slug) sel.value = slug;
+    sincronizarUrl();
     $("#mapa-estado").textContent = t("comun.cargando");
     return loadJSON("data/mapa/" + slug + ".json").then(function (d) {
+      if (token !== cargaToken) return;
       mapaDatos = d;
+      marcarJefes();
+      autoJefes = {};
       setRapido("default");
-      return montarMapa().then(aplicarEnlace);
+      return montarMapa().then(function () {
+        if (token !== cargaToken) return;
+        if (capaFija && COLORES[capaFija]) aplicarEnlace();
+        if (q) {
+          if (!buscarEnOtraZona()) resaltarBusqueda();
+        } else anunciarOtras();
+      });
     }).catch(function () {
-      $("#mapa-estado").textContent = t("mapa.error");
+      if (token === cargaToken) $("#mapa-estado").textContent = t("mapa.error");
     });
   }
 
@@ -304,10 +499,17 @@
   $("#mapa-zona").addEventListener("change", function () {
     cargarZona(this.value);
   });
+  var timerQ = 0;
   $("#mapa-q").addEventListener("input", function () {
     q = this.value.trim();
-    if (capaFija && COLORES[capaFija]) aplicarEnlace();
-    else { pintarCapas(); pintarMarcadores(); }
+    clearTimeout(timerQ);
+    timerQ = setTimeout(alBuscar, 280);
+  });
+  var cajaOtras = $("#mapa-otras");
+  if (cajaOtras) cajaOtras.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-zona]");
+    if (!b) return;
+    cargarZona(b.getAttribute("data-zona"));
   });
   document.querySelector(".mapa-rapidos").addEventListener("click", function (e) {
     var b = e.target.closest("[data-rapido]");
@@ -351,6 +553,10 @@
   var q0 = param("q");
   if (q0) { q = q0; $("#mapa-q").value = q0; }
 
+  loadJSON("data/mapa/botin.json").then(function (d) {
+    indexarBotin(d);
+    if (mapaDatos && q) alBuscar();
+  }).catch(function () {});
   loadJSON("data/mascotas.json").then(function (d) {
     (d.mascotas || []).forEach(function (p) { FICHAS[p.id] = p; });
     if (mapaDatos) { pintarCapas(); pintarMarcadores(); }

@@ -116,9 +116,12 @@ function cabecera(activa) {
     if (extra) clases.push(extra);
     if (hintKey) clases.push("con-hint");
     var txt = esc(t(key));
+    var etiqueta = key === "nav.capa.jefes"
+      ? '<em class="etiqueta-nueva">' + esc(t("mapa.nuevo")) + "</em>"
+      : "";
     if (hintKey) {
-      txt = '<span class="nav-label">' + txt + '</span><small class="nav-hint">' + esc(t(hintKey)) + "</small>";
-    }
+      txt = '<span class="nav-label">' + txt + etiqueta + '</span><small class="nav-hint">' + esc(t(hintKey)) + "</small>";
+    } else if (etiqueta) txt += etiqueta;
     return '<a href="' + href + '"' + (clases.length ? ' class="' + clases.join(" ") + '"' : "") + ">" + txt + "</a>";
   }
   function grupoNav(key, hijos, extra) {

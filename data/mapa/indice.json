@@ -70,7 +70,16 @@
   },
   {
    "slug": "chaotic-lower-reshanta",
-   "nombre": "Abismo Inferior",
+   "nombre": {
+    "es": "Abismo Inferior",
+    "en": "Lower Abyss",
+    "fr": "Abysse inférieur",
+    "de": "Unterer Abgrund",
+    "pt": "Abismo Inferior",
+    "ru": "Нижняя Бездна",
+    "ko": "하층 심연",
+    "ja": "下層アビス"
+   },
    "fac": "abyss",
    "counts": {
     "recoleccion": 240,
@@ -87,7 +96,16 @@
   },
   {
    "slug": "chaotic-middle-reshanta",
-   "nombre": "Abismo Medio",
+   "nombre": {
+    "es": "Abismo Medio",
+    "en": "Middle Abyss",
+    "fr": "Abysse intermédiaire",
+    "de": "Mittlerer Abgrund",
+    "pt": "Abismo Médio",
+    "ru": "Средняя Бездна",
+    "ko": "중층 심연",
+    "ja": "中層アビス"
+   },
    "fac": "abyss",
    "counts": {
     "recoleccion": 0,
@@ -108,61 +126,121 @@
    "id": "recoleccion",
    "src": "gather",
    "es": "Recolección",
-   "en": "Gathering"
+   "en": "Gathering",
+   "fr": "Récolte",
+   "de": "Sammeln",
+   "pt": "Coleta",
+   "ru": "Сбор",
+   "ko": "채집",
+   "ja": "採集"
   },
   {
    "id": "mascotas",
    "src": "pets",
    "es": "Mascotas",
-   "en": "Pets"
+   "en": "Pets",
+   "fr": "Familiers",
+   "de": "Pets",
+   "pt": "Mascotes",
+   "ru": "Питомцы",
+   "ko": "펫",
+   "ja": "ペット"
   },
   {
    "id": "jefes",
    "src": "bosses",
    "es": "Jefes de campo",
-   "en": "Field bosses"
+   "en": "Field bosses",
+   "fr": "Boss de zone",
+   "de": "Feldbosse",
+   "pt": "Chefes de campo",
+   "ru": "Полевые боссы",
+   "ko": "필드 보스",
+   "ja": "フィールドボス"
   },
   {
    "id": "cubos",
    "src": "cubes",
    "es": "Cubos ocultos",
-   "en": "Hidden cubes"
+   "en": "Hidden cubes",
+   "fr": "Cubes cachés",
+   "de": "Versteckte Würfel",
+   "pt": "Cubos ocultos",
+   "ru": "Скрытые кубы",
+   "ko": "숨은 큐브",
+   "ja": "隠しキューブ"
   },
   {
    "id": "rastros",
    "src": "traces",
    "es": "Rastros empyreos",
-   "en": "Empyrean traces"
+   "en": "Empyrean traces",
+   "fr": "Traces empyréennes",
+   "de": "Empyreische Spuren",
+   "pt": "Rastros empíreos",
+   "ru": "Эмпирейские следы",
+   "ko": "엠피리언 흔적",
+   "ja": "エンピリアンの痕跡"
   },
   {
    "id": "kibelisks",
    "src": "kibelisks",
    "es": "Kibelisks",
-   "en": "Kibelisks"
+   "en": "Kibelisks",
+   "fr": "Kibelisks",
+   "de": "Kibelisks",
+   "pt": "Kibelisks",
+   "ru": "Kibelisks",
+   "ko": "Kibelisks",
+   "ja": "Kibelisks"
   },
   {
    "id": "lugares",
    "src": "locations",
    "es": "Lugares",
-   "en": "Locations"
+   "en": "Locations",
+   "fr": "Lieux",
+   "de": "Orte",
+   "pt": "Locais",
+   "ru": "Места",
+   "ko": "장소",
+   "ja": "場所"
   },
   {
    "id": "mazmorras",
    "src": "dungeons",
    "es": "Mazmorras",
-   "en": "Dungeons"
+   "en": "Dungeons",
+   "fr": "Donjons",
+   "de": "Dungeons",
+   "pt": "Masmorras",
+   "ru": "Подземелья",
+   "ko": "던전",
+   "ja": "ダンジョン"
   },
   {
    "id": "grietas",
    "src": "rifts",
    "es": "Grietas",
-   "en": "Rifts"
+   "en": "Rifts",
+   "fr": "Failles",
+   "de": "Risse",
+   "pt": "Fendas",
+   "ru": "Разломы",
+   "ko": "균열",
+   "ja": "リフト"
   },
   {
    "id": "monolitos",
    "src": "monoliths",
    "es": "Monolitos",
-   "en": "Monoliths"
+   "en": "Monoliths",
+   "fr": "Monolithes",
+   "de": "Monolithen",
+   "pt": "Monólitos",
+   "ru": "Монолиты",
+   "ko": "모놀리스",
+   "ja": "モノリス"
   }
  ]
 }
