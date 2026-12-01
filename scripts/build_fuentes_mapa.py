@@ -270,32 +270,63 @@ def construir(ids, puntos, items_cli, npcs_cli):
         if i % 200 == 0:
             print(f"leídos {i}/{len(ids)} con sitio {con_drop}", flush=True)
 
+    def filas_de(npc, info, lista):
+        vistos = set()
+        pts = []
+        for pt in info["pts"]:
+            key = (int(pt[0]), int(pt[1]))
+            if key in vistos:
+                continue
+            vistos.add(key)
+            pts.append([key[0], key[1]])
+        if not pts:
+            return None
+        return {
+            "id": npc,
+            "z": "",
+            "s": info.get("s") or "",
+            "pts": pts,
+            "drops": lista,
+        }
+
     mobs = []
+    emitidos = set()
     for npc, drops in botin.items():
         lista = [[iid, fmt_pct(pct)] for iid, pct in drops.items()]
         lista.sort(key=lambda par: -float(par[1]))
         for zona, info in puntos[npc].items():
-            vistos = set()
-            pts = []
-            for pt in info["pts"]:
-                key = (pt[0], pt[1])
-                if key in vistos:
-                    continue
-                vistos.add(key)
-                pts.append(pt)
-            mobs.append({
-                "id": npc,
-                "z": zona,
-                "s": info.get("s") or "",
-                "pts": pts,
-                "drops": lista,
-            })
+            fila = filas_de(npc, info, lista)
+            if not fila:
+                continue
+            fila["z"] = zona
+            mobs.append(fila)
+            emitidos.add(npc)
+    for npc, zonas in puntos.items():
+        if npc in emitidos:
+            continue
+        cli = nombres_de(npcs_cli.get(npc) or npcs_cli.get(int(npc) if str(npc).isdigit() else npc))
+        if not cli:
+            en_denso = next(iter(zonas.values())).get("en") or ""
+            cli = {"en": en_denso} if en_denso else {}
+        if not cli:
+            continue
+        nombres_npc[npc] = cli
+        for zona, info in zonas.items():
+            fila = filas_de(npc, info, [])
+            if not fila:
+                continue
+            fila["z"] = zona
+            mobs.append(fila)
     nombres = {}
     nombres.update(nombres_npc)
     nombres.update(nombres_item)
     nodos = []
-    for zona in ZONAS:
+    indice_mapas = json.loads((RAIZ / "data" / "mapa" / "indice.json").read_text(encoding="utf-8"))
+    for mapa in indice_mapas.get("mapas") or []:
+        zona = mapa.get("slug")
         ruta = RAIZ / "data" / "mapa" / f"{zona}.json"
+        if not zona or not ruta.is_file():
+            continue
         data = json.loads(ruta.read_text(encoding="utf-8"))
         for it in (data.get("capas") or {}).get("recoleccion") or []:
             nodos.append({
@@ -308,7 +339,7 @@ def construir(ids, puntos, items_cli, npcs_cli):
     doc = {
         "fuente": "https://aion2.gaming.tools/",
         "puntos": "https://aion2data.com/",
-        "nota": "Botín por muerte (tabla propia y de nivel) de los bichos con punto en los mapas publicados, Abismo exterior y mazmorras incluidas.",
+        "nota": "Botín por muerte de los bichos con punto. El piso B del Abismo medio usa los puntos públicos de aion2hub.me y la imagen de questlog.gg.",
         "nombres": nombres,
         "mobs": mobs,
         "nodos": nodos,

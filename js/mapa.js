@@ -762,7 +762,7 @@
   var q0 = param("q");
   if (q0) { q = q0; $("#mapa-q").value = q0; }
 
-  loadJSON("data/mapa/fuentes.json?v=2").then(function (d) {
+  loadJSON("data/mapa/fuentes.json?v=3").then(function (d) {
     indexarFuentes(d);
     if (mapaDatos && q) alBuscar();
   }).catch(function () {});

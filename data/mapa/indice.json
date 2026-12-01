@@ -3629,6 +3629,292 @@
     "grietas": 0,
     "monolitos": 0
    }
+  },
+  {
+   "slug": "pantheon",
+   "nombre": {
+    "es": "Panteón",
+    "en": "Pantheon",
+    "fr": "Panthéon",
+    "de": "Pantheon",
+    "pt": "Pantheon",
+    "ru": "Пантеон",
+    "ko": "만신전",
+    "ja": "万神殿"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "fire-temple-arena",
+   "nombre": {
+    "es": "Arena del Templo de Fuego",
+    "en": "Fire Temple Arena",
+    "fr": "Arène du Temple Divin du Feu",
+    "de": "Arena am Feuertempel",
+    "pt": "Fire Temple Arena",
+    "ru": "Арена Храма огня",
+    "ko": "불의 신전 투기장",
+    "ja": "炎の神殿の闘技場"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "impetusium-arena",
+   "nombre": {
+    "es": "Arena de Impetusium",
+    "en": "Impetusium Arena",
+    "fr": "Arène d'Impetusium",
+    "de": "Arena des Impetusiums",
+    "pt": "Impetusium Arena",
+    "ru": "Арена Имфетиуса",
+    "ko": "임페투시움 투기장",
+    "ja": "インペトシウム闘技場"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "odyle-shard-cradle",
+   "nombre": {
+    "es": "Cuna de Esquirlas de Od",
+    "en": "Odyle Shard Cradle",
+    "fr": "Berceau des Éclats d'Od",
+    "de": "Wiege der Odsplitter",
+    "pt": "Odyle Shard Cradle",
+    "ru": "Колыбель эфирных обломков",
+    "ko": "오드 샤드의 요람",
+    "ja": "オード シャードの揺りかご"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 3,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "stormslumber-snowfield",
+   "nombre": {
+    "es": "Campo Nevado de Tormenta Durmiente",
+    "en": "Stormslumber Snowfield",
+    "fr": "Plaines Enneigées de la Tempête Endormie",
+    "de": "Schneefeld des schlummernden Sturms",
+    "pt": "Stormslumber Snowfield",
+    "ru": "Снежник спящего урагана",
+    "ko": "폭풍이 잠든 설원",
+    "ja": "暴風が眠る雪原"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "sandstorm-temple",
+   "nombre": {
+    "es": "Templo de la Tormenta de Arena",
+    "en": "Sandstorm Temple",
+    "fr": "Tempête de sable",
+    "de": "Tempel des Sandsturms",
+    "pt": "Sandstorm Temple",
+    "ru": "Храм песчаной бури",
+    "ko": "모래바람 사원",
+    "ja": "砂嵐の寺院"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 2,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "nightmare",
+   "nombre": {
+    "es": "Pesadilla",
+    "en": "Nightmare",
+    "fr": "Cauchemar",
+    "de": "Albtraum",
+    "pt": "Nightmare",
+    "ru": "Кошмар",
+    "ko": "악몽",
+    "ja": "悪夢"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "abandoned-life-hideout",
+   "nombre": {
+    "es": "Escondite de la Vida Abandonado",
+    "en": "Abandoned Life Hideout",
+    "fr": "Repaire de la vie abandonné",
+    "de": "Verlassenes Versteck des Lebens",
+    "pt": "Abandoned Life Hideout",
+    "ru": "Заброшенное убежище жизни",
+    "ko": "버려진 생명의 은신처",
+    "ja": "捨てられた生命の隠れ家"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "wraith-evasion",
+   "nombre": {
+    "es": "Evasión espectral",
+    "en": "Wraith Evasion",
+    "fr": "Gare aux spectres hostiles",
+    "de": "Geister meiden",
+    "pt": "Wraith Evasion",
+    "ru": "Уклонение от призраков",
+    "ko": "망령 회피",
+    "ja": "亡霊回避"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "shattered-arkanis",
+   "nombre": {
+    "es": "Arkanis Fragmentado",
+    "en": "Shattered Arkanis",
+    "fr": "Arkanis Fragmenté",
+    "de": "Zersplitterter Arkanis",
+    "pt": "Shattered Arkanis",
+    "ru": "Расколотый Арканис",
+    "ko": "조각난 아르카니스",
+    "ja": "砕けたアルカニス"
+   },
+   "fac": "instance",
+   "counts": {
+    "recoleccion": 0,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 0,
+    "lugares": 0,
+    "mazmorras": 0,
+    "grietas": 0,
+    "monolitos": 0
+   }
+  },
+  {
+   "slug": "chaotic-middle-reshanta-b",
+   "nombre": {
+    "es": "Reshanta Medio del Caos (B)",
+    "en": "Chaotic Middle Reshanta (B)",
+    "fr": "Reshanta Intermédiaire du Chaos (B)",
+    "de": "Chaotische Mittlere Ebene von Reshanta (B)",
+    "pt": "Piso Intermediário de Reshanta do Caos (B)",
+    "ru": "Средний уровень Арэшурата хаоса (B)",
+    "ko": "혼돈의 에레슈란타 중층 (B)",
+    "ja": "混沌のエレシュランタ中層 (B)"
+   },
+   "fac": "abyss",
+   "counts": {
+    "recoleccion": 88,
+    "mascotas": 0,
+    "jefes": 0,
+    "cubos": 0,
+    "rastros": 0,
+    "kibelisks": 2,
+    "lugares": 51,
+    "mazmorras": 6,
+    "grietas": 0,
+    "monolitos": 102
+   }
   }
  ],
  "capas": [
