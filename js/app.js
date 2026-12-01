@@ -116,7 +116,7 @@ function cabecera(activa) {
     if (extra) clases.push(extra);
     if (hintKey) clases.push("con-hint");
     var txt = esc(t(key));
-    var etiqueta = key === "nav.capa.jefes"
+    var etiqueta = (key === "nav.capa.jefes" || key === "nav.campo")
       ? '<em class="etiqueta-nueva">' + esc(t("mapa.nuevo")) + "</em>"
       : "";
     if (hintKey) {
@@ -152,6 +152,7 @@ function cabecera(activa) {
     grupoNav("nav.utiles", [
       ["datos.html", "nav.datos", "datos", null, "nav.hint.datos"],
       ["herramientas.html", "nav.herramientas", "herramientas", null, "nav.hint.herramientas"],
+      ["campo.html", "nav.campo", "campo", null, "nav.hint.campo"],
       ["#", "nav.mapa"],
       ["mapa.html?c=recoleccion", "nav.capa.recoleccion", "mapa", null, "nav.hint.capa.recoleccion"],
       ["mapa.html?c=mascotas", "nav.capa.mascotas", "mapa", null, "nav.hint.capa.mascotas"],

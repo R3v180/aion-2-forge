@@ -27,6 +27,7 @@ PAGES = [
     ("tops.html", "daily", "0.8"),
     ("timers.html", "daily", "0.9"),
     ("herramientas.html", "weekly", "0.9"),
+    ("campo.html", "weekly", "0.85"),
     ("datos.html", "weekly", "0.9"),
     ("mapa.html", "weekly", "0.9"),
     ("guias.html", "weekly", "0.7"),
@@ -45,6 +46,10 @@ MAPA = [
     "mapa.html?z=morheim&q=zaif",
     "mapa.html?z=chaotic-lower-reshanta",
     "mapa.html?z=chaotic-middle-reshanta",
+    "mapa.html?z=chaotic-middle-reshanta-b",
+    "mapa.html?z=chaotic-outer-reshanta",
+    "mapa.html?z=poeta",
+    "mapa.html?z=ishalgen",
 ]
 
 
