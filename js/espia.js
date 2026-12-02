@@ -160,6 +160,10 @@ function refrescarPaginacionEspia(r, onPage) {
   pintarPaginacionEspia($("#espia-pag-bajo"), r, onPage, "-b");
 }
 
+function minimoNombreEspia(region) {
+  return region === "kr" || region === "tw" ? 1 : 2;
+}
+
 function queryBusquedaEspia(form) {
   var qEl = form.querySelector("[name=q]") || form.querySelector("#espia-q");
   var q = qEl ? String(qEl.value || "").trim() : "";
@@ -198,8 +202,8 @@ function paginaEspia() {
       navegacionRankings(true, regional && regional.region) +
       '<form class="espia-busqueda" id="espia-form">' +
       '<div class="espia-form">' +
-      '<input name="q" id="espia-q" maxlength="24" minlength="2"' +
-      ' required autocomplete="off" placeholder="' + esc(t("espia.placeholder")) + '">' +
+      '<input name="q" id="espia-q" maxlength="24" minlength="' + minimoNombreEspia(regionActiva) + '"' +
+      ' required autocomplete="off" placeholder="' + esc(regional ? t("regional.busca") : t("espia.placeholder")) + '">' +
       '<button class="boton oro" type="submit">' + esc(t("espia.buscar")) + "</button></div>" +
       '<div class="espia-filtros">' +
       '<label><span>' + esc(t("espia.region")) + '</span><select name="region" id="espia-region">' +
@@ -246,7 +250,7 @@ function paginaEspia() {
       if (!form) return;
       var params = queryBusquedaEspia(form);
       var q = (params.get("q") || "").trim();
-      if (q.length < 2) {
+      if (q.length < minimoNombreEspia(params.get("region") || regionActiva)) {
         estado.textContent = t("espia.filtro_necesario");
         var inp = $("#espia-q");
         if (inp) inp.focus();

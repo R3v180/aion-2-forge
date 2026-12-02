@@ -415,7 +415,7 @@ def buscar(texto, clase=None, server_id=None, raza=None, nivel=None, page=1, siz
            poder_min=None, ordenar_poder=False, region=None):
     """Búsqueda NC: nombre obligatorio; página NC; poder/iLvl de la página actual."""
     q = HTML_RE.sub("", str(texto or "")).strip()
-    if len(q) < 2 or len(q) > 24:
+    if len(q) > 24:
         raise JuegoError("busqueda_corta")
     clase = clase if clase in CLASE_PCIDS else None
     try:
@@ -423,6 +423,11 @@ def buscar(texto, clase=None, server_id=None, raza=None, nivel=None, page=1, siz
     except (TypeError, ValueError):
         server_id = None
     region = resolver_region(region, server_id)
+    # NC acepta 1 carácter en Global, Corea y Taiwán. En Global ese carácter
+    # llega al tope de 10000 y no señala a un personaje; Corea y Taiwán sí
+    # tienen nombres de una sola sílaba.
+    if len(q) < (1 if region in REGIONES_LOCALES else 2):
+        raise JuegoError("busqueda_corta")
     race_id = RAZA_ID.get(str(raza or "").lower())
     try:
         nivel = int(nivel) if nivel not in (None, "") else None

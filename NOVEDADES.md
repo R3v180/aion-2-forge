@@ -9,7 +9,7 @@ Los títulos que ve Google están en el HTML de cada página (home, encargos, l�
 `tops-corea.html`, `tops-taiwan.html`, `espia.html?region=kr` y `espia.html?region=tw`. Español e inglés en el sitemap, con hreflang es, en y x-default.
 
 - El ranking es una muestra (top general y por clase), no el ranking completo de NC. Al abrir un personaje te quedas en Forge y la ficha sale de la armería pública de NC, igual que en Global.
-- Espía busca en esa armería. El nombre pide al menos 2 letras, así que un nombre de una sola sílaba (꽃) no entra por el buscador; desde el top sí abre la ficha.
+- Espía busca en esa armería. En Corea y Taiwán el nombre puede ser de un carácter (꽃). En Global sigue pidiendo dos: NC acepta una letra, pero devuelve el tope de 10000 y no identifica a nadie.
 - Seis retratos de la muestra no coinciden con un personaje vivo y enlazan a la búsqueda por nombre. El luchador (brawler) enseña el equipo; no hay catálogo de habilidades de esa clase.
 
 ## 1 dic 2026 — Catálogo de encargos del Abismo
