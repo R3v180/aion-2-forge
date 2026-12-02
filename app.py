@@ -2591,6 +2591,11 @@ def api_super_visitas(u):
            FROM visitas_dia WHERE dia >= %s AND ruta <> %s GROUP BY dia ORDER BY dia""",
         (desde, login),
     )
+    por_dia_login = db.todos(
+        """SELECT dia::text AS dia, sum(hits)::int AS hits, sum(unicos)::int AS unicos
+           FROM visitas_dia WHERE dia >= %s AND ruta = %s GROUP BY dia ORDER BY dia""",
+        (desde, login),
+    )
     por_ruta = db.todos(
         """SELECT ruta, sum(hits)::int AS hits, sum(unicos)::int AS unicos
            FROM visitas_dia WHERE dia >= %s AND ruta <> %s
@@ -2632,6 +2637,7 @@ def api_super_visitas(u):
         },
         "hoy_dia": hoy.isoformat(),
         "por_dia": por_dia,
+        "por_dia_login": por_dia_login,
         "por_ruta": por_ruta,
         "origen": origen,
         "origen_top": origen[0]["origen"] if origen else "",

@@ -1342,24 +1342,23 @@ label { display: block; font-size: 13px; color: var(--suave); margin: 12px 0 5px
 .fila-equipo { align-items: flex-start; }
 .fila-equipo .hint-rol { flex: 1 1 100%; order: 5; font-size: 12px; margin: -2px 0 4px; }
 .panel-visitas { border-color: rgba(95, 211, 232, .35); }
-.visitas-kpi {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
-  margin: 14px 0 12px; padding: 0; border: 0;
+.visitas-parte { margin: 4px 0 8px; font-size: 15px; color: var(--texto); }
+.visitas-parte b { color: var(--oro2); font-family: Cinzel, serif; font-weight: 700; }
+.visitas-nota { margin: 0 0 16px; font-size: 12.5px; color: var(--suave); }
+.visitas-bloques { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+.visitas-bloque {
+  min-width: 0; padding: 14px 14px 6px; border-radius: 14px;
+  border: 1px solid var(--borde); background: rgba(6, 10, 16, .45);
 }
-.visitas-kpi > div {
-  padding: 14px 16px; border-radius: 14px;
-  border: 1px solid var(--borde); background: rgba(6, 10, 16, .65);
-}
-.visitas-kpi b { display: block; font: 700 26px/1.15 Cinzel, serif; color: var(--oro2); }
-.visitas-kpi span { font-size: 11px; color: var(--suave); text-transform: uppercase; letter-spacing: .08em; }
-.visitas-kpi .es-login b { color: var(--suave); font-size: 22px; }
-.visitas-acumulado, .visitas-nota { margin: 0 0 8px; font-size: 12.5px; color: var(--suave); }
-.visitas-nota { margin-bottom: 16px; }
-.visitas-tit { margin: 0 0 10px; font-size: 14px; color: var(--oro2); }
-.visitas-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; }
-.visitas-grid.visitas-tres { grid-template-columns: 1fr 1fr 1.15fr; margin-top: 18px; }
-.visitas-grid.visitas-login { grid-template-columns: 1fr 1fr; margin-top: 8px; }
-.visitas-grid h3 { margin: 0 0 10px; font-size: 14px; color: var(--oro2); }
+.visitas-bloque.es-login { border-color: rgba(224, 184, 100, .4); }
+.visitas-bloque > h3 { margin: 0 0 10px; font-size: 14px; color: var(--oro2); }
+.visitas-bloque-cifras { display: flex; gap: 22px; }
+.visitas-bloque-cifras b { display: block; font: 700 28px/1.1 Cinzel, serif; color: var(--oro2); }
+.visitas-bloque-cifras span { font-size: 11px; color: var(--suave); text-transform: uppercase; letter-spacing: .08em; }
+.visitas-mini { margin: 6px 0 8px; font-size: 12px; color: var(--suave); }
+.visitas-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+.visitas-sub h3, .visitas-tit { margin: 0 0 10px; font-size: 14px; color: var(--oro2); }
+.visitas-tit { margin-top: 4px; }
 .visita-medidor i {
   display: block; height: 3px; margin: -4px 0 10px; border-radius: 3px;
   background: linear-gradient(90deg, rgba(95, 211, 232, .9), rgba(224, 184, 100, .75));
@@ -1376,14 +1375,16 @@ label { display: block; font-size: 13px; color: var(--suave); margin: 12px 0 5px
   display: block; width: 100%; max-width: 18px; border-radius: 4px 4px 0 0;
   background: linear-gradient(180deg, rgba(95, 211, 232, .85), rgba(95, 211, 232, .25));
 }
-.visita-barra.es-hoy i {
-  background: linear-gradient(180deg, var(--oro2), rgba(224, 184, 100, .35));
+.visitas-barras.es-login .visita-barra i {
+  background: linear-gradient(180deg, rgba(224, 184, 100, .92), rgba(224, 184, 100, .22));
 }
-.visita-barra small { font-size: 9px; color: var(--suave); letter-spacing: .02em; white-space: nowrap; }
+.visita-barra.es-hoy i {
+  box-shadow: 0 0 0 1px var(--oro2);
+}
+.visita-barra small { font-size: 9px; color: var(--suave); letter-spacing: 0; white-space: nowrap; height: 12px; }
 .visita-ruta span b { font-family: Inter, sans-serif; font-size: 13.5px; font-weight: 600; color: var(--texto); }
 @media (max-width: 900px) {
-  .visitas-kpi { grid-template-columns: 1fr 1fr; }
-  .visitas-grid, .visitas-grid.visitas-tres { grid-template-columns: 1fr; }
+  .visitas-bloques, .visitas-sub { grid-template-columns: 1fr; }
 }
 .equipo-buscar { display: flex; flex-direction: column; gap: 6px; margin: 12px 0 16px; }
 .equipo-buscar input { max-width: 320px; }
