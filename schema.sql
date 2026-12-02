@@ -270,6 +270,41 @@ CREATE TABLE IF NOT EXISTS visitas_throttle (
 );
 CREATE INDEX IF NOT EXISTS visitas_dia_dia_idx ON visitas_dia (dia DESC);
 
+-- Origen y navegador, solo desde el día en que se anota. Sin URL ni user-agent.
+-- ambito: contenido | login (entrar.html va aparte para ver de dónde sale el golpe).
+CREATE TABLE IF NOT EXISTS visitas_origen (
+  dia    DATE NOT NULL,
+  ambito TEXT NOT NULL,
+  origen TEXT NOT NULL,
+  hits   INTEGER NOT NULL DEFAULT 0,
+  unicos INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (dia, ambito, origen)
+);
+CREATE TABLE IF NOT EXISTS visitas_origen_clave (
+  dia    DATE NOT NULL,
+  ambito TEXT NOT NULL,
+  origen TEXT NOT NULL,
+  clave  TEXT NOT NULL,
+  PRIMARY KEY (dia, ambito, origen, clave)
+);
+CREATE TABLE IF NOT EXISTS visitas_cliente (
+  dia         DATE NOT NULL,
+  ambito      TEXT NOT NULL,
+  navegador   TEXT NOT NULL,
+  dispositivo TEXT NOT NULL,
+  hits        INTEGER NOT NULL DEFAULT 0,
+  unicos      INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (dia, ambito, navegador, dispositivo)
+);
+CREATE TABLE IF NOT EXISTS visitas_cliente_clave (
+  dia         DATE NOT NULL,
+  ambito      TEXT NOT NULL,
+  navegador   TEXT NOT NULL,
+  dispositivo TEXT NOT NULL,
+  clave       TEXT NOT NULL,
+  PRIMARY KEY (dia, ambito, navegador, dispositivo, clave)
+);
+
 -- Votos de builds (registrados) y notificaciones (campanita)
 CREATE TABLE IF NOT EXISTS build_votos (
   build_id   INTEGER NOT NULL REFERENCES builds(id) ON DELETE CASCADE,

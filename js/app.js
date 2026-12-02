@@ -385,9 +385,27 @@ function vidVisita() {
   } catch (e) { return ""; }
 }
 
+function origenVisita() {
+  var propio = /^(localhost|127\.0\.0\.1|aion-2-forge\.onrender\.com|orden-celeste-aion2\.onrender\.com|r3v180\.github\.io)$/i;
+  function hostDe(url) {
+    try { return new URL(url).hostname.toLowerCase().replace(/^www\./, "").slice(0, 80); }
+    catch (e) { return ""; }
+  }
+  var guardado = "";
+  try { guardado = sessionStorage.getItem("oc_origen") || ""; } catch (e) {}
+  var h = hostDe(document.referrer || "");
+  if (h && !propio.test(h)) {
+    try { sessionStorage.setItem("oc_origen", h); } catch (e2) {}
+    return h;
+  }
+  if (guardado && guardado !== "directo") return guardado;
+  try { sessionStorage.setItem("oc_origen", "directo"); } catch (e3) {}
+  return "directo";
+}
+
 function pingVisita() {
   var ruta = "/" + paginaActual();
-  api("POST", "/api/visita", { ruta: ruta, vid: vidVisita() }).catch(function () {});
+  api("POST", "/api/visita", { ruta: ruta, vid: vidVisita(), origen: origenVisita() }).catch(function () {});
 }
 
 function fmtNum(n) {

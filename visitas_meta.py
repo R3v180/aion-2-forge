@@ -1,0 +1,72 @@
+# -*- coding: utf-8 -*-
+"""Clasifica origen y navegador para el panel. Solo totales, sin guardar la cadena cruda."""
+import re
+from urllib.parse import urlparse
+
+RUTA_LOGIN = "/entrar.html"
+
+_PROPIOS = {
+    "localhost",
+    "127.0.0.1",
+    "aion-2-forge.onrender.com",
+    "orden-celeste-aion2.onrender.com",
+    "r3v180.github.io",
+}
+_GOOGLE = re.compile(r"^(?:[a-z0-9-]+\.)*google(?:\.[a-z]{2,3}){1,2}$")
+_HOST = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?)+")
+_MOVIL = re.compile(r"Mobile|Android|iPhone|iPad|iPod")
+
+
+def _host(raw):
+    s = str(raw or "").strip().lower()
+    if "://" in s:
+        s = (urlparse(s).hostname or "").lower()
+    s = s.split("/")[0].split("?")[0].split("#")[0]
+    if "@" in s:
+        s = s.split("@")[-1]
+    s = s.split(":")[0]
+    if s.startswith("www."):
+        s = s[4:]
+    return s[:80]
+
+
+def origen_de(raw):
+    """Host suelto o «directo». Google, Reddit y Discord van agrupados."""
+    s = _host(raw)
+    if not s or s == "directo" or s in _PROPIOS:
+        return "directo"
+    if _GOOGLE.match(s):
+        return "google"
+    if s == "reddit.com" or s.endswith(".reddit.com") or s == "redd.it":
+        return "reddit"
+    if s in ("discord.com", "discord.gg", "discordapp.com") or s.endswith(".discord.com"):
+        return "discord"
+    if not _HOST.fullmatch(s):
+        return "otro"
+    return s
+
+
+_SCRIPT = re.compile(
+    r"python-requests|aiohttp|httpx|curl/|wget|go-http-client|okhttp|scrapy|libwww|java/|node-fetch|undici",
+    re.I,
+)
+
+
+def cliente_de(ua):
+    """Familia de navegador y móvil o escritorio. No se guarda el user-agent."""
+    ua = str(ua or "")[:400]
+    if not ua.strip():
+        return "sin-navegador", "escritorio"
+    if _SCRIPT.search(ua):
+        return "script", "escritorio"
+    if "Edg/" in ua or "Edge/" in ua or "EdgiOS" in ua:
+        nav = "edge"
+    elif "Firefox/" in ua or "FxiOS" in ua:
+        nav = "firefox"
+    elif "Chrome/" in ua or "CriOS" in ua or "Chromium" in ua:
+        nav = "chrome"
+    elif "Safari/" in ua:
+        nav = "safari"
+    else:
+        nav = "otro"
+    return nav, "movil" if _MOVIL.search(ua) else "escritorio"

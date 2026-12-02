@@ -1,6 +1,7 @@
 import hashlib
 import html as html_lib
 import json
+import logging
 import os
 import random
 import re
@@ -28,6 +29,7 @@ import reglas
 import seo
 import tops_builds
 import tops_regionales
+import visitas_meta
 
 RAIZ = db.RAIZ
 CARPETAS_PUBLICAS = {"css", "js", "data", "icons", "i18n", "img"}
@@ -1401,7 +1403,50 @@ def _clave_visita(vid):
     return hashlib.sha256(f"{base}|{secreto}".encode()).hexdigest()[:40]
 
 
-def registrar_visita(ruta, vid=""):
+def _sumar_audiencia(tabla, columnas, valores, tabla_clave, columnas_clave, valores_clave):
+    """Suma un hit y, si la huella es nueva ese día, un único. Tablas fijas, valores parametrizados."""
+    cols = ", ".join(columnas)
+    placeholders = ", ".join(["%s"] * len(columnas))
+    conflicto = ", ".join(columnas)
+    db.uno(
+        f"""INSERT INTO {tabla} ({cols}, hits, unicos) VALUES ({placeholders}, 1, 0)
+            ON CONFLICT ({conflicto}) DO UPDATE SET hits = {tabla}.hits + 1
+            RETURNING dia""",
+        valores,
+    )
+    nuevo = db.uno(
+        f"""INSERT INTO {tabla_clave} ({", ".join(columnas_clave)}) VALUES ({", ".join(["%s"] * len(columnas_clave))})
+            ON CONFLICT DO NOTHING RETURNING clave""",
+        valores_clave,
+    )
+    if nuevo:
+        donde = " AND ".join(f"{c} = %s" for c in columnas)
+        db.uno(
+            f"UPDATE {tabla} SET unicos = unicos + 1 WHERE {donde} RETURNING dia",
+            valores,
+        )
+
+
+def _anotar_audiencia(hoy, clave, origen, navegador, dispositivo, ambito):
+    _sumar_audiencia(
+        "visitas_origen",
+        ("dia", "ambito", "origen"),
+        (hoy, ambito, origen),
+        "visitas_origen_clave",
+        ("dia", "ambito", "origen", "clave"),
+        (hoy, ambito, origen, clave),
+    )
+    _sumar_audiencia(
+        "visitas_cliente",
+        ("dia", "ambito", "navegador", "dispositivo"),
+        (hoy, ambito, navegador, dispositivo),
+        "visitas_cliente_clave",
+        ("dia", "ambito", "navegador", "dispositivo", "clave"),
+        (hoy, ambito, navegador, dispositivo, clave),
+    )
+
+
+def registrar_visita(ruta, vid="", origen=""):
     """Cuenta un hit (con throttle 30 min) y unicos diarios por huella+ruta."""
     ruta = _ruta_visita(ruta)
     clave = _clave_visita(vid)
@@ -1436,6 +1481,12 @@ def registrar_visita(ruta, vid=""):
             "UPDATE visitas_dia SET unicos = unicos + 1 WHERE dia = %s AND ruta = %s RETURNING dia",
             (hoy, ruta),
         )
+    try:
+        navegador, dispositivo = visitas_meta.cliente_de(request.headers.get("User-Agent") or "")
+        ambito = "login" if ruta == visitas_meta.RUTA_LOGIN else "contenido"
+        _anotar_audiencia(hoy, clave, visitas_meta.origen_de(origen), navegador, dispositivo, ambito)
+    except Exception:
+        logging.getLogger("aion.visitas").exception("audiencia")
     total = db.uno("SELECT coalesce(sum(hits), 0) AS n FROM visitas_dia")
     return {"ok": True, "contado": True, "total": int(total["n"]) if total else 0}
 
@@ -1444,7 +1495,11 @@ def registrar_visita(ruta, vid=""):
 def api_visita():
     d = json_body() if request.is_json else {}
     try:
-        return jsonify(registrar_visita(d.get("ruta") or request.args.get("ruta") or "/", d.get("vid") or ""))
+        return jsonify(registrar_visita(
+            d.get("ruta") or request.args.get("ruta") or "/",
+            d.get("vid") or "",
+            str(d.get("origen") or "")[:200],
+        ))
     except Exception:
         return jsonify({"ok": False, "total": 0}), 200
 
@@ -2188,12 +2243,24 @@ def api_panel_resumen(u):
     }
     if u["rol"] == "superadmin":
         hoy = date.today()
+        desde_sem = hoy - timedelta(days=6)
         hoy_f = db.uno(
-            "SELECT coalesce(sum(hits), 0) AS hits FROM visitas_dia WHERE dia = %s", (hoy,))
+            "SELECT coalesce(sum(hits), 0) AS hits FROM visitas_dia WHERE dia = %s AND ruta <> %s",
+            (hoy, visitas_meta.RUTA_LOGIN),
+        )
         sem = db.uno(
-            "SELECT coalesce(sum(hits), 0) AS hits FROM visitas_dia WHERE dia >= %s",
-            (hoy - timedelta(days=6),))
-        out["visitas"] = {"hoy": int(hoy_f["hits"] or 0), "semana": int(sem["hits"] or 0)}
+            "SELECT coalesce(sum(hits), 0) AS hits FROM visitas_dia WHERE dia >= %s AND ruta <> %s",
+            (desde_sem, visitas_meta.RUTA_LOGIN),
+        )
+        login = db.uno(
+            "SELECT coalesce(sum(hits), 0) AS hits FROM visitas_dia WHERE dia = %s AND ruta = %s",
+            (hoy, visitas_meta.RUTA_LOGIN),
+        )
+        out["visitas"] = {
+            "hoy": int(hoy_f["hits"] or 0),
+            "semana": int(sem["hits"] or 0),
+            "login_hoy": int(login["hits"] or 0),
+        }
     return jsonify(out)
 
 
@@ -2504,34 +2571,74 @@ def api_super_visitas(u):
         dias = 30
     desde = date.today() - timedelta(days=dias - 1)
     hoy = date.today()
-    total = db.uno("SELECT coalesce(sum(hits), 0) AS hits, coalesce(sum(unicos), 0) AS unicos FROM visitas_dia")
-    hoy_f = db.uno(
-        "SELECT coalesce(sum(hits), 0) AS hits, coalesce(sum(unicos), 0) AS unicos FROM visitas_dia WHERE dia = %s",
-        (hoy,),
-    )
-    semana = db.uno(
-        """SELECT coalesce(sum(hits), 0) AS hits, coalesce(sum(unicos), 0) AS unicos
-           FROM visitas_dia WHERE dia >= %s""",
-        (hoy - timedelta(days=6),),
-    )
+    login = visitas_meta.RUTA_LOGIN
+
+    def suma(extra, params):
+        fila = db.uno(
+            "SELECT coalesce(sum(hits), 0) AS hits, coalesce(sum(unicos), 0) AS unicos FROM visitas_dia WHERE " + extra,
+            params,
+        )
+        return {"hits": int(fila["hits"]), "unicos": int(fila["unicos"])}
+
+    total = suma("ruta <> %s", (login,))
+    hoy_f = suma("dia = %s AND ruta <> %s", (hoy, login))
+    semana = suma("dia >= %s AND ruta <> %s", (hoy - timedelta(days=6), login))
+    login_total = suma("ruta = %s", (login,))
+    login_hoy = suma("dia = %s AND ruta = %s", (hoy, login))
+    login_semana = suma("dia >= %s AND ruta = %s", (hoy - timedelta(days=6), login))
     por_dia = db.todos(
         """SELECT dia::text AS dia, sum(hits)::int AS hits, sum(unicos)::int AS unicos
-           FROM visitas_dia WHERE dia >= %s GROUP BY dia ORDER BY dia""",
-        (desde,),
+           FROM visitas_dia WHERE dia >= %s AND ruta <> %s GROUP BY dia ORDER BY dia""",
+        (desde, login),
     )
     por_ruta = db.todos(
         """SELECT ruta, sum(hits)::int AS hits, sum(unicos)::int AS unicos
-           FROM visitas_dia WHERE dia >= %s
-           GROUP BY ruta ORDER BY hits DESC LIMIT 20""",
-        (desde,),
+           FROM visitas_dia WHERE dia >= %s AND ruta <> %s
+           GROUP BY ruta ORDER BY hits DESC LIMIT 12""",
+        (desde, login),
     )
+    def por_origen(ambito):
+        return db.todos(
+            """SELECT origen, sum(hits)::int AS hits, sum(unicos)::int AS unicos
+               FROM visitas_origen WHERE dia >= %s AND ambito = %s
+               GROUP BY origen ORDER BY hits DESC LIMIT 8""",
+            (desde, ambito),
+        )
+
+    def por_cliente(ambito):
+        return db.todos(
+            """SELECT navegador,
+                      sum(hits)::int AS hits,
+                      sum(unicos)::int AS unicos,
+                      coalesce(sum(hits) FILTER (WHERE dispositivo = 'movil'), 0)::int AS movil
+               FROM visitas_cliente WHERE dia >= %s AND ambito = %s
+               GROUP BY navegador ORDER BY hits DESC""",
+            (desde, ambito),
+        )
+
+    origen = por_origen("contenido")
+    cliente = por_cliente("contenido")
+    origen_login = por_origen("login")
+    cliente_login = por_cliente("login")
     return jsonify({
         "dias": dias,
-        "total": {"hits": int(total["hits"]), "unicos": int(total["unicos"])},
-        "hoy": {"hits": int(hoy_f["hits"]), "unicos": int(hoy_f["unicos"])},
-        "semana": {"hits": int(semana["hits"]), "unicos": int(semana["unicos"])},
+        "total": total,
+        "hoy": hoy_f,
+        "semana": semana,
+        "login": {
+            "hits": login_total["hits"],
+            "hoy": login_hoy["hits"],
+            "semana": login_semana["hits"],
+        },
+        "hoy_dia": hoy.isoformat(),
         "por_dia": por_dia,
         "por_ruta": por_ruta,
+        "origen": origen,
+        "origen_top": origen[0]["origen"] if origen else "",
+        "cliente": cliente,
+        "origen_login": origen_login,
+        "origen_login_top": origen_login[0]["origen"] if origen_login else "",
+        "cliente_login": cliente_login,
     })
 
 
