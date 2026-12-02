@@ -8,6 +8,7 @@
   var buscar = {};
   var catalogo = null;
   var sitiosItem = {};
+  var iconos = {};
   var fac = "e";
   var tab = "em";
   var marcados = {};
@@ -101,9 +102,48 @@
     var lista = sitiosItem[String(id)];
     if (!lista || !lista.length) return null;
     var top = lista[0];
-    var meta = metaSitio(top);
-    if (lista.length > 1) meta += " · " + re(t("campo.zonas"), { n: lista.length });
-    return { href: enlace(top.z, nombreId(id) || nombreLocal(String(id))), meta: meta };
+    var zona = zonaNombre(top.z);
+    var partes = [];
+    if (top.mobs > 8) partes.push(re(t("campo.bichos_n"), { n: numFmt(top.mobs) }));
+    else partes.push(sitios(top.n));
+    if (top.best) partes.push(pctCorto(top.best));
+    if (lista.length > 1) partes.push(re(t("campo.zonas"), { n: lista.length }));
+    return {
+      href: enlace(top.z, nombreId(id) || nombreLocal(String(id))),
+      meta: [zona].concat(partes).join(" · "),
+      zona: zona,
+      detalle: partes.join(" · ")
+    };
+  }
+  function urlIcono(id) {
+    var nombre = iconos[String(id)];
+    return nombre ? "https://assets.playnccdn.com/static-aion2-gamedata/resources/" + nombre + ".png" : "";
+  }
+  function piezaHtml(g) {
+    var conIcono = g.ids.filter(function (id) { return urlIcono(id); })[0];
+    var src = conIcono ? urlIcono(conIcono) : "";
+    var img = src
+      ? '<img src="' + esc(src) + '" alt="" width="40" height="40" loading="lazy" decoding="async">'
+      : "";
+    return '<span class="campo-pieza' + (img ? "" : " campo-pieza-texto") + '" title="' + esc(g.nom) + '">' +
+      img + "<span>" + esc(g.nom) + "</span></span>";
+  }
+  function chipLugar(d, etiqueta) {
+    return '<a class="campo-lugar" href="' + esc(d.href) + '" title="' + esc(t("campo.ver")) + '"><b>' +
+      esc(etiqueta || d.zona) + "</b><small>" + esc(etiqueta ? d.zona + " · " + d.detalle : d.detalle) + "</small></a>";
+  }
+  function chipOficio(pack) {
+    var rec = pack.rec;
+    var mats = rec.m.slice(0, 3).map(function (par) {
+      return numFmt(par[1]) + " × " + (nombreId(par[0]) || ("#" + par[0]));
+    }).join(", ");
+    if (rec.m.length > 3) mats += " +" + (rec.m.length - 3);
+    var sitio = null;
+    rec.m.some(function (par) { sitio = donde(par[0]); return !!sitio; });
+    var cuerpo = "<b>" + esc(oficio(rec.p)) + "</b><small>" + esc(mats) + "</small>";
+    if (!sitio) return '<span class="campo-lugar campo-oficio">' + cuerpo + "</span>";
+    return '<a class="campo-lugar campo-oficio" href="' + esc(sitio.href) + '" title="' + esc(t("campo.ver")) + '">' +
+      cuerpo + "</a>";
   }
   function fila(titulo, meta, href) {
     return '<a class="campo-fila" href="' + href + '"><b>' + esc(titulo) + "</b><small>" +
@@ -159,54 +199,42 @@
   }
   function tarjeta(enc, conTab) {
     var grupos = gruposDe(enc.i);
-    var titulo = grupos.slice(0, 4).map(function (g) { return g.nom; }).join(", ");
-    if (grupos.length > 4) titulo += " " + re(t("campo.mas"), { n: grupos.length - 4 });
-    var premios = numFmt(enc.ap) + " " + nombreId(catalogo.ap);
-    if (enc.st) premios += " · " + numFmt(enc.st) + " " + nombreId(catalogo.stone);
-    var mapas = [];
-    var recetas = [];
     var sin = 0;
     var caidas = [];
+    var oficios = [];
     grupos.forEach(function (g) {
       var d = primerDonde(g.ids);
       var pack = primeraReceta(g.ids);
       if (d) caidas.push({ nom: g.nom, d: d });
-      if (pack) recetas.push(htmlReceta(g.nom, pack));
+      if (pack) oficios.push(chipOficio(pack));
       if (!d && !pack) sin++;
     });
+    var lugares = [];
     var misma = caidas.length > 1 && caidas.every(function (c) { return c.d.meta === caidas[0].d.meta; });
-    var nombresCaida = caidas.map(function (c) { return c.nom; }).join(", ");
-    var repetida = misma && nombresCaida === grupos.slice(0, 4).map(function (g) { return g.nom; }).join(", ");
-    if (misma) {
-      mapas.push('<p class="campo-donde-linea">' + (repetida ? "" : "<b>" + esc(nombresCaida) + "</b> ") +
-        '<a href="' + esc(caidas[0].d.href) + '">' + esc(t("campo.ver")) + "</a> <small>" +
-        esc(caidas[0].d.meta) + "</small></p>");
-    } else {
-      caidas.forEach(function (c) {
-        mapas.push('<p class="campo-donde-linea"><b>' + esc(c.nom) + '</b> <a href="' +
-          esc(c.d.href) + '">' + esc(t("campo.ver")) + "</a> <small>" + esc(c.d.meta) + "</small></p>");
-      });
-    }
+    if (misma) lugares.push(chipLugar(caidas[0].d));
+    else caidas.forEach(function (c) { lugares.push(chipLugar(c.d, c.nom)); });
     var extra = "";
-    if (!mapas.length && !recetas.length) extra = '<p class="campo-sin">' + esc(t("campo.sin")) + "</p>";
+    if (!lugares.length && !oficios.length) extra = '<p class="campo-sin">' + esc(t("campo.sin")) + "</p>";
     else if (sin === 1) extra = '<p class="campo-sin">' + esc(t("campo.sin_una")) + "</p>";
     else if (sin) extra = '<p class="campo-sin">' + esc(re(t("campo.sin_alguno"), { n: sin })) + "</p>";
-    var bloqueMapa = mapas.join("");
-    var bloqueReceta = "";
-    if (recetas.length === 1) bloqueReceta = recetas[0];
-    else if (recetas.length > 1) {
-      bloqueReceta = recetas[0] + "<details class=\"campo-otras\"><summary>" + esc(t("campo.ver_recetas")) +
-        " (" + (recetas.length - 1) + ")</summary>" + recetas.slice(1).join("") + "</details>";
-    }
+    var visibles = grupos.slice(0, 4);
+    var piezas = visibles.map(piezaHtml).join("");
+    if (grupos.length > 4) piezas += '<span class="campo-pieza campo-pieza-texto"><span>+' +
+      esc(String(grupos.length - 4)) + "</span></span>";
     var on = marcados[enc.u] ? " on" : "";
     var checked = marcados[enc.u] ? " checked" : "";
     var chip = conTab ? '<span class="campo-tab-mini">' + esc(t("campo.tab." + enc.t)) + "</span>" : "";
+    var piedra = enc.st
+      ? '<span class="campo-premio"><b>' + esc(numFmt(enc.st)) + "</b><small>" + esc(nombreId(catalogo.stone)) + "</small></span>"
+      : "";
     return '<article class="campo-encargo' + on + '"><div class="campo-cabeza">' +
-      "<div><b>" + esc(titulo) + "</b>" + chip + "</div>" +
+      '<div class="campo-iconos">' + piezas + "</div>" +
       '<label class="campo-check"><input type="checkbox" data-u="' + esc(enc.u) + '"' + checked +
       '><span>' + esc(t("campo.hoy")) + "</span></label></div>" +
-      '<p class="campo-meta">' + esc(re(t("campo.entrega"), { n: numFmt(enc.c) })) + " · " + esc(premios) + "</p>" +
-      bloqueMapa + bloqueReceta + extra +
+      '<div class="campo-datos"><span class="campo-entrega">' + esc(re(t("campo.entrega"), { n: numFmt(enc.c) })) +
+      chip + '</span><span class="campo-premio"><b>' + esc(numFmt(enc.ap)) + "</b><small>" +
+      esc(nombreId(catalogo.ap)) + "</small></span>" + piedra + lugares.join("") + oficios.join("") + "</div>" +
+      extra +
       '<a class="campo-ficha" href="' + esc(enc.u) + '" target="_blank" rel="noopener">' +
       esc(t("campo.ficha")) + "</a></article>";
   }
@@ -231,7 +259,8 @@
     }
     caja.hidden = false;
     caja.innerHTML = "<h2>" + esc(t("campo.hoy_titulo")) + " · " + esc(cuenta(mios.length)) + "</h2>" +
-      mios.map(function (enc) { return tarjeta(enc, true); }).join("");
+      '<div class="campo-lista">' + mios.map(function (enc) { return tarjeta(enc, true); }).join("") + "</div>";
+    activarIconos(caja);
   }
   function buscarMapa(qn) {
     var items = {};
@@ -326,7 +355,7 @@
     html += '<p class="campo-cuenta">' + esc(cuenta(total)) + "</p>";
     if (buscando && total > TOPE) html += '<p class="suave">' + esc(re(t("campo.tope"), { n: TOPE, total: total })) + "</p>";
     if (!corte.length) html += '<p class="suave">' + esc(t("campo.sin_encargo")) + "</p>";
-    else html += corte.map(function (enc) { return tarjeta(enc, buscando); }).join("");
+    else html += '<div class="campo-lista">' + corte.map(function (enc) { return tarjeta(enc, buscando); }).join("") + "</div>";
     if (buscando && fuentes) {
       var mapa = buscarMapa(qn);
       var bloque = htmlMapa(mapa, q);
@@ -334,7 +363,18 @@
       else html += bloque;
     }
     $("#campo-out").innerHTML = html;
+    activarIconos($("#campo-out"));
     pintarHoy();
+  }
+  function activarIconos(raiz) {
+    if (!raiz) return;
+    raiz.querySelectorAll(".campo-pieza img").forEach(function (img) {
+      img.addEventListener("error", function () {
+        var pieza = img.closest(".campo-pieza");
+        img.remove();
+        if (pieza) pieza.classList.add("campo-pieza-texto");
+      });
+    });
   }
   function guardarFiltro() {
     try { localStorage.setItem("forge-campo-filtro", JSON.stringify({ f: fac, t: tab })); } catch (e) {}
@@ -479,10 +519,12 @@
   Promise.all([
     fetch("data/encargos.json?v=1").then(function (r) { return r.json(); }),
     fetch("data/mapa/fuentes.json?v=3").then(function (r) { return r.json(); }),
-    fetch("data/mapa/indice.json").then(function (r) { return r.json(); })
+    fetch("data/mapa/indice.json").then(function (r) { return r.json(); }),
+    fetch("data/campo-iconos.json?v=1").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
   ]).then(function (par) {
     catalogo = par[0];
     fuentes = par[1];
+    iconos = par[3] || {};
     (par[2].mapas || []).forEach(function (m) { zonas[m.slug] = m; });
     Object.keys(fuentes.nombres || {}).forEach(function (id) {
       buscar[id] = sinAcento(textoNombre(fuentes.nombres[id]));

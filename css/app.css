@@ -1612,6 +1612,69 @@ main > .panel { margin-bottom: 16px; }
 .campo-fuente { max-width: 860px; margin: 18px 0 8px; color: var(--suave); font-size: 13px; }
 .campo-fuente a { color: var(--cian); }
 
+.campo-lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 1100px;
+}
+.campo-lista .campo-encargo { max-width: none; margin: 0; }
+.campo-hoy { max-width: 1100px; }
+.campo-iconos { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.campo-pieza {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--texto);
+  font-size: 13px;
+  font-weight: 650;
+}
+.campo-pieza img {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--fondo);
+  border: 1px solid var(--borde2);
+}
+.campo-pieza span {
+  min-width: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.campo-pieza-texto {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--borde);
+  background: var(--fondo);
+  color: var(--oro2);
+}
+.campo-datos { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin-top: 10px; }
+.campo-entrega { align-self: center; color: var(--suave); font-size: 12px; }
+.campo-premio, .campo-lugar {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+  background: var(--fondo);
+}
+.campo-premio b, .campo-lugar b { color: var(--oro2); font-size: 14px; line-height: 1.2; }
+.campo-premio small, .campo-lugar small { color: var(--suave); font-size: 11px; }
+.campo-lugar { color: inherit; text-decoration: none; }
+.campo-lugar:hover { border-color: var(--cian); }
+.campo-oficio b { color: var(--cian); }
+@media (max-width: 860px) {
+  .campo-lista { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* ---------- Tops comunitarios ---------- */
 .inicio-tops { max-width: 980px; margin: 18px auto 8px; width: 100%; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .inicio-tops .cabecera-seccion { width: 100%; }
