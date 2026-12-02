@@ -30,6 +30,7 @@ def localizar_assets_html(html, lang="es"):
     """Cambia og/twitter/PWA al banner del idioma (para bots que no ejecutan JS)."""
     if not html:
         return html
+    html = re.sub(r'(js/i18n-boot\.min\.js\?v=)\d+', r'\g<1>96', html)
     lang = lang if lang in LANGS_UI else "es"
     suf = asset_suf(lang)
     img = og_image(lang)
@@ -505,6 +506,10 @@ def _lang_entries(path_params, freq, pri, *, lastmod=None):
     path = params.pop("_path")
     alts = [(lang, url_pagina(path, lang, **params)) for lang in LANGS_UI]
     return "\n".join(_url_entry(href, freq, pri, alts, lastmod=lastmod) for _, href in alts)
+
+
+def entradas_ranking_regional(ruta, **params):
+    return _pair_entries({"_path": ruta, **params}, "weekly", "0.8")
 
 
 def entradas_dinamicas(db):

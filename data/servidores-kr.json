@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1001,
+    "nombre": "Siel",
+    "raza": "elyos"
+  },
+  {
+    "id": 1005,
+    "nombre": "Yustiel",
+    "raza": "elyos"
+  },
+  {
+    "id": 2008,
+    "nombre": "Beritra",
+    "raza": "asmodian"
+  },
+  {
+    "id": 2007,
+    "nombre": "Ereshkigal",
+    "raza": "asmodian"
+  },
+  {
+    "id": 1003,
+    "nombre": "Vaizel",
+    "raza": "elyos"
+  },
+  {
+    "id": 1015,
+    "nombre": "Kasaka",
+    "raza": "elyos"
+  },
+  {
+    "id": 1007,
+    "nombre": "Fregion",
+    "raza": "elyos"
+  },
+  {
+    "id": 2002,
+    "nombre": "Zikel",
+    "raza": "asmodian"
+  },
+  {
+    "id": 1008,
+    "nombre": "Meslamtaeda",
+    "raza": "elyos"
+  },
+  {
+    "id": 2003,
+    "nombre": "Triniel",
+    "raza": "asmodian"
+  },
+  {
+    "id": 2021,
+    "nombre": "Pandemonium",
+    "raza": "asmodian"
+  },
+  {
+    "id": 2020,
+    "nombre": "Indnah",
+    "raza": "asmodian"
+  },
+  {
+    "id": 2016,
+    "nombre": "Kromede",
+    "raza": "asmodian"
+  },
+  {
+    "id": 1004,
+    "nombre": "Kaisinel",
+    "raza": "elyos"
+  },
+  {
+    "id": 2018,
+    "nombre": "Baba",
+    "raza": "asmodian"
+  },
+  {
+    "id": 1018,
+    "nombre": "Kochi",
+    "raza": "elyos"
+  },
+  {
+    "id": 2013,
+    "nombre": "Munin",
+    "raza": "asmodian"
+  },
+  {
+    "id": 1020,
+    "nombre": "Tiamat",
+    "raza": "elyos"
+  },
+  {
+    "id": 2005,
+    "nombre": "Marchutan",
+    "raza": "asmodian"
+  },
+  {
+    "id": 2001,
+    "nombre": "Israphel",
+    "raza": "asmodian"
+  },
+  {
+    "id": 1002,
+    "nombre": "Nezekan",
+    "raza": "elyos"
+  },
+  {
+    "id": 1019,
+    "nombre": "Ishtar",
+    "raza": "elyos"
+  },
+  {
+    "id": 1010,
+    "nombre": "Nania",
+    "raza": "elyos"
+  },
+  {
+    "id": 1021,
+    "nombre": "Poeta",
+    "raza": "elyos"
+  }
+]

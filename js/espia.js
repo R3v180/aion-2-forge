@@ -49,16 +49,16 @@ function optsRegionEspia(sel) {
   }).join("");
 }
 
-function optsClase(sel) {
+function optsClase(sel, regional) {
   return '<option value="">' + esc(t("espia.filtro_todas")) + "</option>" +
-    CLASES_INFO.map(function (c) {
+    clasesRanking(regional).map(function (c) {
       return '<option value="' + c.id + '"' + (sel === c.id ? " selected" : "") + ">" + esc(tr(c)) + "</option>";
     }).join("");
 }
 
-function optsNivel(sel) {
+function optsNivel(sel, maximo) {
   var h = '<option value="">' + esc(t("espia.filtro_cualquier_nv")) + "</option>";
-  for (var n = 45; n >= 1; n--) {
+  for (var n = maximo || 45; n >= 1; n--) {
     h += '<option value="' + n + '"' + (String(sel) === String(n) ? " selected" : "") + ">" + n + "</option>";
   }
   return h;
@@ -74,7 +74,7 @@ function optsServidor(lista, sel) {
   var h = '<option value="">' + esc(t("espia.filtro_cualquier_srv")) + "</option>";
   (lista || []).forEach(function (s) {
     var marca = s.raza === "elyos" ? " · E" : (s.raza === "asmodian" ? " · A" : "");
-    h += '<option value="' + s.id + '"' + (String(sel) === String(s.id) ? " selected" : "") + ">" +
+    h += '<option value="' + esc(s.id) + '"' + (String(sel) === String(s.id) ? " selected" : "") + ">" +
       esc(s.nombre) + marca + "</option>";
   });
   return h;
@@ -89,22 +89,20 @@ function poderFmt(n) {
 }
 
 function enlaceBuildEspia(p, region) {
-  var r = p.region || region || "eu";
-  return "build.html?cid=" + encodeURIComponent(p.character_id) +
-    "&server=" + encodeURIComponent(p.server_id) +
-    "&region=" + encodeURIComponent(r);
+  return enlaceFichaPublica(p, region);
 }
 
 function pintarResultadosEspia(caja, lista, region) {
   caja.innerHTML = lista.map(function (p) {
     var foto = /^https:\/\/(profileimg\.plaync\.com|assets\.playnccdn\.com)\//.test(p.imagen || "")
-      ? '<img src="' + esc(p.imagen) + '" alt="">' : '<span class="espia-sin-foto"></span>';
+      ? '<img src="' + esc(p.imagen) + '" alt="" loading="lazy">' : '<span class="espia-sin-foto"></span>';
     var clase = p.clase ? claseInfo(p.clase) : null;
-    var emb = clase
+    var conocida = clase && CLASES_INFO.some(function (c) { return c.id === clase.id; });
+    var emb = conocida
       ? '<img class="espia-clase" src="icons/clases/' + clase.id + '.webp" alt="" title="' + esc(tr(clase)) + '">'
       : "";
     var meta = [];
-    if (clase) meta.push(esc(tr(clase)));
+    if (clase || p.clase_nombre) meta.push(esc(clase ? tr(clase) : p.clase_nombre));
     meta.push(esc(t("juego.nv")) + " " + (p.nivel || "—"));
     var reg = p.region || region;
     if (reg) meta.push(esc(String(reg).toUpperCase()));
@@ -187,20 +185,28 @@ function queryBusquedaEspia(form) {
 function paginaEspia() {
   var main = $("#main");
   var ultima = { params: null, page: 1 };
-  var regionActiva = leerRegionEspia();
+  var regional = consultarRankingRegional();
+  var regionActiva = regional ? regional.region : leerRegionEspia();
 
   cabecera("espia").then(function () {
-    main.innerHTML = '<section class="cabeza-seccion espia-cabeza"><span class="antetitulo">' + esc(t("espia.antetitulo")) +
-      "</span><h1>" + esc(t("espia.titulo")) + '</h1><p class="suave">' + esc(t("espia.sub")) +
-      ' <a href="tops.html">' + esc(t("espia.ir_tops")) + "</a></p></section>" +
+    var nombreRegion = regional ? esc(t("region." + regionActiva)) : "";
+    var enlaceTop = regional ? (regionActiva === "kr" ? "tops-corea.html" : "tops-taiwan.html") : "tops.html";
+    main.innerHTML = '<section class="cabeza-seccion espia-cabeza"><span class="antetitulo">' +
+      (regional ? "AION 2 · " + nombreRegion : esc(t("espia.antetitulo"))) +
+      "</span><h1>" + esc(t("espia.titulo")) + '</h1><p class="suave">' + esc(regional ? regional.descripcion : t("espia.sub")) +
+      ' <a href="' + enlaceTop + '?lang=' + encodeURIComponent(IDIOMA) + '">' + esc(t("espia.ir_tops")) + "</a></p></section>" +
+      navegacionRankings(true, regional && regional.region) +
       '<form class="espia-busqueda" id="espia-form">' +
       '<div class="espia-form">' +
-      '<input name="q" id="espia-q" maxlength="24" minlength="2" required autocomplete="off" placeholder="' + esc(t("espia.placeholder")) + '">' +
+      '<input name="q" id="espia-q" maxlength="24" minlength="2"' +
+      ' required autocomplete="off" placeholder="' + esc(t("espia.placeholder")) + '">' +
       '<button class="boton oro" type="submit">' + esc(t("espia.buscar")) + "</button></div>" +
       '<div class="espia-filtros">' +
-      '<label><span>' + esc(t("espia.region")) + '</span><select name="region" id="espia-region">' + optsRegionEspia(regionActiva) + "</select></label>" +
-      '<label><span>' + esc(t("espia.clase")) + '</span><select name="clase" id="espia-clase">' + optsClase("") + "</select></label>" +
-      '<label><span>' + esc(t("juego.nv")) + '</span><select name="nivel" id="espia-nivel">' + optsNivel("") + "</select></label>" +
+      '<label><span>' + esc(t("espia.region")) + '</span><select name="region" id="espia-region">' +
+      (regional ? '<option value="' + regionActiva + '">' + nombreRegion + '</option>' : optsRegionEspia(regionActiva)) + "</select></label>" +
+      '<label><span>' + esc(t("espia.clase")) + '</span><select name="clase" id="espia-clase">' + optsClase("", regional) + "</select></label>" +
+      '<label><span>' + esc(t("juego.nv")) + '</span><select name="nivel" id="espia-nivel">' +
+      optsNivel("", regional && Math.max.apply(null, regional.lista.map(function (p) { return p.nivel; }))) + "</select></label>" +
       '<label><span>' + esc(t("espia.facción")) + '</span><select name="raza" id="espia-raza">' + optsRaza("") + "</select></label>" +
       '<label><span>' + esc(t("espia.servidor")) + '</span><select name="server" id="espia-server"><option value="">...</option></select></label>' +
       '<label><span>' + esc(t("espia.poder_min")) + '</span><input name="poder_min" id="espia-poder" type="number" min="0" step="1000" placeholder="50000"></label>' +
@@ -231,7 +237,7 @@ function paginaEspia() {
 
     $("#espia-region").addEventListener("change", function () {
       regionActiva = this.value || "eu";
-      guardarRegionEspia(regionActiva);
+      if (!regional) guardarRegionEspia(regionActiva);
       cargarServidores(regionActiva, "");
     });
 
@@ -247,7 +253,7 @@ function paginaEspia() {
         return;
       }
       regionActiva = params.get("region") || "eu";
-      guardarRegionEspia(regionActiva);
+      if (!regional) guardarRegionEspia(regionActiva);
       page = Math.max(1, parseInt(page, 10) || 1);
       params.set("page", String(page));
       params.set("size", "20");
@@ -255,7 +261,8 @@ function paginaEspia() {
       estado.textContent = t("espia.buscando_poder");
       caja.innerHTML = "";
       refrescarPaginacionEspia({ pages: 0 }, ejecutarBusqueda);
-      api("GET", "/api/juego/buscar?" + params.toString()).then(function (data) {
+      var busqueda = api("GET", "/api/juego/buscar?" + params.toString());
+      busqueda.then(function (data) {
         var r = parseListaBusqueda(data);
         if (!r.lista.length) {
           estado.textContent = page > 1 ? t("espia.vacio_pagina") : t("espia.vacio");
@@ -286,3 +293,4 @@ function paginaEspia() {
     }
   });
 }
+

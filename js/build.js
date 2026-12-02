@@ -36,6 +36,10 @@
   });
 
   var _cargaTimer = null;
+  function hrefVolverEspia() {
+    var region = param("region") || "";
+    return "espia.html" + (region ? "?region=" + encodeURIComponent(region) : "");
+  }
   function pantallaCargaEspia() {
     var pasos = ["espia.carga_1", "espia.carga_2", "espia.carga_3", "espia.carga_4"];
     var i = 0;
@@ -46,7 +50,7 @@
       "<h1>" + esc(t("espia.carga_titulo")) + "</h1>" +
       '<p class="espia-carga-msg" id="espia-carga-msg">' + esc(t(pasos[0])) + "</p>" +
       '<p class="suave">' + esc(t("espia.carga_hint")) + "</p>" +
-      '<a class="enlace" href="espia.html">' + esc(t("espia.otro")) + "</a>" +
+      '<a class="enlace" href="' + hrefVolverEspia() + '">' + esc(t("espia.otro")) + "</a>" +
       "</div></section>";
     clearInterval(_cargaTimer);
     _cargaTimer = setInterval(function () {
@@ -72,7 +76,7 @@
       '<p class="suave">' + esc(t("espia.carga_error_hint")) + "</p>" +
       '<div class="botones">' +
       '<button type="button" class="boton oro" id="espia-reintentar">' + esc(t("espia.reintentar")) + "</button>" +
-      '<a class="boton" href="espia.html">' + esc(t("espia.otro")) + "</a>" +
+      '<a class="boton" href="' + hrefVolverEspia() + '">' + esc(t("espia.otro")) + "</a>" +
       "</div></div></section>";
     var btn = $("#espia-reintentar");
     if (btn) btn.addEventListener("click", function () { location.reload(); });

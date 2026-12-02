@@ -398,7 +398,9 @@ var Juego = (function () {
     var jsonNc = botonesJsonNc();
     var botones;
     if (B.espia) {
-      botones = comparar + jsonNc + '<a class="boton" href="espia.html">' + esc(t("espia.otro")) + "</a>";
+      var volverRegion = param("region") || "";
+      botones = comparar + jsonNc + '<a class="boton" href="espia.html' +
+        (volverRegion ? "?region=" + encodeURIComponent(volverRegion) : "") + '">' + esc(t("espia.otro")) + "</a>";
     } else if (B.juego) {
       // «Nueva build» va en la caja de publicar (dueño), para no saturár la fila
       botones = comparar + jsonNc + (duena

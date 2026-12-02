@@ -4,6 +4,14 @@ Lista para revisar lo que entra en producción. La home publica lo mismo, más c
 
 Los títulos que ve Google están en el HTML de cada página (home, encargos, líneas, mapa y base de datos), con hreflang de los 8 idiomas. La home ya no repite el buscador de encargos: el catálogo es la misma página.
 
+## 2 dic 2026 — Tops y Espía de Corea y Taiwán
+
+`tops-corea.html`, `tops-taiwan.html`, `espia.html?region=kr` y `espia.html?region=tw`. Español e inglés en el sitemap, con hreflang es, en y x-default.
+
+- El ranking es una muestra (top general y por clase), no el ranking completo de NC. Al abrir un personaje te quedas en Forge y la ficha sale de la armería pública de NC, igual que en Global.
+- Espía busca en esa armería. El nombre pide al menos 2 letras, así que un nombre de una sola sílaba (꽃) no entra por el buscador; desde el top sí abre la ficha.
+- Seis retratos de la muestra no coinciden con un personaje vivo y enlazan a la búsqueda por nombre. El luchador (brawler) enseña el equipo; no hay catálogo de habilidades de esa clase.
+
 ## 1 dic 2026 — Catálogo de encargos del Abismo
 
 `campo.html` deja de ser solo un buscador. Sale el catálogo del cliente, por facción (Elyos / Asmodian) y pestaña (emergencia, semanal, jefes, fabricación).

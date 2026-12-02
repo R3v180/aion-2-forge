@@ -25,6 +25,10 @@ PAGES = [
     ("clases.html", "weekly", "0.8"),
     ("mascotas.html", "weekly", "0.85"),
     ("tops.html", "daily", "0.8"),
+    ("tops-corea.html", "weekly", "0.8"),
+    ("tops-taiwan.html", "weekly", "0.8"),
+    ("espia.html?region=kr", "weekly", "0.85"),
+    ("espia.html?region=tw", "weekly", "0.85"),
     ("timers.html", "daily", "0.9"),
     ("herramientas.html", "weekly", "0.9"),
     ("campo.html", "weekly", "0.85"),
@@ -121,7 +125,9 @@ def generar(base: str) -> str:
         '        xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ]
     for path, freq, pri in PAGES:
-        out.append(multi_lang_block(base, path, freq, pri))
+        # Corea y Taiwán solo tienen ficha en español e inglés.
+        idiomas = ("es", "en") if path.startswith("tops-") or "region=" in path else LANGS
+        out.append(multi_lang_block(base, path, freq, pri, idiomas))
     for path, freq, pri in LEGAL_PAGES:
         out.append(multi_lang_block(base, path, freq, pri, ("es", "en")))
     for tool, pri in TOOLS:

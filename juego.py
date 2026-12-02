@@ -2,6 +2,7 @@
 import json
 import re
 import time
+from datetime import datetime, timezone
 from collections import defaultdict
 from functools import lru_cache
 from concurrent.futures import ThreadPoolExecutor
@@ -34,6 +35,7 @@ PCID_NC = {
     25: "sorcerer", 26: "sorcerer", 27: "sorcerer", 28: "sorcerer",
     29: "cleric", 30: "cleric", 31: "cleric", 32: "cleric",
     33: "chanter", 34: "chanter", 35: "chanter", 36: "chanter",
+    45: "brawler", 46: "brawler", 47: "brawler", 48: "brawler",
 }
 CLASE_PCIDS = {
     "gladiator": (5, 6, 7, 8), "templar": (9, 10, 11, 12),
@@ -43,8 +45,9 @@ CLASE_PCIDS = {
 }
 RAZA_NC = {1: "elyos", 2: "asmodian"}
 RAZA_ID = {"elyos": 1, "asmodian": 2}
-# Regiones globales NC (aion2global). KR/TW usan APIs distintas y no entran aquí.
+# Regiones globales NC (aion2global). Corea y Taiwán publican la ficha en otro host.
 REGIONES = ("eu", "naw", "nae", "la", "as")
+REGIONES_LOCALES = ("kr", "tw")
 REGION_DEFECTO = "eu"
 CAT_NC = {"active": "activa", "passive": "pasiva", "dp": "estigma"}
 _UA = {"User-Agent": "Mozilla/5.0", "Accept": "application/json", "Referer": "https://aion2.plaync.com/"}
@@ -100,15 +103,38 @@ def region_de_servidor(server_id=None):
 def resolver_region(region=None, server_id=None):
     """Región explícita si es válida; si no, la del servidor; si no, EU."""
     r = str(region or "").strip().lower()
-    if r in REGIONES:
+    if r in REGIONES or r in REGIONES_LOCALES:
         return r
     if server_id not in (None, "", "0"):
         return region_de_servidor(server_id)
     return REGION_DEFECTO
 
 
+def _servidores_locales(region):
+    """Servidores de Corea o Taiwán, guardados al identificar la muestra."""
+    ruta = reglas.RAIZ / "data" / f"servidores-{region}.json"
+    if not ruta.is_file():
+        return []
+    bruto = json.loads(ruta.read_text(encoding="utf-8"))
+    lista = []
+    for s in bruto if isinstance(bruto, list) else []:
+        try:
+            sid = int(s.get("id"))
+        except (TypeError, ValueError, AttributeError):
+            continue
+        if sid <= 0:
+            continue
+        raza = s.get("raza") if s.get("raza") in ("elyos", "asmodian") else ""
+        lista.append({"id": sid, "nombre": str(s.get("nombre") or sid)[:40], "raza": raza, "region": region})
+    lista.sort(key=lambda x: (0 if x["raza"] == "elyos" else 1, x["nombre"].lower()))
+    return lista
+
+
 def servidores(region=None):
     """Lista de servidores de una región (o EU por defecto)."""
+    r = str(region or "").strip().lower()
+    if r in REGIONES_LOCALES:
+        return _servidores_locales(r)
     return list(_SERVIDORES_POR_REGION.get(normalizar_region(region)) or [])
 
 
@@ -267,8 +293,11 @@ def _fila_busqueda(f, region=REGION_DEFECTO):
     except (TypeError, ValueError):
         sid = 0
     reg = str(f.get("region") or "").strip().lower()
-    if reg not in REGIONES:
-        reg = region_de_servidor(sid) if sid else normalizar_region(region)
+    if reg not in REGIONES and reg not in REGIONES_LOCALES:
+        if region in REGIONES_LOCALES:
+            reg = region
+        else:
+            reg = region_de_servidor(sid) if sid else normalizar_region(region)
     return {
         "character_id": cid,
         "server_id": sid,
@@ -286,12 +315,38 @@ def _fila_busqueda(f, region=REGION_DEFECTO):
     }
 
 
+def _url_personaje(region, path, params):
+    """Ficha pública. Global y Corea viven en aion2.plaync.com; Taiwán en tw.ncsoft.com."""
+    region = resolver_region(region)
+    if region == "tw":
+        base = "https://tw.ncsoft.com/aion2"
+        params = {k: v for k, v in params.items() if k != "region"}
+    else:
+        base = "https://aion2.plaync.com"
+        params = {"region": region, **params}
+    query = "&".join(
+        str(k) + "=" + quote(str(v), safe="")
+        for k, v in params.items() if v is not None and v != ""
+    )
+    return base + path + "?" + query
+
+
 def _buscar_nc(keyword, page=1, size=20, server_id=None, race_id=None, pc_id=None, nivel=None,
                region=REGION_DEFECTO):
-    region = normalizar_region(region)
+    region = resolver_region(region)
+    if region == "kr":
+        base = "https://api-search.plaync.com/aion2/search/v2/character?"
+        params = []
+    elif region == "tw":
+        base = "https://api-search.plaync.com/aion2tw/search/v2/character?"
+        params = []
+    else:
+        region = normalizar_region(region)
+        base = "https://api-search.plaync.com/aion2global/search/v2/character?"
+        params = ["region=" + region, "localeInfo=en-US"]
     params = [
         "keyword=" + quote(str(keyword)),
-        "region=" + region, "localeInfo=en-US",
+        *params,
         "page=" + str(max(1, int(page))),
         "size=" + str(max(1, min(50, int(size)))),
     ]
@@ -303,7 +358,7 @@ def _buscar_nc(keyword, page=1, size=20, server_id=None, race_id=None, pc_id=Non
         params.append("pcId=" + str(int(pc_id)))
     if nivel:
         params.append("level=" + str(int(nivel)))
-    data = _get("https://api-search.plaync.com/aion2global/search/v2/character?" + "&".join(params))
+    data = _get(base + "&".join(params))
     pag = data.get("pagination") or {}
     try:
         total = int(pag.get("total") or 0)
@@ -320,11 +375,11 @@ def _buscar_nc(keyword, page=1, size=20, server_id=None, race_id=None, pc_id=Non
 def _perfil_rapido(cid, server_id, region=None):
     """Perfil ligero: combatPower + ItemLevel (sin equipo ni skills)."""
     region = resolver_region(region, server_id)
+    lang = "ko-KR" if region == "kr" else "zh-TW" if region == "tw" else "en-US"
     try:
-        info = _get(
-            f"https://aion2.plaync.com/api/character/info?region={region}&lang=en-US"
-            f"&characterId={quote(cid, safe='')}&serverId={int(server_id)}"
-        )
+        info = _get(_url_personaje(region, "/api/character/info", {
+            "lang": lang, "characterId": cid, "serverId": int(server_id),
+        }))
         perfil = info.get("profile") or {}
         _, ilvl = _atributos(info.get("stat") or {})
         try:
@@ -429,12 +484,20 @@ def buscar(texto, clase=None, server_id=None, raza=None, nivel=None, page=1, siz
 
 def _detalle_item(cid, server_id, pieza, region=REGION_DEFECTO):
     # NC da 404 a ratos en el detalle, y según el momento con lang=en o con lang=en-US
-    region = normalizar_region(region)
-    for intento, lang in enumerate(("en", "en-US", "en", "en-US")):
-        url = ("https://aion2.plaync.com/api/character/equipment/item?id=%s&enchantLevel=%s&characterId=%s"
-               "&serverId=%s&slotPos=%s&lang=%s&region=%s&_=%s") % (
-            pieza["id"], int(pieza.get("enchantLevel") or 0), quote(cid, safe=""), server_id, pieza.get("slotPos") or 0,
-            lang, region, int(time.time() * 1000))
+    region = resolver_region(region)
+    if region == "kr":
+        idiomas = ("ko-KR", "ko", "en", "en-US")
+    elif region == "tw":
+        idiomas = ("zh-TW", "zh-tw", "en", "en-US")
+    else:
+        region = normalizar_region(region)
+        idiomas = ("en", "en-US", "en", "en-US")
+    for intento, lang in enumerate(idiomas):
+        url = _url_personaje(region, "/api/character/equipment/item", {
+            "id": pieza["id"], "enchantLevel": int(pieza.get("enchantLevel") or 0),
+            "characterId": cid, "serverId": server_id, "slotPos": pieza.get("slotPos") or 0,
+            "lang": lang, "_": int(time.time() * 1000),
+        })
         try:
             return _get(url)
         except (HTTPError, URLError, TimeoutError, json.JSONDecodeError):
@@ -541,11 +604,14 @@ def _tableros(clase):
 
 
 def _tablero(cid, server_id, board, region=REGION_DEFECTO):
-    region = normalizar_region(region)
+    region = resolver_region(region)
+    lang = "ko-KR" if region == "kr" else "zh-TW" if region == "tw" else "en-US"
     lista = []
     for _ in range(4):
-        url = ("https://aion2.plaync.com/api/character/daevanion/detail?region=%s&lang=en-US&characterId=%s"
-               "&serverId=%s&boardId=%s&_=%s") % (region, quote(cid, safe=""), server_id, board, int(time.time() * 1000))
+        url = _url_personaje(region, "/api/character/daevanion/detail", {
+            "lang": lang, "characterId": cid, "serverId": server_id,
+            "boardId": board, "_": int(time.time() * 1000),
+        })
         try:
             lista = _get(url).get("nodeList") or []
         except (HTTPError, URLError, TimeoutError, json.JSONDecodeError):
@@ -588,17 +654,34 @@ def leer(character_id, server_id, forzar=False, region=None):
         raise JuegoError("no_existe")
     region = resolver_region(region, server_id)
     q = quote(cid, safe="")
+    lang = "ko-KR" if region == "kr" else "zh-TW" if region == "tw" else "en-US"
+    lang_nombres = lang if region in REGIONES_LOCALES else "es-es"
     clave = (cid, server_id, region)
     guardado = _cache.get(clave)
     if not forzar and guardado and time.time() - guardado[0] < 180:
         return guardado[1]
+
+    def pedir_info(idioma):
+        if region in REGIONES_LOCALES:
+            return _get(_url_personaje(region, "/api/character/info", {
+                "lang": idioma, "characterId": cid, "serverId": server_id,
+            }))
+        return _get(f"https://aion2.plaync.com/api/character/info?region={region}&lang={idioma}&characterId={q}&serverId={server_id}")
+
+    def pedir_equipo(idioma):
+        if region in REGIONES_LOCALES:
+            return _get(_url_personaje(region, "/api/character/equipment", {
+                "lang": idioma, "characterId": cid, "serverId": server_id, "_": int(time.time() * 1000),
+            }))
+        return _get(f"https://aion2.plaync.com/api/character/equipment?region={region}&lang={idioma}&characterId={q}"
+                    f"&serverId={server_id}&_={int(time.time() * 1000)}")
+
     try:
-        info = _get(f"https://aion2.plaync.com/api/character/info?region={region}&lang=en-US&characterId={q}&serverId={server_id}")
+        info = pedir_info(lang)
         # NC responde a ratos con listas vacías: se pide varias veces y se queda la mejor de cada una
         habs_nc, piezas_nc = [], []
         for _ in range(6):
-            r = _get(f"https://aion2.plaync.com/api/character/equipment?region={region}&lang=en-US&characterId={q}"
-                     f"&serverId={server_id}&_={int(time.time() * 1000)}")
+            r = pedir_equipo(lang)
             habs_nc = max(habs_nc, (r.get("skill") or {}).get("skillList") or [], key=len)
             piezas_nc = max(piezas_nc, (r.get("equipment") or {}).get("equipmentList") or [], key=len)
             if habs_nc and piezas_nc:
@@ -610,14 +693,13 @@ def leer(character_id, server_id, forzar=False, region=None):
     nombres_es, titulo_es, info_es = {}, "", {}
     try:
         for _ in range(3):
-            eq_es = _get(f"https://aion2.plaync.com/api/character/equipment?region={region}&lang=es-es&characterId={q}"
-                         f"&serverId={server_id}&_={int(time.time() * 1000)}")
+            eq_es = pedir_equipo(lang_nombres)
             for p in (eq_es.get("equipment") or {}).get("equipmentList") or []:
                 nombres_es[str(p.get("slotPosName") or "")] = str(p.get("name") or "")[:80]
             if nombres_es:
                 break
             time.sleep(0.5)
-        info_es = _get(f"https://aion2.plaync.com/api/character/info?region={region}&lang=es-es&characterId={q}&serverId={server_id}")
+        info_es = pedir_info(lang_nombres)
         titulo_es = str((info_es.get("profile") or {}).get("titleName") or "")[:80]
     except (HTTPError, URLError, TimeoutError, json.JSONDecodeError):
         info_es = {}
@@ -629,7 +711,7 @@ def leer(character_id, server_id, forzar=False, region=None):
             clase = PCID_NC.get(int(perfil.get("pcId") or 0), "")
         except (TypeError, ValueError):
             clase = ""
-    if clase not in reglas.CLASES:
+    if clase not in reglas.CLASES and clase != "brawler":
         raise JuegoError("clase_no_soportada")
     habilidades = {}
     for s in ((eq.get("skill") or {}).get("skillList") or [])[:80]:
@@ -771,12 +853,11 @@ def leer_gremio(character_id, server_id, region=None):
     if server_id <= 0 or server_id > 999999:
         raise JuegoError("no_existe")
     region = resolver_region(region, server_id)
-    q = quote(cid, safe="")
+    lang = "ko-KR" if region == "kr" else "zh-TW" if region == "tw" else "en-US"
     try:
-        info = _get(
-            f"https://aion2.plaync.com/api/character/info?region={region}&lang=en-US"
-            f"&characterId={q}&serverId={server_id}"
-        )
+        info = _get(_url_personaje(region, "/api/character/info", {
+            "lang": lang, "characterId": cid, "serverId": server_id,
+        }))
     except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as e:
         raise JuegoError("juego_no_disponible") from e
     perfil = info.get("profile") or {}
@@ -811,3 +892,25 @@ def datos_desde_ficha(clase, ficha, nivel=None):
     if nivel:
         datos["nivel_pj"] = int(nivel)
     return reglas.limpiar_datos(clase, datos)
+
+
+def vista_publica(character_id, server_id, region=None):
+    """La misma ficha que Espía pinta en build.html, sin guardarla."""
+    leido = leer(character_id, server_id, region=region)
+    ficha = completar_ficha(leido["clase"], leido.get("ficha") or {})
+    cuando = datetime.now(timezone.utc).isoformat()
+    return {
+        "id": None, "juego": True, "espia": True, "propia": False, "publica": False, "fuente": None,
+        "clase": leido["clase"], "nombre": leido["nombre"], "modo": None, "descripcion": "",
+        "autor": "AION 2", "creado": cuando, "actualizado": cuando,
+        "datos": datos_desde_ficha(leido["clase"], ficha, leido.get("nivel")),
+        "personaje": {
+            "id": None, "nombre": leido["nombre"], "servidor": leido["servidor"], "clase": leido["clase"],
+            "nivel": leido.get("nivel"), "poder": leido.get("poder"), "raza": leido.get("raza") or ficha.get("raza"),
+            "publica_equipo": False, "leido": cuando, "ficha": ficha, "propio": False,
+            "character_id": leido.get("character_id"), "server_id": leido.get("server_id"),
+            "region": leido.get("region"),
+        },
+        "hermanas": [],
+        "palmares": [],
+    }

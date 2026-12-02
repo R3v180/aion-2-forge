@@ -1,0 +1,1249 @@
+{
+  "consultado": "2026-12-02",
+  "regiones": {
+    "kr": [
+      [
+        1,
+        "꽃",
+        "cleric",
+        55,
+        "Siel",
+        1443244
+      ],
+      [
+        2,
+        "꼉",
+        "ranger",
+        55,
+        "Yustiel",
+        1414160
+      ],
+      [
+        3,
+        "김악마",
+        "sorcerer",
+        55,
+        "Yustiel",
+        1403791
+      ],
+      [
+        4,
+        "또자",
+        "ranger",
+        55,
+        "Beritra",
+        1400772
+      ],
+      [
+        5,
+        "어린양",
+        "sorcerer",
+        55,
+        "Ereshkigal",
+        1393906
+      ],
+      [
+        6,
+        "눈바다",
+        "sorcerer",
+        55,
+        "Vaizel",
+        1388189
+      ],
+      [
+        7,
+        "기분",
+        "spiritmaster",
+        55,
+        "Kasaka",
+        1387812
+      ],
+      [
+        8,
+        "파천",
+        "gladiator",
+        55,
+        "Fregion",
+        1384244
+      ],
+      [
+        9,
+        "쵸비",
+        "sorcerer",
+        55,
+        "Zikel",
+        1383650
+      ],
+      [
+        10,
+        "X",
+        "sorcerer",
+        55,
+        "Meslamtaeda",
+        1382187
+      ],
+      [
+        11,
+        "달매",
+        "spiritmaster",
+        55,
+        "Triniel",
+        1380344
+      ],
+      [
+        12,
+        "강북",
+        "assassin",
+        55,
+        "Pandemonium",
+        1373273
+      ],
+      [
+        13,
+        "Max",
+        "ranger",
+        55,
+        "Pandemonium",
+        1369251
+      ],
+      [
+        14,
+        "중구형",
+        "chanter",
+        55,
+        "Indnah",
+        1368657
+      ],
+      [
+        15,
+        "청명이",
+        "assassin",
+        55,
+        "Fregion",
+        1367591
+      ],
+      [
+        16,
+        "멍멍",
+        "assassin",
+        55,
+        "Kromede",
+        1367573
+      ],
+      [
+        17,
+        "블버",
+        "assassin",
+        55,
+        "Zikel",
+        1365859
+      ],
+      [
+        18,
+        "퐝",
+        "templar",
+        55,
+        "Siel",
+        1365799
+      ],
+      [
+        19,
+        "옐",
+        "templar",
+        55,
+        "Kaisinel",
+        1365567
+      ],
+      [
+        20,
+        "퀸",
+        "templar",
+        55,
+        "Baba",
+        1364189
+      ],
+      [
+        21,
+        "프",
+        "brawler",
+        55,
+        "Kochi",
+        1363715
+      ],
+      [
+        22,
+        "치유",
+        "cleric",
+        55,
+        "Zikel",
+        1363209
+      ],
+      [
+        23,
+        "엘브",
+        "gladiator",
+        55,
+        "Munin",
+        1361633
+      ],
+      [
+        24,
+        "팡새",
+        "templar",
+        55,
+        "Zikel",
+        1361420
+      ],
+      [
+        25,
+        "망지",
+        "chanter",
+        55,
+        "Tiamat",
+        1361332
+      ],
+      [
+        26,
+        "사슬",
+        "chanter",
+        55,
+        "Pandemonium",
+        1361267
+      ],
+      [
+        27,
+        "피기",
+        "ranger",
+        55,
+        "Marchutan",
+        1359560
+      ],
+      [
+        28,
+        "까만",
+        "assassin",
+        55,
+        "Triniel",
+        1358458
+      ],
+      [
+        30,
+        "딴딴",
+        "templar",
+        55,
+        "Vaizel",
+        1357774
+      ],
+      [
+        31,
+        "새우라떼",
+        "cleric",
+        55,
+        "Israphel",
+        1356732
+      ],
+      [
+        33,
+        "쉔",
+        "gladiator",
+        55,
+        "Triniel",
+        1356048
+      ],
+      [
+        34,
+        "류타",
+        "spiritmaster",
+        55,
+        "Israphel",
+        1355971
+      ],
+      [
+        35,
+        "영절",
+        "spiritmaster",
+        55,
+        "Vaizel",
+        1355256
+      ],
+      [
+        36,
+        "검붕입니다만",
+        "gladiator",
+        55,
+        "Nezekan",
+        1352860
+      ],
+      [
+        37,
+        "돌새",
+        "gladiator",
+        55,
+        "Ishtar",
+        1352700
+      ],
+      [
+        38,
+        "치미니",
+        "cleric",
+        55,
+        "Fregion",
+        1352595
+      ],
+      [
+        39,
+        "BFox",
+        "chanter",
+        55,
+        "Nania",
+        1352156
+      ],
+      [
+        40,
+        "후즈",
+        "ranger",
+        55,
+        "Ishtar",
+        1350868
+      ],
+      [
+        42,
+        "군단",
+        "brawler",
+        55,
+        "Zikel",
+        1350153
+      ],
+      [
+        43,
+        "이타치",
+        "spiritmaster",
+        55,
+        "Kaisinel",
+        1348702
+      ],
+      [
+        47,
+        "롭",
+        "cleric",
+        55,
+        "Triniel",
+        1346105
+      ],
+      [
+        52,
+        "별빛핑",
+        "chanter",
+        55,
+        "Baba",
+        1343571
+      ],
+      [
+        65,
+        "홍권보",
+        "brawler",
+        55,
+        "Israphel",
+        1333361
+      ],
+      [
+        70,
+        "Rocky",
+        "brawler",
+        55,
+        "Siel",
+        1331156
+      ],
+      [
+        88,
+        "전종수",
+        "brawler",
+        55,
+        "Poeta",
+        1322947
+      ]
+    ],
+    "tw": [
+      [
+        1,
+        "高菲",
+        "cleric",
+        55,
+        "Siel",
+        1414924
+      ],
+      [
+        2,
+        "祿丶",
+        "ranger",
+        55,
+        "Zemurru",
+        1414210
+      ],
+      [
+        3,
+        "晚来舟不渡",
+        "sorcerer",
+        55,
+        "Vaizel",
+        1409684
+      ],
+      [
+        4,
+        "缔结婞悅",
+        "spiritmaster",
+        55,
+        "Lumiel",
+        1400525
+      ],
+      [
+        5,
+        "剑无敌",
+        "gladiator",
+        55,
+        "Tsenka",
+        1399903
+      ],
+      [
+        6,
+        "懶得熱情",
+        "gladiator",
+        55,
+        "Kochi",
+        1392814
+      ],
+      [
+        7,
+        "淋雨的软耳猫",
+        "cleric",
+        55,
+        "Marchutan",
+        1391361
+      ],
+      [
+        8,
+        "賀寳心",
+        "ranger",
+        55,
+        "Vaizel",
+        1385224
+      ],
+      [
+        9,
+        "冷凜",
+        "assassin",
+        55,
+        "Nezekan",
+        1382435
+      ],
+      [
+        10,
+        "渺",
+        "spiritmaster",
+        55,
+        "Azphel",
+        1380179
+      ],
+      [
+        11,
+        "oliva",
+        "templar",
+        55,
+        "Kaisinel",
+        1378675
+      ],
+      [
+        12,
+        "夕凪丶",
+        "gladiator",
+        55,
+        "Kaisinel",
+        1378018
+      ],
+      [
+        13,
+        "money",
+        "ranger",
+        55,
+        "Marchutan",
+        1375153
+      ],
+      [
+        14,
+        "Strelitzia",
+        "ranger",
+        55,
+        "Daminu",
+        1374234
+      ],
+      [
+        15,
+        "Mercy弓最弱",
+        "ranger",
+        55,
+        "Baba",
+        1373813
+      ],
+      [
+        16,
+        "洛誠丶",
+        "sorcerer",
+        55,
+        "Nezekan",
+        1373788
+      ],
+      [
+        17,
+        "伤心软糖",
+        "chanter",
+        55,
+        "Ereshkigal",
+        1372188
+      ],
+      [
+        18,
+        "阿菠萝",
+        "templar",
+        55,
+        "Marchutan",
+        1371841
+      ],
+      [
+        19,
+        "借尸还魂的牛嘿",
+        "sorcerer",
+        55,
+        "Siel",
+        1371426
+      ],
+      [
+        20,
+        "崔行舟",
+        "sorcerer",
+        55,
+        "Nania",
+        1369273
+      ],
+      [
+        21,
+        "猫车你就会",
+        "spiritmaster",
+        55,
+        "Azphel",
+        1366904
+      ],
+      [
+        23,
+        "虛竹",
+        "chanter",
+        55,
+        "Nania",
+        1364392
+      ],
+      [
+        24,
+        "wk",
+        "chanter",
+        55,
+        "Siel",
+        1361798
+      ],
+      [
+        27,
+        "黎清岄",
+        "sorcerer",
+        55,
+        "Israphel",
+        1360773
+      ],
+      [
+        28,
+        "在下大四喜丶",
+        "chanter",
+        55,
+        "Tahavatha",
+        1359591
+      ],
+      [
+        29,
+        "Kin丶",
+        "chanter",
+        55,
+        "Luteros",
+        1355780
+      ],
+      [
+        30,
+        "楊桃",
+        "spiritmaster",
+        55,
+        "Ulgorn",
+        1353519
+      ],
+      [
+        31,
+        "一只水丶晶喵",
+        "cleric",
+        55,
+        "Nania",
+        1350744
+      ],
+      [
+        34,
+        "Cathy雲霏",
+        "gladiator",
+        55,
+        "Vaizel",
+        1345849
+      ],
+      [
+        36,
+        "Zeus丶",
+        "brawler",
+        55,
+        "Tsenka",
+        1343883
+      ],
+      [
+        38,
+        "FlameQoo",
+        "gladiator",
+        55,
+        "Bakarma",
+        1342947
+      ],
+      [
+        39,
+        "Drbora",
+        "cleric",
+        55,
+        "Meslamtaeda",
+        1340645
+      ],
+      [
+        40,
+        "LaIisa",
+        "cleric",
+        55,
+        "Kochi",
+        1340049
+      ],
+      [
+        41,
+        "Strelitzi4",
+        "assassin",
+        55,
+        "Daminu",
+        1339793
+      ],
+      [
+        42,
+        "SnowNui",
+        "brawler",
+        55,
+        "Fregion",
+        1339385
+      ],
+      [
+        48,
+        "甜酒",
+        "assassin",
+        55,
+        "Phernos",
+        1331401
+      ],
+      [
+        57,
+        "再臨",
+        "spiritmaster",
+        55,
+        "Nemon",
+        1323412
+      ],
+      [
+        58,
+        "水水兒OvO",
+        "brawler",
+        55,
+        "Fregion",
+        1323309
+      ],
+      [
+        64,
+        "坏霸",
+        "assassin",
+        55,
+        "Israphel",
+        1316168
+      ],
+      [
+        68,
+        "Azu",
+        "assassin",
+        55,
+        "Hadala",
+        1309579
+      ],
+      [
+        84,
+        "寒川映月",
+        "brawler",
+        55,
+        "Luteros",
+        1303129
+      ],
+      [
+        86,
+        "ALMIGHTY",
+        "templar",
+        55,
+        "Fregion",
+        1302361
+      ],
+      [
+        91,
+        "Milyz",
+        "templar",
+        55,
+        "Fregion",
+        1301226
+      ],
+      [
+        93,
+        "MikeLIN",
+        "templar",
+        55,
+        "Tsenka",
+        1299913
+      ]
+    ]
+  },
+  "retratos": {
+    "kr": {
+      "Siel|꽃": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=281756451687374253&gameServerKey=1001",
+        "raza": "elyos",
+        "character_id": "A1pIWbd0UKoTYJ2XbL_Cw8S88D9b5KLLGc7N8ywvXgk=",
+        "server_id": 1001
+      },
+      "Yustiel|꼉": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=282882351594452618&gameServerKey=1005",
+        "raza": "elyos",
+        "character_id": "v0zYOJIkxO5bxl1diRs3l8bx-aBPYedS39AgqWCI0Ko=",
+        "server_id": 1005
+      },
+      "Beritra|또자": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=565201753235182561&gameServerKey=2008",
+        "raza": "",
+        "character_id": "CUO8quJPF5gPWedlhvPi7Dx_E4QDvi5XQ3cr9s3o5zc=",
+        "server_id": 2008
+      },
+      "Ereshkigal|어린양": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=564920278258287802&gameServerKey=2007",
+        "raza": "",
+        "character_id": "Yp6djO49yRU_2ngym13NUp0G1hFxTsd6yIVm3BNPaCk=",
+        "server_id": 2007
+      },
+      "Vaizel|눈바다": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=285978576338061920&gameServerKey=1003",
+        "raza": "elyos",
+        "character_id": "8sdT0W5Kw9FIQL4zIEPay1_RoJuX8AN7J2Fpy5HIVJY=",
+        "server_id": 1003
+      },
+      "Kasaka|기분": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=285697101361424848&gameServerKey=1015",
+        "raza": "elyos",
+        "character_id": "LiIu8n5mtArmDQVJJX_gUh78ab8YIgk6SLLgQYxtOSE=",
+        "server_id": 1015
+      },
+      "Fregion|파천": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=283445301547708182&gameServerKey=1007",
+        "raza": "elyos",
+        "character_id": "T9C1YGS3K3WEj78JUbcVzv2rTGyt4q9HxgPPOB1kn6w=",
+        "server_id": 1007
+      },
+      "Zikel|쵸비": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=563512903374746941&gameServerKey=2002",
+        "raza": "",
+        "character_id": "nytBf6WAPyotskC-YCOMsemeNplb_ONyHio0IMUu2l0=",
+        "server_id": 2002
+      },
+      "Meslamtaeda|X": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=283726776524343620&gameServerKey=1008",
+        "raza": "elyos",
+        "character_id": "xg8J2OfSgTM9UaGreV8FCYZfWa7XQUGQRlZhHMRSZUc=",
+        "server_id": 1008
+      },
+      "Kromede|멍멍": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=567453553048682833&gameServerKey=2016",
+        "raza": "",
+        "character_id": "DQkBJERS6s1OFPywzmRBub-VPohYnCA_JwksOjiav_U=",
+        "server_id": 2016
+      },
+      "Zikel|팡새": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=563512903374756444&gameServerKey=2002",
+        "raza": "",
+        "character_id": "nytBf6WAPyotskC-YCOMsbqnu5z9_AJE1gXNPjS1VOM=",
+        "server_id": 2002
+      },
+      "Triniel|쉔": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=563794378351449558&gameServerKey=2003",
+        "raza": "",
+        "character_id": "4TM83IsO3cfwogMtf1vDHwlVMOgTjaI0dBPlvf69jTA=",
+        "server_id": 2003
+      },
+      "Israphel|류타": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=563231428398024893&gameServerKey=2001",
+        "raza": "",
+        "character_id": "oisiQKqpLUdCs_u7SxGgNFkUC_aZBwC_axJZNcNUSeE=",
+        "server_id": 2001
+      },
+      "Vaizel|영절": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=282319401640793046&gameServerKey=1003",
+        "raza": "elyos",
+        "character_id": "6Y-PrHKaaNuGDkPQk1qgzYvQiHTfv6JW0W0VqxhePrM=",
+        "server_id": 1003
+      },
+      "Fregion|치미니": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=284571201454525350&gameServerKey=1007",
+        "raza": "elyos",
+        "character_id": "s6u3595qa3QOVB1oNlNTh2sfteeg-NkQFBKRdk0xtCw=",
+        "server_id": 1007
+      },
+      "Nania|BFox": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=284289726477774103&gameServerKey=1010",
+        "raza": "elyos",
+        "character_id": "wuoZmMAPNuwxPD2m9N0EntGjbqCgRl3t-hIpuQhM3tA=",
+        "server_id": 1010
+      },
+      "Ishtar|후즈": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=284008251501055836&gameServerKey=1019",
+        "raza": "elyos"
+      },
+      "Zikel|블버": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=563512903374767647&gameServerKey=2002",
+        "raza": "",
+        "character_id": "nytBf6WAPyotskC-YCOMsUVD_Un6jk23X6b60Zqqh7o=",
+        "server_id": 2002
+      },
+      "Kaisinel|옐": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=287385951221584419&gameServerKey=1004",
+        "raza": "elyos",
+        "character_id": "XAaX0UE9ms29cnB2QC0gMGeawVCrHB_9N8EK-oznYYU=",
+        "server_id": 1004
+      },
+      "Baba|퀸": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=568016503002104606&gameServerKey=2018",
+        "raza": "",
+        "character_id": "lrXpidRveDSY43S2JfjQrkEBEQ8_IJ9IKXqkpGbVHzQ=",
+        "server_id": 2018
+      },
+      "Zikel|치유": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=563512903374737037&gameServerKey=2002",
+        "raza": "",
+        "character_id": "nytBf6WAPyotskC-YCOMsTM-blwdMtVsov1J4r1Z4-8=",
+        "server_id": 2002
+      },
+      "Munin|엘브": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=564075853328240200&gameServerKey=2013",
+        "raza": "",
+        "character_id": "stNa3xHA0tYBVXENJJQlG-CVhhlN1Q3q7Zlsl5P5f14=",
+        "server_id": 2013
+      },
+      "Pandemonium|강북": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=568860927932358467&gameServerKey=2021",
+        "raza": "",
+        "character_id": "bnR3EERgutWgLt-Ob5qAeTeR5rWVpu17iTFhyIb96HQ=",
+        "server_id": 2021
+      },
+      "Pandemonium|Max": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=568860927932247027&gameServerKey=2021",
+        "raza": "",
+        "character_id": "bnR3EERgutWgLt-Ob5qAeYGEC1ueTH5_aTaF7maUEQ4=",
+        "server_id": 2021
+      },
+      "Indnah|중구형": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=568579452955595078&gameServerKey=2020",
+        "raza": "",
+        "character_id": "bH8_bZGtBr_d-MPAjrn6b_XM_dEpEQviB-VGX4mf1ls=",
+        "server_id": 2020
+      },
+      "Fregion|청명이": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=283445301547686631&gameServerKey=1007",
+        "raza": "elyos",
+        "character_id": "T9C1YGS3K3WEj78JUbcVzlM9-K0-aIQVxCU060t2ZEI=",
+        "server_id": 1007
+      },
+      "Triniel|까만": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=563794378351612466&gameServerKey=2003",
+        "raza": "",
+        "character_id": "4TM83IsO3cfwogMtf1vDH4y9jIJKf4nxyFpTkURCpwU=",
+        "server_id": 2003
+      },
+      "Vaizel|딴딴": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=282319401640806426&gameServerKey=1003",
+        "raza": "elyos",
+        "character_id": "6Y-PrHKaaNuGDkPQk1qgzdPEKt30DqoijwlCAnT7f8w=",
+        "server_id": 1003
+      },
+      "Israphel|새우라떼": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=563231428398068933&gameServerKey=2001",
+        "raza": "",
+        "character_id": "oisiQKqpLUdCs_u7SxGgNA9x2FBlW3B0uo2L1usqC8U=",
+        "server_id": 2001
+      },
+      "Triniel|롭": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=563794378351475753&gameServerKey=2003",
+        "raza": "",
+        "character_id": "4TM83IsO3cfwogMtf1vDHx5_6VzasMIiDkFVTVEFQSE=",
+        "server_id": 2003
+      },
+      "Baba|별빛핑": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=568016503002313535&gameServerKey=2018",
+        "raza": "",
+        "character_id": "lrXpidRveDSY43S2JfjQruSbP-A3mfY3CIUBsx6Mk-s=",
+        "server_id": 2018
+      },
+      "Poeta|전종수": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=287385951221875752&gameServerKey=1021",
+        "raza": "elyos"
+      },
+      "Yustiel|김악마": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=282882351594383564&gameServerKey=1005",
+        "raza": "",
+        "character_id": "v0zYOJIkxO5bxl1diRs3l985wx4y2PC1FYkRHwgSZIc=",
+        "server_id": 1005
+      },
+      "Triniel|달매": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=566046178165257708&gameServerKey=2003",
+        "raza": "asmodian",
+        "character_id": "fl2p-IPaPsdE-6HTdVB5x4uFPizRqJbg2bTLg5rE7iI=",
+        "server_id": 2003
+      },
+      "Siel|퐝": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=281756451687388159&gameServerKey=1001",
+        "raza": "elyos",
+        "character_id": "A1pIWbd0UKoTYJ2XbL_Cw5oBsrbIAhKTNsvtC8igBvc=",
+        "server_id": 1001
+      },
+      "Kochi|프": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=281756451687490349&gameServerKey=1018",
+        "raza": "elyos",
+        "character_id": "fiYvmk_84GsZWfE3EmTnyR2PiP48VQyP-lYuZhKJreE=",
+        "server_id": 1018
+      },
+      "Tiamat|망지": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=284852676431300900&gameServerKey=1020",
+        "raza": "elyos",
+        "character_id": "ib3scfp2U7b_PXbgl-a7aUoMLBrfC-tkYBkF3DbG_AI=",
+        "server_id": 1020
+      },
+      "Pandemonium|사슬": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=568860927932239039&gameServerKey=2021",
+        "raza": "asmodian",
+        "character_id": "bnR3EERgutWgLt-Ob5qAeRcXma5L-_cSteW8nDbiYjY=",
+        "server_id": 2021
+      },
+      "Marchutan|피기": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=564075853328267153&gameServerKey=2005",
+        "raza": "asmodian",
+        "character_id": "Eu5uK_dzxrUlaFn4x6b-105zqfEnaGJ8zzPRnewbNiU=",
+        "server_id": 2005
+      },
+      "Nezekan|검붕입니다만": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=282037926664096677&gameServerKey=1002",
+        "raza": "elyos",
+        "character_id": "iW_qVWDnklDXWB-fcU-jHzy1wLxY4_MdNIT4YQ9G34U=",
+        "server_id": 1002
+      },
+      "Ishtar|돌새": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=283726776524345054&gameServerKey=1019",
+        "raza": "elyos",
+        "character_id": "MXXW4gRNwRfaL-zfoG92eq5T0aBxPwOGsv69A59Jv2U=",
+        "server_id": 1019
+      },
+      "Zikel|군단": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=563512903374887051&gameServerKey=2002",
+        "raza": "asmodian",
+        "character_id": "nytBf6WAPyotskC-YCOMseknFR91haR0-d4kjcafxIM=",
+        "server_id": 2002
+      },
+      "Kaisinel|이타치": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=282600876617513354&gameServerKey=1004",
+        "raza": "elyos",
+        "character_id": "eGhkY4tjR371y1Wzc1UXfILCj11xcd3IMFxKD96zMvs=",
+        "server_id": 1004
+      },
+      "Israphel|홍권보": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=563231428398161039&gameServerKey=2001",
+        "raza": "asmodian",
+        "character_id": "oisiQKqpLUdCs_u7SxGgNFXQoMq4KQw6zLtTzxmXe6s=",
+        "server_id": 2001
+      },
+      "Siel|Rocky": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2/images?charKey=287385951221872940&gameServerKey=1001",
+        "raza": "elyos",
+        "character_id": "sIryxsetGTuMkkNb2U_lbZtbAcoEDAKR6Ot0Vm-GaNA=",
+        "server_id": 1001
+      }
+    },
+    "tw": {
+      "Siel|高菲": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=282037926664114111&gameServerKey=1001",
+        "raza": "elyos",
+        "character_id": "sGRa94iGhTg4WN-TNJIdgVtulQbv6ZJ4VraeuQbVb00=",
+        "server_id": 1001
+      },
+      "Vaizel|晚来舟不渡": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=282319401640793146&gameServerKey=1003",
+        "raza": "elyos",
+        "character_id": "6Y-PrHKaaNuGDkPQk1qgzTlYVIWUkoyJDv4pJxbigPk=",
+        "server_id": 1003
+      },
+      "Nezekan|冷凜": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=282037926664189837&gameServerKey=1002",
+        "raza": "elyos",
+        "character_id": "iW_qVWDnklDXWB-fcU-jHx-Y15pqz-gjymQLcPSAdik=",
+        "server_id": 1002
+      },
+      "Azphel|渺": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=566890603095409496&gameServerKey=2006",
+        "raza": "",
+        "character_id": "7b4aLL5d1OOJj86dzjj21PzmPjE_CGZfxCIrvSfS7mM=",
+        "server_id": 2006
+      },
+      "Nezekan|洛誠丶": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=282037926664077420&gameServerKey=1002",
+        "raza": "elyos",
+        "character_id": "iW_qVWDnklDXWB-fcU-jH41SjL71lQIoTrJepMsuDlg=",
+        "server_id": 1002
+      },
+      "Ereshkigal|伤心软糖": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=564920278258461806&gameServerKey=2007",
+        "raza": "",
+        "character_id": "Yp6djO49yRU_2ngym13NUo5I4XCVxGpayvIFmlk3OB0=",
+        "server_id": 2007
+      },
+      "Marchutan|阿菠萝": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=564357328304902294&gameServerKey=2005",
+        "raza": "",
+        "character_id": "z46-AlUPOaCdB5-wBu_izt7HooerIPGNhxRoIP8qv2c=",
+        "server_id": 2005
+      },
+      "Siel|借尸还魂的牛嘿": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=281756451687471944&gameServerKey=1001",
+        "raza": "elyos",
+        "character_id": "A1pIWbd0UKoTYJ2XbL_CwyA1pF4G-CJQYC8Ahcykbvc=",
+        "server_id": 1001
+      },
+      "Nania|崔行舟": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=282319401640965692&gameServerKey=1010",
+        "raza": "elyos",
+        "character_id": "KpC9vjPDmGg8SMVK0LKOXrrbCfzdB4RlEAj-q5oCHR4=",
+        "server_id": 1010
+      },
+      "Azphel|猫车你就会": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=564638803281593722&gameServerKey=2006",
+        "raza": "",
+        "character_id": "PF9lrSzUAB0harZYvtj_5t-UJYMRWrbo5GyhP1lnZhM=",
+        "server_id": 2006
+      },
+      "Israphel|黎清岄": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=563231428398035708&gameServerKey=2001",
+        "raza": "",
+        "character_id": "oisiQKqpLUdCs_u7SxGgNLEWLsOfH0SUEVcjBjuYyIk=",
+        "server_id": 2001
+      },
+      "Tahavatha|在下大四喜丶": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=282600876617516215&gameServerKey=1011",
+        "raza": "elyos",
+        "character_id": "LfiO3pkUVuBRW37W5skg9pKPsa48jXiSE-9qKlILdQI=",
+        "server_id": 1011
+      },
+      "Phernos|甜酒": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=285134151407917430&gameServerKey=1013",
+        "raza": "elyos",
+        "character_id": "9BxfSzn-igwmY62Ob8CBvbbflGNrnmKXbmQ3G-Pr6mw=",
+        "server_id": 1013
+      },
+      "Nemon|再臨": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=565483228211784242&gameServerKey=2009",
+        "raza": "",
+        "character_id": "7-tUOlYrz3GQ_Ul3hRIWlNq5Anlpb_JCRiOjl2vc9Kc=",
+        "server_id": 2009
+      },
+      "Fregion|水水兒OvO": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=283445301547896407&gameServerKey=1007",
+        "raza": "elyos",
+        "character_id": "T9C1YGS3K3WEj78JUbcVzl-2rZmhl4EmLe_fYYxvsDA=",
+        "server_id": 1007
+      },
+      "Israphel|坏霸": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=563231428398023772&gameServerKey=2001",
+        "raza": "",
+        "character_id": "oisiQKqpLUdCs_u7SxGgNM8Y_he0DUB_eBune7uzfRU=",
+        "server_id": 2001
+      },
+      "Hadala|Azu": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=565764703188448795&gameServerKey=2010",
+        "raza": "",
+        "character_id": "kQPtxLHatRRnx5LcYGTP6VEyYBZsf38Dn1gFsFoPmow=",
+        "server_id": 2010
+      },
+      "Lumiel|缔结婞悅": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=564920278258415560&gameServerKey=2004",
+        "raza": "",
+        "character_id": "0Sua5ltKWjDcEMuva46rp8nDR_V05yHPNIfTQ6xI2sY=",
+        "server_id": 2004
+      },
+      "Kochi|懶得熱情": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=284289726477781002&gameServerKey=1018",
+        "raza": "elyos",
+        "character_id": "G8-EN47JPBlW1whDhB7vju0lHNhY_KEqM9W45gu5y4I=",
+        "server_id": 1018
+      },
+      "Marchutan|淋雨的软耳猫": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=564357328305018174&gameServerKey=2005",
+        "raza": "",
+        "character_id": "z46-AlUPOaCdB5-wBu_izoQi7ESJOEz7e0KfBSgpKIE=",
+        "server_id": 2005
+      },
+      "Vaizel|賀寳心": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=282319401640793746&gameServerKey=1003",
+        "raza": "elyos",
+        "character_id": "6Y-PrHKaaNuGDkPQk1qgzWHgU9eTCtwg1Ytky_MRVgE=",
+        "server_id": 1003
+      },
+      "Bakarma|FlameQoo": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=282882351594262497&gameServerKey=1016",
+        "raza": "elyos",
+        "character_id": "MC6ESAN_z7-qrU6TfJPd35T616ocaMvEeRWT-r5CA64=",
+        "server_id": 1016
+      },
+      "Meslamtaeda|Drbora": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=283726776524394532&gameServerKey=1008",
+        "raza": "elyos",
+        "character_id": "xg8J2OfSgTM9UaGreV8FCWwejZe70bU3ZMDxU6TkY3E=",
+        "server_id": 1008
+      },
+      "Kochi|LaIisa": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=286541526291505813&gameServerKey=1018",
+        "raza": "elyos",
+        "character_id": "uzctRqn0veHRHHGkmLv-HdvYXfnqnBw8sdI1h_SCRJ0=",
+        "server_id": 1018
+      },
+      "Daminu|Strelitzi4": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=285415626384727017&gameServerKey=1014",
+        "raza": "elyos",
+        "character_id": "z3wKsIE5XJ6wLKz26UF9JV-uJReORbqnuFnN5vQth9k=",
+        "server_id": 1014
+      },
+      "Fregion|SnowNui": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=283445301547896412&gameServerKey=1007",
+        "raza": "elyos",
+        "character_id": "T9C1YGS3K3WEj78JUbcVzgvTTRbDcHRqa__EBsNG0R0=",
+        "server_id": 1007
+      },
+      "Kaisinel|oliva": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=282600876617545182&gameServerKey=1004",
+        "raza": "elyos",
+        "character_id": "eGhkY4tjR371y1Wzc1UXfIKi517jaL1_kZf5qkgrNxI=",
+        "server_id": 1004
+      },
+      "Kaisinel|夕凪丶": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=282600876617500428&gameServerKey=1004",
+        "raza": "elyos",
+        "character_id": "eGhkY4tjR371y1Wzc1UXfIImkRrJrPDDOWJimrUdnEM=",
+        "server_id": 1004
+      },
+      "Marchutan|money": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=564357328304865879&gameServerKey=2005",
+        "raza": "",
+        "character_id": "z46-AlUPOaCdB5-wBu_izgmgQOGv6p47IcJuMTyIlfk=",
+        "server_id": 2005
+      },
+      "Daminu|Strelitzia": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=285415626384630803&gameServerKey=1014",
+        "raza": "elyos",
+        "character_id": "z3wKsIE5XJ6wLKz26UF9JSe0zYucLrz1tg9JeIgDYeY=",
+        "server_id": 1014
+      },
+      "Baba|Mercy弓最弱": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=567453553048684511&gameServerKey=2018",
+        "raza": "",
+        "character_id": "JM5FlRQQgTATxSWT8ESaMypUrPvf6nD1IaYL-Xs2mqg=",
+        "server_id": 2018
+      },
+      "Luteros|Kin丶": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=284852676431268747&gameServerKey=1012",
+        "raza": "elyos",
+        "character_id": "MZVZomoYnH1ds8JF2K_Pcv0K-tPR7eD8j2rbJOL15Fg=",
+        "server_id": 1012
+      },
+      "Nania|一只水丶晶喵": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=283726776524444929&gameServerKey=1010",
+        "raza": "elyos",
+        "character_id": "B8lyeinAEH44xKU1Wissr43RmPDP2XJyQ4i_eM2dM3s=",
+        "server_id": 1010
+      },
+      "Vaizel|Cathy雲霏": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=282319401640904218&gameServerKey=1003",
+        "raza": "elyos",
+        "character_id": "6Y-PrHKaaNuGDkPQk1qgzeSk41XMZrqA6jCOWdmubHQ=",
+        "server_id": 1003
+      },
+      "Tsenka|Zeus丶": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=286260051314978960&gameServerKey=1017",
+        "raza": "elyos",
+        "character_id": "zPILjCsxKVsx_3uvJuJxWJp23bIETvYBs3czH5I81sM=",
+        "server_id": 1017
+      },
+      "Luteros|寒川映月": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=286541526291685201&gameServerKey=1012",
+        "raza": "elyos",
+        "character_id": "FPKZMqYfobISECk_wTxaDRmFiSEzKEj7TDqR3QI35vI=",
+        "server_id": 1012
+      },
+      "Fregion|ALMIGHTY": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=283445301547693027&gameServerKey=1007",
+        "raza": "elyos",
+        "character_id": "T9C1YGS3K3WEj78JUbcVzpZ9MMTVqRDBhlgNdVQKoNI=",
+        "server_id": 1007
+      },
+      "Fregion|Milyz": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=283445301547667180&gameServerKey=1007",
+        "raza": "elyos",
+        "character_id": "T9C1YGS3K3WEj78JUbcVzlLgr251YcooFQKc-9iCJUY=",
+        "server_id": 1007
+      },
+      "Zemurru|祿丶": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=564075853328226983&gameServerKey=2015",
+        "raza": "asmodian"
+      },
+      "Tsenka|剑无敌": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=282882351594259455&gameServerKey=1017",
+        "raza": "elyos"
+      },
+      "Ulgorn|楊桃": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=566327653141923624&gameServerKey=2012",
+        "raza": ""
+      },
+      "Tsenka|MikeLIN": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=284852676431294478&gameServerKey=1017",
+        "raza": "elyos"
+      },
+      "Nania|虛竹": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=284289726477833462&gameServerKey=1010",
+        "raza": "elyos",
+        "character_id": "wuoZmMAPNuwxPD2m9N0EnuDFpICkjKh4lQUr1x4ov44=",
+        "server_id": 1010
+      },
+      "Siel|wk": {
+        "imagen": "https://profileimg.plaync.com/game_profile_images/aion2_tw/images?charKey=281756451687486848&gameServerKey=1001",
+        "raza": "elyos",
+        "character_id": "A1pIWbd0UKoTYJ2XbL_CwxDnx_62eVciU21J1rfFjkk=",
+        "server_id": 1001
+      }
+    }
+  }
+}

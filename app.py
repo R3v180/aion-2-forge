@@ -27,6 +27,7 @@ import ranking
 import reglas
 import seo
 import tops_builds
+import tops_regionales
 
 RAIZ = db.RAIZ
 CARPETAS_PUBLICAS = {"css", "js", "data", "icons", "i18n", "img"}
@@ -973,8 +974,9 @@ def _crear_desde_personaje(u, pid, nombre, modo):
 
 @app.get("/api/juego/servidores")
 def api_juego_servidores():
-    """Servidores de una región NC (?region=eu|naw|nae|la|as). Por defecto EU."""
-    region = juego.normalizar_region(request.args.get("region"))
+    """Servidores de una región NC. Global, y también Corea y Taiwán."""
+    region_q = (request.args.get("region") or "").strip().lower()
+    region = region_q if region_q in juego.REGIONES_LOCALES else juego.normalizar_region(region_q)
     return jsonify({
         "region": region,
         "regiones": list(juego.REGIONES),
@@ -3024,13 +3026,37 @@ def sitemap_xml():
         dinamico = seo.entradas_dinamicas(db)
     except Exception:  # noqa: BLE001
         dinamico = "  <!-- dinamico no disponible -->"
-    cuerpo = base.rstrip() + "\n" + dinamico + "\n</urlset>\n"
+    candidatos = [
+        ("tops-corea.html", seo.entradas_ranking_regional("tops-corea.html")),
+        ("tops-taiwan.html", seo.entradas_ranking_regional("tops-taiwan.html")),
+        ("region=kr", seo.entradas_ranking_regional("espia.html", region="kr")),
+        ("region=tw", seo.entradas_ranking_regional("espia.html", region="tw")),
+    ]
+    regionales = "\n".join(bloque for marca, bloque in candidatos if marca not in base)
+    cuerpo = base.rstrip() + "\n" + regionales + "\n" + dinamico + "\n</urlset>\n"
     return app.response_class(cuerpo, mimetype="application/xml; charset=utf-8")
 
 
 def _lang_req():
     l = (request.args.get("lang") or "").lower()
     return l if l in ("es", "en", "fr", "de", "pt", "ru", "ko", "ja") else "es"
+
+
+def _ranking_regional_html(region, espia=False):
+    tops_regionales.al_dia(db)
+    muestra = tops_regionales.instantanea(region, db)
+    html = tops_regionales.pagina(region, _lang_req(), request.args, muestra, espia=espia)
+    return app.response_class(html, mimetype="text/html; charset=utf-8")
+
+
+@app.get("/tops-corea.html")
+def tops_corea_html():
+    return _ranking_regional_html("kr")
+
+
+@app.get("/tops-taiwan.html")
+def tops_taiwan_html():
+    return _ranking_regional_html("tw")
 
 
 def _leer_html(nombre):
@@ -3665,7 +3691,8 @@ def _ssr_pagina_publica(pagina, html, lang):
     if pagina in ("tops", "timers"):
         titulo_p = pack.get(f"{pagina}.titulo", pagina.title())
         sub_p = pack.get(f"{pagina}.sub", "")
-        html = _intro_html(html, titulo_p, sub_p, lang)
+        enlaces = tops_regionales.enlaces_regiones(lang, "global") if pagina == "tops" else ""
+        html = _intro_html(html, titulo_p, sub_p, lang, enlaces)
         return seo.inyectar_head(
             html,
             titulo=f"{titulo_p} · Aion 2 Forge",
@@ -3696,6 +3723,11 @@ def pagina(pagina):
     if not re.fullmatch(r"[a-z0-9-]+", pagina) or not (RAIZ / f"{pagina}.html").is_file():
         abort(404)
     lang = _lang_req()
+    region = (request.args.get("region") or "").lower()
+    if pagina in ("espia", "tops") and region in tops_regionales.RUTAS:
+        if pagina == "espia":
+            return _ranking_regional_html(region, espia=True)
+        return redirect(f"/{tops_regionales.RUTAS[region]}?lang={lang}")
     # Las rutas específicas con SSR se resuelven antes que esta.
     html = _leer_html(f"{pagina}.html")
     res = _ssr_pagina_publica(pagina, html, lang)

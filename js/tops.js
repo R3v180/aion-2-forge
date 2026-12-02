@@ -37,9 +37,9 @@ function optsRegionTops(sel) {
   }).join("");
 }
 
-function optsClaseTop(sel) {
+function optsClaseTop(sel, regional) {
   return '<option value="">' + esc(t("espia.filtro_todas")) + "</option>" +
-    CLASES_INFO.map(function (c) {
+    clasesRanking(regional).map(function (c) {
       return '<option value="' + c.id + '"' + (sel === c.id ? " selected" : "") + ">" + esc(tr(c)) + "</option>";
     }).join("");
 }
@@ -48,7 +48,7 @@ function optsServidorTop(lista, sel) {
   var h = '<option value="">' + esc(t("tops.elige_servidor")) + "</option>";
   (lista || []).forEach(function (s) {
     var marca = s.raza === "elyos" ? " · E" : (s.raza === "asmodian" ? " · A" : "");
-    h += '<option value="' + s.id + '"' + (String(sel) === String(s.id) ? " selected" : "") + ">" +
+    h += '<option value="' + esc(s.id) + '"' + (String(sel) === String(s.id) ? " selected" : "") + ">" +
       esc(s.nombre) + marca + "</option>";
   });
   return h;
@@ -56,21 +56,22 @@ function optsServidorTop(lista, sel) {
 
 function pintarCardTop(p, puesto) {
   var foto = /^https:\/\/(profileimg\.plaync\.com|assets\.playnccdn\.com)\//.test(p.imagen || "")
-    ? '<img src="' + esc(p.imagen) + '" alt="">' : '<span class="espia-sin-foto"></span>';
+    ? '<img src="' + esc(p.imagen) + '" alt="" loading="lazy">' : '<span class="espia-sin-foto"></span>';
   var clase = p.clase ? claseInfo(p.clase) : null;
-  var emb = clase
+  var conocida = clase && CLASES_INFO.some(function (c) { return c.id === clase.id; });
+  var emb = conocida
     ? '<img class="espia-clase" src="icons/clases/' + clase.id + '.webp" alt="" title="' + esc(tr(clase)) + '">'
     : "";
   var meta = [];
-  if (clase) meta.push(esc(tr(clase)));
+  if (clase || p.clase_nombre) meta.push(esc(clase ? tr(clase) : p.clase_nombre));
   meta.push(esc(t("juego.nv")) + " " + (p.nivel || "—"));
   if (p.region) meta.push(esc(String(p.region).toUpperCase()));
   var puestoNum = Number(puesto != null ? puesto : p.puesto) || 0;
   var medalla = puestoNum <= 3 ? " top-" + puestoNum : "";
-  var href = "build.html?cid=" + encodeURIComponent(p.character_id) +
-    "&server=" + encodeURIComponent(p.server_id) +
-    "&region=" + encodeURIComponent(p.region || "eu");
-  return '<a class="tops-card raza-' + esc(p.raza || "x") + '" href="' + href + '" title="' + esc(t("tops.espia_build")) + '">' +
+  var href = enlaceFichaPublica(p, p.region);
+  var accion = esc(t("tops.espia_build"));
+  var ilvlTxt = textoIlvlPublico(p);
+  return '<a class="tops-card raza-' + esc(p.raza || "x") + '" href="' + href + '" title="' + accion + '">' +
     '<div class="tops-puesto' + medalla + '">#' + puestoNum + "</div>" +
 
     '<div class="espia-foto">' + foto + emb + "</div>" +
@@ -78,15 +79,16 @@ function pintarCardTop(p, puesto) {
     '<div class="espia-top"><b>' + esc(p.nombre) + "</b>" + chipRazaTop(p.raza) + "</div>" +
     '<div class="espia-server">' + esc(p.servidor || "—") + "</div>" +
     '<div class="espia-meta">' + meta.join(" · ") + "</div>" +
-    '<em class="tops-cta"><span class="boton-espia-ico" aria-hidden="true"></span>' + esc(t("tops.espia_build")) + " →</em>" +
+    '<em class="tops-cta"><span class="boton-espia-ico" aria-hidden="true"></span>' + accion + " →</em>" +
     "</div>" +
     '<div class="espia-card-kpis">' +
     '<div class="espia-card-kpi"><span>' + esc(t("juego.poder")) + "</span><b>" + esc(poderFmtTop(p.poder)) + "</b></div>" +
-    '<div class="espia-card-kpi"><span>' + esc(t("espia.ilvl")) + "</span><b>" + esc(p.nivel_objeto != null ? String(p.nivel_objeto) : "—") + "</b></div>" +
+    (ilvlTxt === "" ? "" : '<div class="espia-card-kpi"><span>' + esc(t("espia.ilvl")) + "</span><b>" +
+      esc(ilvlTxt) + "</b></div>") +
     "</div></a>";
 }
 
-function pintarListaTops(caja, data, claseFiltro) {
+function pintarListaTops(caja, data, claseFiltro, region, regional) {
   var lista = (data && data.lista) || [];
   if (!lista.length && (!data || !data.por_clase)) {
     caja.innerHTML = '<p class="suave">' + esc(t("tops.vacio")) + "</p>";
@@ -104,6 +106,7 @@ function pintarListaTops(caja, data, claseFiltro) {
   // Vista estructurada: 1) Top 10 General + 2) Top 4 por clase
   var general = (data.general && data.general.length) ? data.general : lista.slice(0, 10);
   var porClase = data.por_clase || {};
+  var nombreRegion = (regional ? "" : "Global / ") + esc(t("region." + region));
 
   var html = "";
 
@@ -113,7 +116,7 @@ function pintarListaTops(caja, data, claseFiltro) {
       '<div class="tops-bloque-cab">' +
       '<div class="tops-bloque-txt">' +
       '<span class="antetitulo">' + esc(t("tops.sec_general_antetitulo")) + "</span>" +
-      "<h2>🏆 " + esc(t("tops.sec_top_general")) + "</h2>" +
+      "<h2>🏆 " + esc(t("tops.sec_top_general")) + " · " + nombreRegion + "</h2>" +
       '<p class="suave">' + esc(t("tops.sec_top_general_sub")) + "</p>" +
       "</div>" +
       "</div>" +
@@ -128,21 +131,21 @@ function pintarListaTops(caja, data, claseFiltro) {
     '<div class="tops-bloque-cab">' +
     '<div class="tops-bloque-txt">' +
     '<span class="antetitulo">' + esc(t("tops.sec_clases_antetitulo")) + "</span>" +
-    "<h2>⚔️ " + esc(t("tops.sec_top_clases")) + "</h2>" +
+    "<h2>⚔️ " + esc(t("tops.sec_top_clases")) + " · " + nombreRegion + "</h2>" +
     '<p class="suave">' + esc(t("tops.sec_top_clases_sub")) + "</p>" +
     "</div>" +
     "</div>" +
     '<div class="tops-clases-rejilla">';
 
-  CLASES_INFO.forEach(function (c) {
+  clasesRanking(regional).forEach(function (c) {
     var pjs = porClase[c.id] || [];
     if (!pjs.length) return;
     html += '<div class="tops-clase-grupo">' +
       '<div class="tops-clase-cab">' +
-      '<img class="tops-clase-ico" src="icons/clases/' + c.id + '.webp" alt="">' +
+      (c.rol ? '<img class="tops-clase-ico" src="icons/clases/' + c.id + '.webp" alt="">' : "") +
       "<div>" +
       "<h3>" + esc(tr(c)) + "</h3>" +
-      '<small class="suave">' + esc(tr(c.rol) || "") + "</small>" +
+      (c.rol ? '<small class="suave">' + esc(tr(c.rol) || "") + "</small>" : "") +
       "</div>" +
       "</div>" +
       '<div class="tops-res tops-res-clase">' +
@@ -159,13 +162,18 @@ function pintarListaTops(caja, data, claseFiltro) {
 
 function paginaTops() {
   var main = $("#main");
-  var regionActiva = leerRegionTops();
+  var regional = consultarRankingRegional();
+  var regionActiva = regional ? regional.region : leerRegionTops();
   cabecera("tops").then(function () {
+    var nombreRegion = regional ? esc(t("region." + regionActiva)) : "Global";
+    var enlaceEspia = regional ? "espia.html?region=" + regionActiva + "&amp;" : "espia.html?";
     main.innerHTML = '<section class="cabeza-seccion tops-cabeza"><span class="antetitulo">' + esc(t("tops.antetitulo")) +
-      "</span><h1>" + esc(t("tops.titulo")) + '</h1><p class="suave">' + esc(t("tops.sub")) + "</p></section>" +
+      "</span><h1>" + esc(t("tops.titulo")) + " · " + nombreRegion + '</h1><p class="suave">' +
+      esc(regional ? regional.descripcion : t("tops.sub")) + "</p></section>" +
+      navegacionRankings(false, regional && regional.region) +
       '<form class="tops-filtros" id="tops-form">' +
       '<label><span>' + esc(t("espia.region")) + '</span><select name="region" id="tops-region">' +
-      optsRegionTops(regionActiva) + "</select></label>" +
+      (regional ? '<option value="' + regionActiva + '">' + nombreRegion + '</option>' : optsRegionTops(regionActiva)) + "</select></label>" +
       '<label><span>' + esc(t("tops.ambito")) + '</span><select name="ambito" id="tops-ambito">' +
       '<option value="all">' + esc(t("tops.ambito_all")) + "</option>" +
       '<option value="elyos">' + esc(t("tops.ambito_elyos")) + "</option>" +
@@ -174,17 +182,17 @@ function paginaTops() {
       "</select></label>" +
       '<label id="tops-server-wrap" hidden><span>' + esc(t("espia.servidor")) + "</span>" +
       '<select name="server" id="tops-server"><option value="">...</option></select></label>' +
-      '<label><span>' + esc(t("espia.clase")) + '</span><select name="clase" id="tops-clase">' + optsClaseTop("") + "</select></label>" +
+      '<label><span>' + esc(t("espia.clase")) + '</span><select name="clase" id="tops-clase">' + optsClaseTop("", regional) + "</select></label>" +
       '<label><span>' + esc(t("tops.orden")) + '</span><select name="orden" id="tops-orden">' +
       '<option value="poder">' + esc(t("tops.orden_poder")) + "</option>" +
-      '<option value="ilvl">' + esc(t("tops.orden_ilvl")) + "</option>" +
+      (regional ? "" : '<option value="ilvl">' + esc(t("tops.orden_ilvl")) + "</option>") +
       "</select></label>" +
       '<button class="boton oro" type="submit">' + esc(t("tops.ver")) + "</button>" +
       "</form>" +
-      '<p class="suave tops-aviso">' + esc(t("tops.aviso")) + "</p>" +
+      '<p class="suave tops-aviso">' + (regional ? regional.nota : esc(t("tops.aviso"))) + "</p>" +
       '<p class="suave" id="tops-estado"></p>' +
       '<div id="tops-res" class="tops-contenedor"></div>' +
-      '<p class="suave tops-pie"><a href="espia.html">' + esc(t("tops.ir_espia")) + "</a></p>";
+      '<p class="suave tops-pie"><a href="' + enlaceEspia + 'lang=' + encodeURIComponent(IDIOMA) + '">' + esc(t("tops.ir_espia")) + "</a></p>";
 
 
     var form = $("#tops-form"), ambito = $("#tops-ambito"), wrapSrv = $("#tops-server-wrap"), selSrv = $("#tops-server");
@@ -198,6 +206,10 @@ function paginaTops() {
 
     function cargarServidores(region) {
       if (!selSrv) return;
+      if (regional) {
+        selSrv.innerHTML = optsServidorTop(regional.servidores, "");
+        return;
+      }
       selSrv.innerHTML = '<option value="">...</option>';
       api("GET", "/api/juego/servidores?region=" + encodeURIComponent(region)).then(function (data) {
         var lista = Array.isArray(data) ? data : (data.lista || []);
@@ -208,7 +220,7 @@ function paginaTops() {
     cargarServidores(regionActiva);
     selRegion.addEventListener("change", function () {
       regionActiva = this.value || "eu";
-      guardarRegionTops(regionActiva);
+      if (!regional) guardarRegionTops(regionActiva);
       cargarServidores(regionActiva);
     });
 
@@ -216,7 +228,7 @@ function paginaTops() {
       var estado = $("#tops-estado"), caja = $("#tops-res");
       var p = new URLSearchParams();
       regionActiva = (selRegion || {}).value || "eu";
-      guardarRegionTops(regionActiva);
+      if (!regional) guardarRegionTops(regionActiva);
       p.set("region", regionActiva);
       p.set("ambito", ambito.value || "all");
       p.set("orden", ($("#tops-orden") || {}).value || "poder");
@@ -234,12 +246,14 @@ function paginaTops() {
       p.set("limit", "50");
       estado.textContent = t("tops.cargando");
       caja.innerHTML = "";
-      api("GET", "/api/tops?" + p.toString()).then(function (data) {
+      var consulta = regional ? Promise.resolve(filtrarTopsRegional(regional, p)) :
+        api("GET", "/api/tops?" + p.toString());
+      consulta.then(function (data) {
         var lista = (data && data.lista) || [];
         estado.textContent = t("tops.resultado")
           .replace("{n}", String(lista.length))
           .replace("{total}", String(data.total || 0));
-        pintarListaTops(caja, data, clase);
+        pintarListaTops(caja, data, clase, p.get("region"), regional);
       }).catch(function (er) {
 
         estado.textContent = textoError(er);
@@ -250,6 +264,34 @@ function paginaTops() {
       e.preventDefault();
       cargar();
     });
+    if (regional) {
+      var claseInicial = param("clase");
+      if (claseInicial && regional.lista.some(function (p) { return p.clase === claseInicial; })) {
+        $("#tops-clase").value = claseInicial;
+      }
+      var servidorInicial = param("server");
+      if (regional.servidores.some(function (s) { return s.id === servidorInicial; })) {
+        ambito.value = "server";
+        selSrv.value = servidorInicial;
+        syncServer();
+      }
+    }
     cargar();
   });
+}
+
+function filtrarTopsRegional(regional, params) {
+  var clase = params.get("clase"), ambito = params.get("ambito"), servidor = params.get("server");
+  var lista = regional.lista.filter(function (p) {
+    return (!clase || clase === p.clase) && (ambito === "all" ||
+      (ambito === "server" ? p.servidor === servidor : p.raza === ambito));
+  }).map(function (p, i) {
+    return Object.assign({}, p, { puesto: i + 1 });
+  });
+  var porClase = {};
+  lista.forEach(function (p) {
+    if (!porClase[p.clase]) porClase[p.clase] = [];
+    if (porClase[p.clase].length < 4) porClase[p.clase].push(p);
+  });
+  return { lista: lista, total: lista.length, general: lista.slice(0, 10), por_clase: lista.length && porClase };
 }

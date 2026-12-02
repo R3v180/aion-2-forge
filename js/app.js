@@ -18,6 +18,50 @@ var SIN_SESION_LOCAL = ESCAPARATE || PREVIEW_PROXY;
 function paginaActual() { return location.pathname.split("/").pop() || "index.html"; }
 function enPrincipal(ruta) { return WEB_PRINCIPAL + "/" + ruta.replace(/^\//, ""); }
 function apiBase() { return ESCAPARATE ? WEB_PRINCIPAL : ""; }
+function consultarRankingRegional() {
+  var nodo = document.getElementById("ranking-regional");
+  return nodo ? JSON.parse(nodo.textContent) : null;
+}
+
+function enlaceFichaPublica(p, region) {
+  var reg = (p && p.region) || region || "eu";
+  if (p && p.character_id && p.server_id) {
+    return "build.html?cid=" + encodeURIComponent(p.character_id) +
+      "&server=" + encodeURIComponent(p.server_id) +
+      "&region=" + encodeURIComponent(reg);
+  }
+  return "espia.html?q=" + encodeURIComponent((p && p.nombre) || "") +
+    (reg ? "&region=" + encodeURIComponent(reg) : "");
+}
+
+function textoIlvlPublico(p) {
+  if (p && p.nivel_objeto != null && p.nivel_objeto !== "") return String(p.nivel_objeto);
+  if (p && (p.region === "kr" || p.region === "tw")) return "";
+  return "-";
+}
+
+function clasesRanking(datos) {
+  if (!datos) return CLASES_INFO;
+  var conocida = new Set(CLASES_INFO.map(function (c) { return c.id; }));
+  var extra = new Map();
+  datos.lista.forEach(function (pj) {
+    if (!conocida.has(pj.clase)) extra.set(pj.clase, { id: pj.clase, es: pj.clase_nombre, en: pj.clase_nombre });
+  });
+  return CLASES_INFO.concat(Array.from(extra.values()));
+}
+
+function navegacionRankings(espia, region) {
+  var lang = encodeURIComponent(IDIOMA);
+  var base = (espia ? "espia.html" : "tops.html") + "?lang=" + lang;
+  var corea = espia ? "espia.html?region=kr&lang=" + lang : "tops-corea.html?lang=" + lang;
+  var taiwan = espia ? "espia.html?region=tw&lang=" + lang : "tops-taiwan.html?lang=" + lang;
+  return '<nav class="tops-regiones" aria-label="' + esc(t("espia.region")) + '">' +
+    [["global", base, "Global"], ["kr", corea, t("region.kr")], ["tw", taiwan, t("region.tw")]].map(function (enlace) {
+      var activo = enlace[0] === (region || "global");
+      return '<a class="boton chico' + (activo ? " oro" : "") + '"' + (activo ? ' aria-current="page"' : "") + ' href="' +
+        esc(enlace[1]) + '">' + esc(enlace[2]) + '</a>';
+    }).join("") + '</nav>';
+}
 if (REDIRIGIR_ESCAPARATE_A_RENDER && /\.github\.io$/.test(location.hostname)) {
   var rutaPages = location.pathname.replace(/^\/aion-2-forge(?=\/|$)/, "") || "/";
   location.replace(WEB_PRINCIPAL + rutaPages + location.search + location.hash);
@@ -378,9 +422,11 @@ function fecha(iso) {
 var _catalogos = {};
 function cargarCatalogo(clase) {
   if (_catalogos[clase]) return Promise.resolve(_catalogos[clase]);
-  return fetch("data/catalogo/" + clase + ".json").then(function (r) { return r.json(); }).then(function (c) {
+  return fetch("data/catalogo/" + clase + ".json").then(function (r) {
+    return r.ok ? r.json() : { habilidades: [] };
+  }).then(function (c) {
     c.porId = {};
-    c.habilidades.forEach(function (h) { c.porId[h.id] = h; });
+    (c.habilidades || []).forEach(function (h) { c.porId[h.id] = h; });
     return (_catalogos[clase] = c);
   });
 }

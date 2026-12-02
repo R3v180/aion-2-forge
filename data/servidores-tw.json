@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1001,
+    "nombre": "Siel",
+    "raza": "elyos"
+  },
+  {
+    "id": 1002,
+    "nombre": "Nezekan",
+    "raza": "elyos"
+  },
+  {
+    "id": 1003,
+    "nombre": "Vaizel",
+    "raza": "elyos"
+  },
+  {
+    "id": 1004,
+    "nombre": "Kaisinel",
+    "raza": "elyos"
+  },
+  {
+    "id": 1005,
+    "nombre": "尤斯迪埃",
+    "raza": "elyos"
+  },
+  {
+    "id": 1006,
+    "nombre": "艾瑞爾",
+    "raza": "elyos"
+  },
+  {
+    "id": 1007,
+    "nombre": "Fregion",
+    "raza": "elyos"
+  },
+  {
+    "id": 1008,
+    "nombre": "Meslamtaeda",
+    "raza": "elyos"
+  },
+  {
+    "id": 1009,
+    "nombre": "希塔尼耶",
+    "raza": "elyos"
+  },
+  {
+    "id": 1010,
+    "nombre": "Nania",
+    "raza": "elyos"
+  },
+  {
+    "id": 1011,
+    "nombre": "Tahavatha",
+    "raza": "elyos"
+  },
+  {
+    "id": 1012,
+    "nombre": "Luteros",
+    "raza": "elyos"
+  },
+  {
+    "id": 1013,
+    "nombre": "Phernos",
+    "raza": "elyos"
+  },
+  {
+    "id": 1014,
+    "nombre": "Daminu",
+    "raza": "elyos"
+  },
+  {
+    "id": 1015,
+    "nombre": "卡薩卡",
+    "raza": "elyos"
+  },
+  {
+    "id": 1016,
+    "nombre": "Bakarma",
+    "raza": "elyos"
+  },
+  {
+    "id": 1017,
+    "nombre": "Tsenka",
+    "raza": "elyos"
+  },
+  {
+    "id": 1018,
+    "nombre": "Kochi",
+    "raza": "elyos"
+  },
+  {
+    "id": 2001,
+    "nombre": "Israphel",
+    "raza": "asmodian"
+  },
+  {
+    "id": 2002,
+    "nombre": "吉凱爾",
+    "raza": "asmodian"
+  },
+  {
+    "id": 2003,
+    "nombre": "崔妮爾",
+    "raza": "asmodian"
+  },
+  {
+    "id": 2004,
+    "nombre": "Lumiel",
+    "raza": "asmodian"
+  },
+  {
+    "id": 2005,
+    "nombre": "Marchutan",
+    "raza": "asmodian"
+  },
+  {
+    "id": 2006,
+    "nombre": "Azphel",
+    "raza": "asmodian"
+  },
+  {
+    "id": 2007,
+    "nombre": "Ereshkigal",
+    "raza": "asmodian"
+  },
+  {
+    "id": 2008,
+    "nombre": "布里特拉",
+    "raza": "asmodian"
+  },
+  {
+    "id": 2009,
+    "nombre": "Nemon",
+    "raza": "asmodian"
+  },
+  {
+    "id": 2010,
+    "nombre": "Hadala",
+    "raza": "asmodian"
+  },
+  {
+    "id": 2011,
+    "nombre": "盧德萊",
+    "raza": "asmodian"
+  },
+  {
+    "id": 2012,
+    "nombre": "Ulgorn",
+    "raza": "asmodian"
+  },
+  {
+    "id": 2013,
+    "nombre": "默尼",
+    "raza": "asmodian"
+  },
+  {
+    "id": 2014,
+    "nombre": "奧達爾",
+    "raza": "asmodian"
+  },
+  {
+    "id": 2015,
+    "nombre": "Zemurru",
+    "raza": "asmodian"
+  },
+  {
+    "id": 2016,
+    "nombre": "克羅梅德",
+    "raza": "asmodian"
+  },
+  {
+    "id": 2017,
+    "nombre": "奎靈",
+    "raza": "asmodian"
+  },
+  {
+    "id": 2018,
+    "nombre": "Baba",
+    "raza": "asmodian"
+  }
+]
