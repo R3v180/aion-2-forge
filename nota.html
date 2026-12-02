@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="google-site-verification" content="9HwkU16VJZRi4-U26bBcN6CG6tanW_FNaK-GP4egUjI">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Líneas de equipo AION 2: soul bind por clase</title>
-<meta name="description" content="Qué líneas de soul bind llevan los mejores de cada clase en cada hueco del equipo, y cuáles le faltan a un personaje. Datos de la armería. No hay nota BiS: el máximo de cada línea no está publicado.">
+<title>Optimizador de equipo de AION 2 Forge</title>
+<meta name="description" content="Compara los atributos y habilidades de tu equipo de AION 2 con las opciones más usadas por los mejores de tu clase en cada hueco.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://aion-2-forge.onrender.com/nota.html?lang=es">
 <link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/nota.html?lang=es">
@@ -26,6 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/marco.css?v=19"><link rel="stylesheet" href="css/app.css?v=107">
+<link rel="stylesheet" href="css/nota.css?v=3">
 <meta property="og:image" content="https://aion-2-forge.onrender.com/img/og-aion-2-forge-es.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -35,20 +36,21 @@
 <main id="main">
   <section class="cabeza-seccion">
     <span class="antetitulo">AION 2</span>
-    <h1 data-t="ht.nota.titulo">Líneas del equipo</h1>
-    <p class="suave" data-t="nota.sub">La cuota es cuántos de los mejores de tu clase, en PvE de Corea, llevan esa línea en ese hueco. No es una nota de tu tirada: el máximo de cada línea no está publicado.</p>
+    <h1 data-t="ht.nota.titulo">Optimizador de equipo</h1>
+    <p class="suave" data-t="nota.sub">Compara tus atributos y habilidades con las opciones más usadas por los mejores de tu clase en cada hueco.</p>
   </section>
   <form class="nota-busca" id="nota-form">
     <label><span data-t="espia.region">Región</span><select id="nota-region"></select></label>
     <input id="nota-q" type="search" autocomplete="off" maxlength="24" data-t="nota.ph" placeholder="Nombre del personaje">
     <button class="boton oro" type="submit" data-t="mapa.buscar">Buscar</button>
   </form>
-  <p><a class="enlace" href="nota.html" data-t="nota.otra">Buscar otro</a></p>
+  <p id="nota-otra" hidden><a class="enlace" href="nota.html" data-t="nota.otra">Buscar otro</a></p>
+  <p id="nota-estado" class="suave" hidden></p>
   <div id="nota-out"><p class="suave" data-t="comun.cargando">Cargando…</p></div>
 </main>
-<script src="js/i18n-boot.min.js?v=93"></script>
+<script src="js/i18n-boot.min.js?v=94"></script>
 <script src="js/i18n.min.js?v=80"></script>
 <script src="js/app.js?v=46"></script>
-<script src="js/nota.js?v=3"></script>
+<script src="js/nota.js?v=7"></script>
 </body>
 </html>

@@ -5,3 +5,6 @@
   margin: 0 0 14px;
 }
 
+.espia-res.espia-muestra { display: block; max-width: 980px; }
+.espia-muestra h2 { margin: 16px 0 0; font-size: 22px; }
+

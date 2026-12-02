@@ -1,0 +1,203 @@
+.nota-clases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 14px;
+}
+
+.nota-clase {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 6px 12px 6px 6px;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--suave);
+  font: 600 13px Inter, sans-serif;
+  cursor: pointer;
+}
+
+.nota-clase img { width: 28px; height: 28px; }
+.nota-clase.activo {
+  border-color: var(--oro);
+  background: #e8ba6a14;
+  color: var(--texto);
+}
+.nota-clase:focus-visible { outline: 2px solid var(--cian); outline-offset: 2px; }
+
+.nota-referencia .nota-pieza { grid-template-columns: minmax(0, 1fr); }
+.nota-referencia .nota-cara li strong { color: var(--oro2); }
+
+.nota-personaje {
+  margin: 20px 0 16px;
+}
+
+.nota-personaje h2 { margin: 0 0 4px; color: var(--oro2); }
+.nota-personaje p { margin: 0; }
+.nota-personaje .nota-muestra { margin-top: 7px; color: var(--cian); font-size: 13px; }
+.nota-mejoras {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--borde);
+  border-radius: 9px;
+  background: var(--panel);
+  color: var(--oro2);
+}
+.nota-mejoras summary { cursor: pointer; font-size: 13px; font-weight: 600; }
+.nota-mejoras ul { margin: 10px 0 0; padding-inline-start: 18px; color: var(--texto); font-size: 13px; }
+.nota-mejoras li { padding: 2px 0; }
+.nota-mejoras strong { color: var(--cian); }
+
+.nota-equipo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+}
+
+.nota-tarjeta {
+  min-width: 0;
+  border: 1px solid var(--borde2);
+  border-radius: 15px;
+  background: linear-gradient(155deg, var(--panel2), var(--fondo2) 53%);
+  box-shadow: 0 8px 20px #0003;
+  overflow: hidden;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.nota-tarjeta:has(.nota-comparar) { cursor: pointer; }
+.nota-tarjeta.comparando {
+  border-color: var(--oro);
+  box-shadow: 0 8px 25px #0006, 0 0 15px #e8ba6a26;
+}
+
+.nota-pieza {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-bottom: 1px solid var(--borde);
+  background: linear-gradient(110deg, #e8ba6a12, transparent 64%);
+}
+
+.nota-icono {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--borde2);
+  color: var(--oro2);
+  background: var(--fondo);
+  font-size: 24px;
+}
+
+.nota-icono > * { grid-area: 1 / 1; }
+.nota-icono img { width: 100%; height: 100%; object-fit: cover; background: var(--fondo); }
+.nota-icono img[hidden] { display: none; }
+.nota-hueco { display: block; color: var(--oro2); font: 700 11px Cinzel, serif; letter-spacing: .07em; }
+.nota-pieza h3 { margin: 3px 0; color: var(--texto); font: 700 14px/1.35 Inter, sans-serif; overflow-wrap: anywhere; }
+.nota-pieza small { display: block; color: var(--suave); font-size: 11px; }
+.nota-encanto { padding: 4px 6px; border-radius: 6px; background: #e8ba6a1a; color: var(--oro2); font-size: 12px; font-weight: 700; }
+
+.nota-caras { display: grid; }
+.nota-cara {
+  grid-area: 1 / 1;
+  min-width: 0;
+  padding: 12px 14px;
+  color: var(--texto);
+  transition: opacity .17s ease, transform .2s ease, visibility .17s;
+}
+
+.nota-cara[aria-hidden="true"] { visibility: hidden; opacity: 0; transform: translateY(5px); }
+.nota-objetivo { background: linear-gradient(135deg, #e8ba6a12, transparent 56%), var(--fondo2); }
+.nota-cara h4 { margin: 0 0 5px; font-size: 13px; font-weight: 700; color: var(--cian); }
+.nota-objetivo h4 { color: var(--oro2); }
+.nota-cara p { margin: 5px 0; color: var(--suave); font-size: 12px; }
+.nota-cara .nota-frecuencia { margin: 0 0 6px; }
+.nota-cara ul { display: grid; gap: 0; padding: 0; margin: 0; list-style: none; }
+.nota-cara li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 7px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--borde);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.nota-cara li strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.nota-valor { font-size: 11px; font-weight: 700; white-space: nowrap; }
+.nota-valor small { color: var(--suave); font-size: inherit; }
+.nota-actual li strong { color: var(--cian); }
+.nota-objetivo li { grid-template-columns: 13px minmax(0, 1fr) auto; }
+.nota-medidor {
+  grid-column: 1 / -1;
+  height: 3px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--borde2);
+}
+.nota-medidor i { display: block; height: 100%; border-radius: inherit; background: var(--cian); }
+.nota-objetivo .nota-medidor { grid-column: 2 / -1; }
+.nota-objetivo .nota-medidor i { background: var(--oro); }
+.nota-objetivo .coincide .nota-medidor i { background: var(--verde); }
+.nota-objetivo .pendiente .nota-medidor i { opacity: .6; }
+.nota-objetivo .coincide .nota-marca { color: var(--verde); }
+.nota-objetivo .pendiente .nota-marca { color: var(--oro2); }
+.nota-cara .nota-prioridad {
+  margin: 7px 0 0;
+  padding: 6px 8px;
+  border-inline-start: 2px solid var(--oro);
+  border-radius: 4px;
+  background: #e8ba6a0d;
+  line-height: 1.55;
+}
+.nota-prioridad strong { color: var(--oro2); }
+.nota-prioridad strong::after { content: " ·"; }
+
+.nota-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.nota-comparar {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 0;
+  border-top: 1px solid var(--borde);
+  background: var(--panel);
+  color: var(--oro2);
+  font: 600 12px Inter, sans-serif;
+  text-align: start;
+  cursor: pointer;
+}
+.nota-comparar:focus-visible { outline: 2px solid var(--cian); outline-offset: -3px; }
+.nota-cuenta { color: var(--cian); font-weight: 600; }
+
+@media (max-width: 880px) {
+  .nota-equipo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 540px) {
+  .nota-equipo { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nota-tarjeta, .nota-cara { transition: none; }
+  .nota-cara[aria-hidden="true"] { transform: none; }
+}

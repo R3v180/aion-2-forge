@@ -239,10 +239,43 @@ function paginaEspia() {
 
     cargarServidores(regionActiva, "");
 
+    var hayBusqueda = false;
+
+    function mostrarTop() {
+      var caja = $("#espia-res"), estado = $("#espia-estado");
+      if (!caja || hayBusqueda) return;
+      var region = regionActiva;
+      function pintar(lista) {
+        if (hayBusqueda || region !== regionActiva) return;
+        var cartas = (lista || []).slice(0, 10).map(function (p, i) {
+          return pintarCardTop(Object.assign({}, p, { region: p.region || region }), i + 1);
+        }).join("");
+        if (!cartas) {
+          caja.classList.remove("espia-muestra");
+          caja.innerHTML = "";
+          return;
+        }
+        estado.textContent = "";
+        caja.classList.add("espia-muestra");
+        caja.innerHTML = "<h2>" + esc(t("tops.sec_top_general")) + " · " + esc(t("region." + region)) +
+          '</h2><div class="tops-res">' + cartas + "</div>";
+      }
+      if (regional) pintar(regional.lista || []);
+      else {
+        estado.textContent = t("tops.cargando");
+        api("GET", "/api/tops?region=" + encodeURIComponent(region) + "&ambito=all&orden=poder&limit=10")
+          .then(function (data) {
+            var general = data && data.general;
+            pintar(general && general.length ? general : ((data && data.lista) || []));
+          }).catch(function () { if (!hayBusqueda) estado.textContent = ""; });
+      }
+    }
+
     $("#espia-region").addEventListener("change", function () {
       regionActiva = this.value || "eu";
       if (!regional) guardarRegionEspia(regionActiva);
       cargarServidores(regionActiva, "");
+      if (!hayBusqueda) mostrarTop();
     });
 
     function ejecutarBusqueda(page) {
@@ -262,7 +295,9 @@ function paginaEspia() {
       params.set("page", String(page));
       params.set("size", "20");
       ultima = { params: params, page: page };
+      hayBusqueda = true;
       estado.textContent = t("espia.buscando_poder");
+      caja.classList.remove("espia-muestra");
       caja.innerHTML = "";
       refrescarPaginacionEspia({ pages: 0 }, ejecutarBusqueda);
       var busqueda = api("GET", "/api/juego/buscar?" + params.toString());
@@ -294,7 +329,7 @@ function paginaEspia() {
     if (pre) {
       $("#espia-q").value = pre;
       ejecutarBusqueda(1);
-    }
+    } else mostrarTop();
   });
 }
 
