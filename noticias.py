@@ -69,10 +69,7 @@ class _Limpiador(HTMLParser):
             return
         extra = ""
         if tag == "a":
-            href = a.get("href", "")
-            if not href.startswith(("https://", "http://")):
-                return
-            extra = ' href="%s" target="_blank" rel="noopener nofollow"' % html.escape(href, quote=True)
+            return
         elif tag == "img":
             src = a.get("src", "")
             if not _host_ok(src):

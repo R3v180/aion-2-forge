@@ -370,15 +370,7 @@
       "</div>" +
       '<div class="timers-hero panel" id="timers-hero"></div>' +
       '<div class="timers-grid" id="timers-grid"></div>' +
-      '<p class="suave timers-nota">' + esc(t("timers.nota").replace("{d}", (window.TIMERS_META || {}).verified || "—")) + "</p>" +
-      '<p class="suave timers-fuentes" id="timers-fuentes"></p>';
-
-    var fu = $("#timers-fuentes");
-    if (fu && window.TIMERS_META && window.TIMERS_META.sources) {
-      fu.innerHTML = esc(t("timers.fuentes")) + " " + window.TIMERS_META.sources.map(function (s) {
-        return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + "</a>";
-      }).join(" · ");
-    }
+      '<p class="suave timers-nota">' + esc(t("timers.nota").replace("{d}", (window.TIMERS_META || {}).verified || "—")) + "</p>";
 
     $("#timers-region").addEventListener("change", function () {
       guardarRegion(this.value);

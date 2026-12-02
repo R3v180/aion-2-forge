@@ -129,8 +129,9 @@
       img + "<span>" + esc(g.nom) + "</span></span>";
   }
   function chipLugar(d, etiqueta) {
-    return '<a class="campo-lugar" href="' + esc(d.href) + '" title="' + esc(t("campo.ver")) + '"><b>' +
-      esc(etiqueta || d.zona) + "</b><small>" + esc(etiqueta ? d.zona + " · " + d.detalle : d.detalle) + "</small></a>";
+    var sitio = etiqueta ? etiqueta + " · " + d.zona : d.zona;
+    return '<a class="campo-lugar" href="' + esc(d.href) + '"><b>' + esc(t("campo.ver")) +
+      "</b><small>" + esc(sitio + (d.detalle ? " · " + d.detalle : "")) + "</small></a>";
   }
   function chipOficio(pack) {
     var rec = pack.rec;
@@ -193,8 +194,7 @@
         esc(t("campo.ver")) + "</a> <small>" + esc(d.meta) + "</small></li>";
     }).join("");
     return '<div class="campo-variante"><b>' + esc(nom) + "</b>" +
-      '<p class="campo-receta">' + esc(etiqueta) +
-      ' · <a href="' + esc(rec.u) + '" target="_blank" rel="noopener">aion2data</a></p>' +
+      '<p class="campo-receta">' + esc(etiqueta) + "</p>" +
       '<ul class="campo-mats">' + mats + "</ul></div>";
   }
   function tarjeta(enc, conTab) {
@@ -234,9 +234,7 @@
       '<div class="campo-datos"><span class="campo-entrega">' + esc(re(t("campo.entrega"), { n: numFmt(enc.c) })) +
       chip + '</span><span class="campo-premio"><b>' + esc(numFmt(enc.ap)) + "</b><small>" +
       esc(nombreId(catalogo.ap)) + "</small></span>" + piedra + lugares.join("") + oficios.join("") + "</div>" +
-      extra +
-      '<a class="campo-ficha" href="' + esc(enc.u) + '" target="_blank" rel="noopener">' +
-      esc(t("campo.ficha")) + "</a></article>";
+      extra + "</article>";
   }
   function listaVisible(qn) {
     var rows = catalogo.encargos.filter(function (enc) {
@@ -445,10 +443,7 @@
   function fuente() {
     var caja = $("#campo-fuente");
     if (!caja || !catalogo) return;
-    caja.innerHTML = esc(re(t("campo.fuente"), { ver: catalogo.cliente || "", fecha: catalogo.leido || "" })) +
-      ' <a href="' + esc(catalogo.fuente) + '" target="_blank" rel="noopener">aion2data</a>' +
-      ' · <a href="' + esc(catalogo.recetas) + '" target="_blank" rel="noopener">aion2data</a>' +
-      ' · <a href="https://aion2.gaming.tools/" target="_blank" rel="noopener">gaming.tools</a>';
+    caja.innerHTML = esc(re(t("campo.fuente"), { ver: catalogo.cliente || "", fecha: catalogo.leido || "" }));
   }
 
   cabecera("campo");

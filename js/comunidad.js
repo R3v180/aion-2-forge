@@ -137,7 +137,7 @@ function enLinea(s) {
       var id = u.match(/build\.html\?id=(\d+)/)[1];
       return '<a href="build.html?id=' + id + '" data-build="' + id + '">' + u + "</a>";
     }
-    return '<a href="' + u + '" target="_blank" rel="noopener nofollow">' + u + "</a>";
+    return u;
   });
   s = s.replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>").replace(/(^|[\s(])\*([^*\s][^*\n]*)\*/g, "$1<i>$2</i>");
   return s.replace(/(^|\s)@([A-Za-z0-9_.-]{3,24})/g, function (_, a, n) {

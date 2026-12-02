@@ -93,11 +93,9 @@
         esc(nombreSlot(slot)) + "</span><h3>" + esc(textos[2]) + "</h3></div></header>" +
         '<div class="nota-caras"><section class="nota-cara"><ul>' + lineas + "</ul></section></div></article>";
     }).join("");
-    var fuente = tabla.fuente && /^https:\/\//.test(tabla.fuente)
-      ? ' <a href="' + esc(tabla.fuente) + '">kisk</a>' : "";
     var frase = t("nota.fuente").split(/[.。]\s*/)[0];
     out('<div class="nota-clases">' + clases + '</div><p class="nota-muestra">' + esc(muestra) +
-      '</p><div class="nota-equipo">' + cards + '</div><p class="nota-fuente suave">' + esc(frase) + "." + fuente + "</p>");
+      '</p><div class="nota-equipo">' + cards + '</div><p class="nota-fuente suave">' + esc(frase) + ".</p>");
     enlaceOtro(false);
     $("#nota-out").querySelectorAll(".nota-clase").forEach(function (boton) {
       boton.addEventListener("click", function () { pintarReferencia(boton.getAttribute("data-clase")); });

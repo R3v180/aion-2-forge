@@ -30,13 +30,6 @@
     if (!path || path.indexOf("/game/") !== 0 || path.indexOf("..") >= 0) return "";
     return "https://aion2data.com" + path;
   }
-  function fuenteOk(url) {
-    return typeof url === "string" && url.indexOf("https://aion2data.com/") === 0;
-  }
-  function enlaceFuente(url, texto) {
-    if (!fuenteOk(url)) return esc(texto || "");
-    return '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(texto || url) + "</a>";
-  }
   function letraDe(nombre) {
     var ch = String(nombre || "").trim().charAt(0).toUpperCase();
     return /[0-9A-ZÁÉÍÓÚÜÑ]/.test(ch) ? ch : "·";
@@ -108,7 +101,7 @@
         '<input id="datos-q" type="search" enterkeyhint="search" autocomplete="off" maxlength="80" placeholder="' + esc(ui("datos.ph")) + '" value="' + esc(ESTADO.q) + '">' +
         '<div class="datos-chips" role="tablist">' + chips + "</div>" +
         '<p class="datos-estado" id="datos-estado" role="status"></p>' +
-        '<p class="datos-fuente suave">' + esc(ui("datos.fuente")) + " " + enlaceFuente("https://aion2data.com/about", "aion2data.com") + "</p>" +
+        '<p class="datos-fuente suave">' + esc(ui("datos.fuente")) + "</p>" +
       "</div>" +
       '<div id="datos-cuerpo"></div>' +
       '<div id="datos-bandeja"></div>';
@@ -205,8 +198,7 @@
       '<header class="datos-ficha-cab">' + imgIcono(icon, f.titulo, f.sprite) +
         "<div><h2>" + esc(f.titulo || "") + "</h2>" +
         (f.lead ? '<p class="suave">' + esc(f.lead) + "</p>" : "") +
-        '<p class="datos-fuente">' + enlaceFuente(f.fuente, ui("datos.abierto")) +
-        (f.build ? ' <span class="chip">' + esc(f.build) + "</span>" : "") + "</p></div></header>" +
+        (f.build ? '<p class="datos-fuente"><span class="chip">' + esc(f.build) + "</span></p>" : "") + "</div></header>" +
       '<div class="datos-ficha-acc">' +
         '<button type="button" class="boton chico' + (pin ? " on" : "") + '" data-pin="' + esc(f.href) + '" data-label="' + esc(f.titulo || "") + '" data-sub="" data-icon="' + esc(icon) + '">' + esc(pin ? ui("datos.en_comparar") : ui("datos.comparar")) + "</button>" +
         '<button type="button" class="boton chico oro" data-craft="' + esc(f.titulo_en || f.titulo || "") + '">' + esc(ui("datos.craft")) + "</button>" +
@@ -348,8 +340,7 @@
       '<div class="datos-totales"><div><span>' + esc(ui("datos.resta")) + '</span><b id="datos-falta-total">' + fmt(falta) + "</b></div>" +
         (d.crafts != null ? '<div><span>' + esc(ui("datos.crafts")) + "</span><b>" + fmt(d.crafts) + "</b></div>" : "") +
       "</div>" + feeHtml +
-      '<ul class="datos-mats">' + filas + "</ul>" +
-      (fuenteOk(d.fuente) ? '<p class="datos-fuente">' + enlaceFuente(d.fuente, ui("datos.abierto")) + "</p>" : "");
+      '<ul class="datos-mats">' + filas + "</ul>";
     box._receta = d;
   }
 
@@ -484,8 +475,7 @@
         el.innerHTML =
           '<p class="datos-respuesta">' + esc(d.respuesta || "") + "</p>" +
           '<div class="datos-totales"><div><span>' + esc(ui("datos.kinah")) + "</span><b>" + fmt(d.kinah) + "</b></div>" +
-          '<div><span>' + esc(ui("datos.intentos")) + "</span><b>" + fmt(d.intentos, 1) + "</b></div></div>" +
-          (fuenteOk(d.fuente) ? '<p class="datos-fuente">' + enlaceFuente(d.fuente, ui("datos.abierto")) + "</p>" : "");
+          '<div><span>' + esc(ui("datos.intentos")) + "</span><b>" + fmt(d.intentos, 1) + "</b></div></div>";
       });
       veredicto(fichas, lista, desde, hasta);
     });
@@ -562,8 +552,7 @@
     });
     cuerpo().innerHTML =
       '<p class="suave datos-nota">' + esc(ui("datos.cubos_txt")) + "</p>" +
-      '<p class="suave datos-nota">' + esc(ui("datos.asterisco")) + " " +
-        enlaceFuente(CUBOS.fuente, ui("datos.abierto")) + "</p>" +
+      '<p class="suave datos-nota">' + esc(ui("datos.asterisco")) + "</p>" +
       '<div class="datos-grid cubos">' + modos.map(function (m) {
         var estrella = /\*/.test(m.kinah || "");
         return '<article class="datos-card panel datos-cubo">' +
@@ -575,7 +564,6 @@
             "<li><span>" + esc(ui("datos.dias")) + "</span><b>" + esc(m.dias) + "</b></li>" +
           "</ul>" +
           (m.premio && m.premio !== "—" ? "<p>" + esc(ui("datos.premio")) + ": " + esc(m.premio) + "</p>" : "") +
-          (fuenteOk("https://aion2data.com" + (m.href || "")) && m.href ? '<p class="datos-fuente">' + enlaceFuente("https://aion2data.com" + m.href, ui("datos.abierto")) + "</p>" : "") +
         "</article>";
       }).join("") + "</div>";
     estado(modos.length ? "" : ui("datos.nada"));

@@ -130,9 +130,7 @@ function Barra(op) {
 
   function guiaRapida() {
     return '<details class="panel guia-macro"><summary>' + esc(t("barra.como")) + "</summary><ol>" +
-      [1, 2, 3, 4, 5].map(function (n) { return "<li>" + esc(t("barra.paso" + n)) + "</li>"; }).join("") + "</ol>" +
-      '<p class="suave" style="font-size:12px">' + esc(t("barra.fuentes")) + ' <a href="https://aion2.grimvane.app/companion/wiki/macros-guide/" target="_blank" rel="noopener">Grimvane</a> · ' +
-      '<a href="https://daevaguides.com/en/guides/macros/" target="_blank" rel="noopener">Daeva Guides</a> · <a href="https://corpus.gg/blog/aion-2/macros-guide" target="_blank" rel="noopener">Corpus</a></p></details>';
+      [1, 2, 3, 4, 5].map(function (n) { return "<li>" + esc(t("barra.paso" + n)) + "</li>"; }).join("") + "</ol></details>";
   }
 
   function repintar(soloVista) {
