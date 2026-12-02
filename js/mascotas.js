@@ -44,7 +44,10 @@
     volver: { es: "Todas las mascotas", en: "All pets", fr: "Tous les familiers", de: "Alle Pets", pt: "Todos os mascotes", ru: "Все питомцы", ko: "모든 펫", ja: "すべてのペット" },
     nada: { es: "Ninguna mascota con ese nombre.", en: "No pet by that name.", fr: "Aucun familier sous ce nom.", de: "Kein Pet mit diesem Namen.", pt: "Nenhum mascote com esse nome.", ru: "Нет питомца с таким именем.", ko: "그 이름의 펫이 없습니다.", ja: "その名前のペットはいません。" },
     sin_puntos: { es: "El cliente global no pone puntos de campo para esta mascota.", en: "The global client has no field spots for this pet.", fr: "Le client global ne place pas de points pour ce familier.", de: "Der globale Client hat keine Feldpunkte für dieses Pet.", pt: "O cliente global não marca pontos de campo para este mascote.", ru: "В глобальном клиенте нет полевых точек для этого питомца.", ko: "글로벌 클라이언트에 필드 지점이 없습니다.", ja: "グローバル版にフィールド地点がありません。" },
-    nv: { es: "Nv", en: "Lv", fr: "Nv", de: "Lv", pt: "Nv", ru: "Ур.", ko: "Lv", ja: "Lv" },
+    nv: { es: "Nv.", en: "Lv.", fr: "Nv.", de: "St.", pt: "Nv.", ru: "Ур.", ko: "Lv.", ja: "Lv." },
+    monstruos: { es: "Monstruos", en: "Monsters", fr: "Monstres", de: "Monster", pt: "Monstros", ru: "Монстры", ko: "몬스터", ja: "モンスター" },
+    cofres: { es: "Cofres", en: "Chests", fr: "Coffres", de: "Truhen", pt: "Baús", ru: "Сундуки", ko: "상자", ja: "箱" },
+    misma: { es: "Misma familia", en: "Same family", fr: "Même famille", de: "Gleiche Familie", pt: "Mesma família", ru: "То же семейство", ko: "같은 계열", ja: "同じ系統" },
     Especial: { es: "Especial", en: "Special", fr: "Spéciale", de: "Spezial", pt: "Especial", ru: "Особая", ko: "특수", ja: "特殊" }
   };
 
@@ -52,6 +55,17 @@
     var f = UI[k];
     if (!f) return k;
     return f[IDIOMA] || f.es || f.en || k;
+  }
+  function tx(clave, uiKey) {
+    if (typeof t === "function") {
+      var v = t(clave);
+      if (v && v !== clave) return v;
+    }
+    return ui(uiKey);
+  }
+  function pctCien(pct) {
+    var n = parseFloat(String(pct || "").replace("%", "").replace(",", "."));
+    return n === 100;
   }
   function nom(p) {
     return (p.n && (p.n[IDIOMA] || p.n.es || p.n.en)) || p.id;
@@ -223,11 +237,6 @@
     }
     return bruto || "";
   }
-  function lineaStat(l) {
-    var m = String(l).match(/^(.*?)(\s+\+[0-9].*)$/);
-    if (!m) return "<li><span>" + esc(l) + "</span></li>";
-    return "<li><span>" + esc(m[1]) + "</span><b>" + esc(m[2].trim()) + "</b></li>";
-  }
   function pintarFicha(data, id) {
     var p = null;
     for (var i = 0; i < data.mascotas.length; i++) if (data.mascotas[i].id === id) p = data.mascotas[i];
@@ -237,7 +246,6 @@
       return;
     }
     document.title = nom(p) + " · " + ui("titulo") + " · Aion 2 Forge";
-    var niveles = (data.familias || {})[p.familia] || [];
     var src = icono(p);
     var mapa = hrefMapa(p);
     var og = origen(p);
@@ -255,33 +263,25 @@
       '<p class="mascota-origen ficha"><span class="mascota-tag ' + og.tipo + '">' + esc(og.tag) + '</span><span class="mascota-origen-txt">' + esc(og.texto) + "</span></p>" +
       '<div class="mascota-hero-nums"><div><span>' + esc(ui("invocar")) + "</span><b>" + esc(String(p.almas || "—")) + "</b></div>" +
       "<div><span>" + esc(ui("hasta3")) + "</span><b>" + esc(String(p.almas3 || "—")) + "</b></div></div>" +
-      (niveles.length ? '<p class="suave mascota-nota">' + esc(ui("familia")) + "</p>" : "") +
       (mapa ? '<p class="mascota-hero-acciones"><a class="boton oro" href="' + mapa + '">' + esc(ui("ver_mapa")) + "</a></p>" : "") +
       "</div></header>";
-    if (niveles.length) {
-      var ultimo = niveles[niveles.length - 1].nivel;
-      html += '<div class="mascota-niveles">' + niveles.map(function (nv) {
-        var lineas = nv.lineas[IDIOMA] || nv.lineas.en || [];
-        return '<section class="' + (nv.nivel === ultimo ? "nv-top" : "") + '"><span class="nv-num">' + nv.nivel + "</span><h2>" +
-          esc(ui("nivel")) + " " + nv.nivel + '</h2><ul class="mascota-stats">' + lineas.map(lineaStat).join("") + "</ul></section>";
-      }).join("") + "</div>";
-    }
-    if (p.drops && p.drops.length) {
-      html += '<section class="mascota-bloque"><h2>' + esc(ui("suelta")) + '</h2><ul class="datos-odds">';
-      p.drops.forEach(function (d) {
-        var pct = parseFloat(d.pct) || 0;
-        html += '<li><span class="datos-barra" style="--w:' + Math.max(4, Math.min(100, pct)) + '%"><i></i></span>' +
-          '<span class="datos-odds-nom">' + esc(nomDrop(d)) + " · " + esc(ui("nv")) + " " + esc(d.nivel) + "</span><b>" + esc(d.pct) + "</b></li>";
+    var monstruos = (p.drops || []).filter(function (d) { return d && String(d.nivel || "").trim() && nomDrop(d); });
+    if (monstruos.length) {
+      html += '<section class="mascota-bloque"><h2>' + esc(tx("mascotas.monstruos", "monstruos")) + "</h2><ul>";
+      monstruos.forEach(function (d) {
+        var txt = nomDrop(d) + " · " + tx("mascotas.nv", "nv") + " " + d.nivel;
+        if (pctCien(d.pct)) txt += " · 100%";
+        html += "<li>" + esc(txt) + "</li>";
       });
       html += "</ul></section>";
     }
     if (p.otros && p.otros.length) {
-      var cofres = p.otros.slice().sort(function (a, b) { return (parseFloat(b.pct) || 0) - (parseFloat(a.pct) || 0); });
-      html += '<section class="mascota-bloque"><h2>' + esc(ui("otras")) + '</h2><div class="mascota-cofres">' +
-        cofres.map(function (o) {
-          var nombre = (o.n && (o.n[IDIOMA] || o.n.es || o.n.en)) || "";
-          return '<article class="mascota-cofre"><b>' + esc(o.pct) + "</b><span>" + esc(nombre) + "</span></article>";
-        }).join("") + "</div></section>";
+      var cofres = p.otros.filter(function (o) { return nomOtro(o); });
+      if (cofres.length) {
+        html += '<section class="mascota-bloque"><h2>' + esc(tx("mascotas.cofres", "cofres")) + "</h2><ul>" +
+          cofres.map(function (o) { return "<li>" + esc(nomOtro(o)) + "</li>"; }).join("") +
+          "</ul></section>";
+      }
     }
     html += '<section class="mascota-bloque"><h2>' + esc(ui("donde")) + "</h2>";
     if (!p.zonas || !p.zonas.length) {
@@ -301,6 +301,16 @@
       }).join("") + "</div>";
     }
     html += "</section>";
+    var hermanas = ordenar(data.mascotas.filter(function (o) {
+      return o.id !== p.id && o.familia === p.familia;
+    })).slice(0, 12);
+    if (hermanas.length) {
+      html += '<section class="mascota-bloque"><h2>' + esc(tx("mascotas.misma", "misma")) + "</h2><ul>" +
+        hermanas.map(function (o) {
+          var href = urlConIdioma(IDIOMA, "mascota.html?p=" + encodeURIComponent(o.id));
+          return '<li><a href="' + esc(href) + '">' + esc(nom(o)) + "</a></li>";
+        }).join("") + "</ul></section>";
+    }
     root.innerHTML = html;
     var visor = root.querySelector("model-viewer");
     if (visor) {

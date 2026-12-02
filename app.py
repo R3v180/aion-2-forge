@@ -157,6 +157,15 @@ def origen_cors_ok(origin):
 
 
 @app.before_request
+def canonico_sin_lang_es():
+    """GET/HEAD con lang=es vuelve a la misma ruta sin ese parámetro. 301, sin bucle."""
+    destino = seo.destino_sin_lang_es(request.method, request.path, request.args.items(multi=True))
+    if not destino:
+        return None
+    return redirect(destino, code=301)
+
+
+@app.before_request
 def cors_preflight_visita():
     """Escaparate / preview: permitir ping de visitas sin cookies."""
     if request.method != "OPTIONS" or request.path != "/api/visita":
@@ -2958,8 +2967,13 @@ def _hero_por_idioma(html, lang):
 def _inyectar_faq_home(html, lang):
     """FAQ visible + FAQPage en la home (lo que se indexa)."""
     html = _hero_por_idioma(_rellenar_data_t(html, lang), lang)
-    titulo, desc, keys = seo.meta_faq(lang)
-    # Mantener título de home; solo añadir JSON-LD FAQ + bloque HTML
+    pack = _pack_ui(lang)
+    titulo = pack.get("seo.home.title") or "Aion 2 Forge · Espía Builds, mapa de drops y encargos"
+    desc = pack.get("seo.home.desc") or (
+        "Espía de builds, mapa de drops, encargos del Abismo y líneas de equipo de AION 2. "
+        "Timers, base de datos y tops de la comunidad."
+    )
+    # El FAQ sigue en la home como bloque, pero el title y la description son los de la portada.
     can = seo.url_pagina("", None if lang == "es" else lang)
     items = seo.faq_items()
     # Inyectar schema FAQPage (además del head social)
@@ -2994,9 +3008,8 @@ def _inyectar_faq_home(html, lang):
     # Canonical / hreflang / OG del idioma
     html = seo.inyectar_head(
         html,
-        titulo=None,
+        titulo=titulo,
         descripcion=desc,
-        keywords=keys,
         canonical=can,
         lang=lang,
     )
@@ -3130,13 +3143,14 @@ def site_webmanifest():
 
 @app.get("/sitemap.xml")
 def sitemap_xml():
-    """Sitemap estático (8 idiomas) + tops, builds, noticias y temas del foro."""
+    """Sitemap estático (es+en) más noticias sueltas, sin pasar de 500 URLs."""
     base = (RAIZ / "sitemap.xml").read_text(encoding="utf-8")
     # Quita el cierre para insertar el bloque dinámico
     if "</urlset>" in base:
         base = base.rsplit("</urlset>", 1)[0]
+    cupo = max(0, 500 - base.count("<url>"))
     try:
-        dinamico = seo.entradas_dinamicas(db)
+        dinamico = seo.entradas_dinamicas(db, cupo_noticias=cupo)
     except Exception:  # noqa: BLE001
         dinamico = "  <!-- dinamico no disponible -->"
     candidatos = [
@@ -3151,8 +3165,18 @@ def sitemap_xml():
 
 
 def _lang_req():
+    """Idioma de la URL. Sin parámetro, español. No mira Accept-Language."""
     l = (request.args.get("lang") or "").lower()
     return l if l in ("es", "en", "fr", "de", "pt", "ru", "ko", "ja") else "es"
+
+
+def _href(path, lang, **params):
+    """Enlace interno. El español no lleva lang=es."""
+    pares = [(k, v) for k, v in params.items() if v is not None and v != ""]
+    if lang and lang != "es":
+        pares.append(("lang", lang))
+    qs = urllib.parse.urlencode(pares)
+    return path + (f"?{qs}" if qs else "")
 
 
 def _ranking_regional_html(region, espia=False):
@@ -3200,8 +3224,8 @@ def mascotas_html_seo():
     for familia, fichas in familias.items():
         enlaces = []
         for nombre, pid in sorted(fichas, key=lambda ficha: ficha[0].casefold()):
-            query = urllib.parse.urlencode({"p": pid, "lang": lang})
-            enlaces.append(f'<li><a href="mascota.html?{html_lib.escape(query)}">{html_lib.escape(nombre)}</a></li>')
+            href = _href("mascota.html", lang, p=pid)
+            enlaces.append(f'<li><a href="{html_lib.escape(href)}">{html_lib.escape(nombre)}</a></li>')
         etiqueta = html_lib.escape(seo.familia_mascota(familia, lang))
         secciones.append(f'<details><summary>{etiqueta} ({len(fichas)})</summary><ul>{"".join(enlaces)}</ul></details>')
     html = _leer_html("mascotas.html").replace(
@@ -3224,49 +3248,90 @@ def mascota_html_seo():
     lang = _lang_req()
     pid = request.args.get("p", "")
     if not pid:
-        return redirect(f"/mascotas.html?lang={lang}")
+        return redirect("/" + _href("mascotas.html", lang))
     ficha = _mascotas_por_id().get(pid)
     if ficha is None:
         abort(404)
     pack = _pack_ui(lang)
     titulo, descripcion = seo.meta_mascota(ficha, lang)
     nombre = seo.nombre_mascota(ficha, lang)
+
+    def _nombre_fuente(entrada):
+        nombres = entrada.get("n") or {}
+        return nombres.get(lang) or nombres.get("es") or nombres.get("en") or ""
+
+    def _pct_cien(pct):
+        texto = str(pct or "").strip().replace(",", ".")
+        if texto.endswith("%"):
+            texto = texto[:-1].strip()
+        try:
+            return float(texto) == 100
+        except ValueError:
+            return False
+
     valores = []
     for clave, etiqueta in (("almas", "mascotas.almas.invocar"), ("almas3", "mascotas.almas.nivel3")):
         if ficha[clave]:
             valores.append(f"<dt>{html_lib.escape(pack[etiqueta])}</dt><dd>{ficha[clave]}</dd>")
     conteo = f'<dl>{"".join(valores)}</dl>' if valores else ""
+    monstruos = []
+    for entrada in ficha["drops"]:
+        nivel = str(entrada.get("nivel") or "").strip()
+        nombre_fuente = _nombre_fuente(entrada)
+        if not nivel or not nombre_fuente:
+            continue
+        texto = f"{nombre_fuente} · {pack['mascotas.nv']} {nivel}"
+        if _pct_cien(entrada.get("pct")):
+            texto += " · 100%"
+        monstruos.append(f"<li>{html_lib.escape(texto)}</li>")
+    bloque_monstruos = ""
+    if monstruos:
+        bloque_monstruos = (
+            f'<h2>{html_lib.escape(pack["mascotas.monstruos"])}</h2><ul>{"".join(monstruos)}</ul>'
+        )
+    cofres = []
+    for entrada in ficha["otros"]:
+        nombre_fuente = _nombre_fuente(entrada)
+        if nombre_fuente:
+            cofres.append(f"<li>{html_lib.escape(nombre_fuente)}</li>")
+    bloque_cofres = ""
+    if cofres:
+        bloque_cofres = f'<h2>{html_lib.escape(pack["mascotas.cofres"])}</h2><ul>{"".join(cofres)}</ul>'
     enlaces = []
     for zona in sorted(ficha["zonas"], key=lambda zona: zona["puntos"], reverse=True):
-        query = urllib.parse.urlencode({
-            "z": zona["z"], "c": "mascotas", "q": ficha["n"].get("en") or nombre, "lang": lang,
-        })
+        href = _href("mapa.html", lang, z=zona["z"], c="mascotas", q=ficha["n"].get("en") or nombre)
         etiqueta = html_lib.escape(seo.zona_mascota(zona, lang))
         puntos = zona["puntos"]
-        enlaces.append(f'<li><a href="mapa.html?{html_lib.escape(query)}">{etiqueta}</a> ({puntos})</li>')
+        enlaces.append(f'<li><a href="{html_lib.escape(href)}">{etiqueta}</a> ({puntos})</li>')
     mapa = ""
     if enlaces:
         mapa = (
             f'<h2>{html_lib.escape(pack["mascotas.mapa.puntos"])}</h2>'
             f'<ul>{"".join(enlaces)}</ul>'
         )
-    fuentes = []
-    for entrada in ficha["drops"] + ficha["otros"]:
-        nombres = entrada["n"]
-        nombre_fuente = nombres.get(lang) or nombres.get("en")
-        if nombre_fuente and nombre_fuente not in fuentes:
-            fuentes.append(nombre_fuente)
-    obtencion = ""
-    if fuentes:
-        items = "".join(f"<li>{html_lib.escape(nombre_fuente)}</li>" for nombre_fuente in fuentes)
-        obtencion = f'<h2>{html_lib.escape(pack["mascotas.almas.origen"])}</h2><ul>{items}</ul>'
+    hermanas = [
+        otra for otra in _mascotas_por_id().values()
+        if otra["familia"] == ficha["familia"] and otra["id"] != pid
+    ]
+    hermanas.sort(key=lambda otra: seo.nombre_mascota(otra, lang).casefold())
+    familia_html = ""
+    if hermanas:
+        items = []
+        for otra in hermanas[:12]:
+            href = _href("mascota.html", lang, p=otra["id"])
+            items.append(
+                f'<li><a href="{html_lib.escape(href)}">{html_lib.escape(seo.nombre_mascota(otra, lang))}</a></li>'
+            )
+        familia_html = (
+            f'<h2>{html_lib.escape(pack["mascotas.misma"])}</h2><ul>{"".join(items)}</ul>'
+        )
     html = _leer_html("mascota.html").replace(
         '<p class="suave">…</p>',
         (
             '<section data-mascotas-ssr>'
-            f'<p><a href="mascotas.html?lang={lang}">{html_lib.escape(pack["nav.mascotas"])}</a></p>'
+            f'<p><a href="{html_lib.escape(_href("mascotas.html", lang))}">{html_lib.escape(pack["nav.mascotas"])}</a></p>'
             f'<h1>{html_lib.escape(nombre)}</h1><p class="suave">{html_lib.escape(descripcion)}</p>'
-            f'{conteo}{mapa}{obtencion}</section>'
+            f'{conteo}{bloque_monstruos}{bloque_cofres}{mapa}{familia_html}</section>'
         ),
         1,
     )
@@ -3364,9 +3429,9 @@ def build_html_seo():
                 datos_dl.append(f"<dt>{html_lib.escape(eti)}</dt><dd>{html_lib.escape(str(val))}</dd>")
         clase_slug = fila.get("clase") or ""
         enlaces_rel = (
-            f'<p><a href="espia.html?lang={lang}">Espía Builds</a> · '
-            f'<a href="tops.html?lang={lang}">Tops</a>'
-            + (f' · <a href="clase.html?c={html_lib.escape(clase_slug)}&lang={lang}">{html_lib.escape(seo.clase_nom(clase_slug, lang))}</a>' if clase_slug in seo.CLASE_ES else "")
+            f'<p><a href="{_href("espia.html", lang)}">Espía Builds</a> · '
+            f'<a href="{_href("tops.html", lang)}">Tops</a>'
+            + (f' · <a href="{html_lib.escape(_href("clase.html", lang, c=clase_slug))}">{html_lib.escape(seo.clase_nom(clase_slug, lang))}</a>' if clase_slug in seo.CLASE_ES else "")
             + "</p>"
         )
         extra_ssr = (f"<dl>{''.join(datos_dl)}</dl>" if datos_dl else "") + enlaces_rel
@@ -3450,7 +3515,8 @@ def noticia_html_seo():
     fila = db.uno("SELECT * FROM noticias WHERE id = %s", (nid,))
     if not fila:
         abort(404)
-    lang_n = fila["idioma"] if fila.get("idioma") in ("es", "en") else "es"
+    idioma_n = (fila.get("idioma") or "es").lower()
+    lang_n = idioma_n if idioma_n in seo.LANGS_UI else "es"
     titulo, desc, keys = seo.meta_noticia(fila, lang_n)
     desc = html_lib.unescape(re.sub(r"<[^>]+>", " ", desc))
     can = seo.url_pagina("noticia.html", lang_n, id=nid)
@@ -3587,7 +3653,7 @@ def _ssr_pagina_publica(pagina, html, lang):
         )
     if pagina == "herramientas":
         items = "".join(
-            f'<li><a href="herramienta.html?t={tid}&lang={lang}"><b>{html_lib.escape(pack.get(f"ht.{tid}.titulo", tid))}</b></a> — '
+            f'<li><a href="{html_lib.escape(_href("herramienta.html", lang, t=tid))}"><b>{html_lib.escape(pack.get(f"ht.{tid}.titulo", tid))}</b></a> — '
             f'{html_lib.escape(pack.get(f"ht.{tid}.card", ""))}</li>'
             for tid in HERRAMIENTAS_IDS
         )
@@ -3603,13 +3669,13 @@ def _ssr_pagina_publica(pagina, html, lang):
     if pagina == "herramienta":
         tid = (request.args.get("t") or "").strip().lower()
         if not tid:
-            return redirect(f"/herramientas.html?lang={lang}")
+            return redirect("/" + _href("herramientas.html", lang))
         if tid not in HERRAMIENTAS_IDS:
             abort(404)
         titulo_ht = pack.get(f"ht.{tid}.titulo", tid)
         sub_ht = pack.get(f"ht.{tid}.sub", "")
         desc_ht = pack.get(f"ht.{tid}.desc") or sub_ht
-        extra = f'<p><a href="herramientas.html?lang={lang}">{html_lib.escape(pack.get("ht.volver", ""))}</a></p>'
+        extra = f'<p><a href="{html_lib.escape(_href("herramientas.html", lang))}">{html_lib.escape(pack.get("ht.volver", ""))}</a></p>'
         html = _intro_html(html, titulo_ht, sub_ht or desc_ht, lang, extra)
         return seo.inyectar_head(
             html,
@@ -3622,7 +3688,7 @@ def _ssr_pagina_publica(pagina, html, lang):
     if pagina == "clases":
         html = _rellenar_data_t(html, lang)
         tarjetas = "".join(
-            f'<a class="tarjeta-clase grande" href="clase.html?c={cid}&lang={lang}"><b>{html_lib.escape(seo.clase_nom(cid, lang))}</b></a>'
+            f'<a class="tarjeta-clase grande" href="{html_lib.escape(_href("clase.html", lang, c=cid))}"><b>{html_lib.escape(seo.clase_nom(cid, lang))}</b></a>'
             for cid in sorted(seo.CLASE_ES)
         )
         html = re.sub(
@@ -3642,7 +3708,7 @@ def _ssr_pagina_publica(pagina, html, lang):
     if pagina == "clase":
         cid = (request.args.get("c") or "").strip().lower()
         if not cid:
-            return redirect(f"/clases.html?lang={lang}")
+            return redirect("/" + _href("clases.html", lang))
         if cid not in seo.CLASE_ES:
             abort(404)
         cat = _catalogo_clase(cid) or {}
@@ -3654,8 +3720,8 @@ def _ssr_pagina_publica(pagina, html, lang):
         )
         cnom = seo.clase_nom(cid, lang)
         enlaces = (
-            f'<p><a href="referencia.html?c={cid}&lang=es">{html_lib.escape(pack.get("clase.guia_ref", "Guía de referencia"))}</a> · '
-            f'<a href="builds.html?clase={cid}&lang={lang}">{html_lib.escape(pack.get("clase.builds", "Builds"))}</a></p>'
+            f'<p><a href="{html_lib.escape(_href("referencia.html", "es", c=cid))}">{html_lib.escape(pack.get("clase.guia_ref", "Guía de referencia"))}</a> · '
+            f'<a href="{html_lib.escape(_href("builds.html", lang, clase=cid))}">{html_lib.escape(pack.get("clase.builds", "Builds"))}</a></p>'
         )
         html = _intro_html(html, cnom, pack.get("clases.sub", ""), lang, f"{enlaces}<ul>{items}</ul>")
         return seo.inyectar_head(
@@ -3668,7 +3734,7 @@ def _ssr_pagina_publica(pagina, html, lang):
     if pagina == "referencia":
         cid = (request.args.get("c") or "").strip().lower()
         if not cid:
-            return redirect("/clases.html?lang=es")
+            return redirect("/clases.html")
         ref = _build_referencia(cid)
         if not ref:
             abort(404)
@@ -3695,7 +3761,7 @@ def _ssr_pagina_publica(pagina, html, lang):
             filas = []
         if filas:
             enlaces = "".join(
-                f'<a class="tarjeta" href="build.html?id={int(f["id"])}&lang={lang}"><b>{html_lib.escape(f["nombre"])}</b>'
+                f'<a class="tarjeta" href="{html_lib.escape(_href("build.html", lang, id=int(f["id"])))}"><b>{html_lib.escape(f["nombre"])}</b>'
                 f'<small>{html_lib.escape(seo.clase_nom(f["clase"], lang))}</small></a>'
                 for f in filas
             )
@@ -3715,7 +3781,7 @@ def _ssr_pagina_publica(pagina, html, lang):
         )
     if pagina == "guias":
         items = "".join(
-            f'<li><a href="guia.html?g={html_lib.escape(g["slug"])}&lang=es"><b>{html_lib.escape(g["titulo"].replace("**", ""))}</b></a> — '
+            f'<li><a href="{html_lib.escape(_href("guia.html", "es", g=g["slug"]))}"><b>{html_lib.escape(g["titulo"].replace("**", ""))}</b></a> — '
             f'{html_lib.escape(g["resumen"].replace("**", ""))}</li>'
             for g in _guias_por_slug().values()
         )
@@ -3751,7 +3817,7 @@ def _ssr_pagina_publica(pagina, html, lang):
         except Exception:  # noqa: BLE001
             temas = []
         items = "".join(
-            f'<li><a href="tema.html?id={int(t["id"])}&lang=es">{html_lib.escape(t["titulo"])}</a></li>'
+            f'<li><a href="{html_lib.escape(_href("tema.html", "es", id=int(t["id"])))}">{html_lib.escape(t["titulo"])}</a></li>'
             for t in temas
         )
         sub = pack.get("nav.hint.foro", "")
@@ -3817,8 +3883,8 @@ def _ssr_pagina_publica(pagina, html, lang):
         sub = pack.get("nav.hint.chat", "")
         extra = (
             f'<p>{html_lib.escape(pack.get("nav.comunidad", "Comunidad"))} · '
-            f'<a href="foro.html?lang={lang}">{html_lib.escape(pack.get("nav.foro", "Foro"))}</a> · '
-            f'<a href="builds.html?lang={lang}">{html_lib.escape(pack.get("nav.builds", "Builds"))}</a></p>'
+            f'<a href="{html_lib.escape(_href("foro.html", lang))}">{html_lib.escape(pack.get("nav.foro", "Foro"))}</a> · '
+            f'<a href="{html_lib.escape(_href("builds.html", lang))}">{html_lib.escape(pack.get("nav.builds", "Builds"))}</a></p>'
         )
         html = _intro_html(html, pack.get("nav.chat", "Chat"), sub or "Chat de la comunidad Aion 2 Forge", lang, extra)
         return seo.inyectar_head(
@@ -3840,7 +3906,7 @@ def pagina(pagina):
     if pagina in ("espia", "tops") and region in tops_regionales.RUTAS:
         if pagina == "espia":
             return _ranking_regional_html(region, espia=True)
-        return redirect(f"/{tops_regionales.RUTAS[region]}?lang={lang}")
+        return redirect("/" + _href(tops_regionales.RUTAS[region], lang))
     # Las rutas específicas con SSR se resuelven antes que esta.
     html = _leer_html(f"{pagina}.html")
     res = _ssr_pagina_publica(pagina, html, lang)

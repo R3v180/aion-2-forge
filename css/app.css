@@ -306,7 +306,8 @@ label { display: block; font-size: 13px; color: var(--suave); margin: 12px 0 5px
 .heroe-slide.modo-banner .heroe-copy.solo-cta {
   max-width: none; width: 100%;
   padding: 0 clamp(18px, 4vw, 40px) 58px;
-  display: flex; justify-content: center;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  justify-content: flex-end;
 }
 .heroe-slide.modo-banner .heroe-copy.solo-cta .botones {
   display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;

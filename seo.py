@@ -2,7 +2,7 @@
 import html as html_lib
 import json
 import re
-from datetime import timezone
+from datetime import date, datetime, timezone
 from urllib.parse import quote, urlencode
 
 BASE = "https://aion-2-forge.onrender.com"
@@ -124,11 +124,42 @@ def _xml(u):
 
 
 def url_pagina(path, lang=None, **params):
-    q = dict(params)
-    if lang:
+    """URL canónica. El español no lleva lang=; la home vacía es la raíz."""
+    q = {k: v for k, v in params.items() if v is not None and v != ""}
+    if lang and str(lang).lower() != "es":
         q["lang"] = lang
+    rel = (path or "").strip("/")
+    if rel in ("", "index.html"):
+        base = f"{BASE}/"
+    else:
+        base = f"{BASE}/{rel}"
     qs = urlencode(q, doseq=True, quote_via=quote)
-    return f"{BASE}/{path}" + (f"?{qs}" if qs else "")
+    return base + (f"?{qs}" if qs else "")
+
+
+def destino_sin_lang_es(method, path, items):
+    """Ruta de un 301 si GET/HEAD trae lang=es. None si no hay que redirigir.
+
+    No toca /api/. ``/`` y ``/index.html`` con lang=es acaban en ``/``.
+    """
+    if method not in ("GET", "HEAD"):
+        return None
+    path = path or "/"
+    if path == "/api" or path.startswith("/api/"):
+        return None
+    resto = []
+    hay = False
+    for k, v in items:
+        if k == "lang" and str(v).lower() == "es":
+            hay = True
+            continue
+        resto.append((k, v))
+    if not hay:
+        return None
+    if path in ("/index.html", "/index.htm"):
+        path = "/"
+    qs = urlencode(resto, doseq=True)
+    return path + (f"?{qs}" if qs else "")
 
 
 def poder_txt(n):
@@ -246,24 +277,22 @@ def inyectar_head(html, *, titulo, descripcion, keywords=None, canonical=None, j
                 from urllib.parse import urlsplit, parse_qsl, urlencode, urlunsplit
                 html = re.sub(r'[ \t]*<link\s+rel="alternate"\s+hreflang="[^"]+"\s+href="[^"]*"\s*/?>\r?\n?', "", html, flags=re.I)
                 parts = urlsplit(canonical)
-                q = dict(parse_qsl(parts.query, keep_blank_values=True))
-                es_raiz = parts.path in ("", "/") and not any(k != "lang" for k in q)
+                q = {k: v for k, v in parse_qsl(parts.query, keep_blank_values=True) if k != "lang"}
+                path = parts.path or "/"
+                if path == "/index.html":
+                    path = "/"
                 alts = []
                 for l in langs:
-                    if es_raiz and l == "es":
-                        href = urlunsplit((parts.scheme, parts.netloc, "/", "", ""))
-                    else:
-                        q2 = dict(q)
+                    q2 = dict(q)
+                    if l != "es":
                         q2["lang"] = l
-                        href = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(q2), ""))
+                    href = urlunsplit((parts.scheme, parts.netloc, path, urlencode(q2), ""))
                     alts.append(f'<link rel="alternate" hreflang="{l}" href="{_esc(href)}">')
                 def_lang = "es" if "es" in langs else langs[0]
-                if es_raiz and def_lang == "es":
-                    href_def = urlunsplit((parts.scheme, parts.netloc, "/", "", ""))
-                else:
-                    q3 = dict(q)
+                q3 = dict(q)
+                if def_lang != "es":
                     q3["lang"] = def_lang
-                    href_def = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(q3), ""))
+                href_def = urlunsplit((parts.scheme, parts.netloc, path, urlencode(q3), ""))
                 alts.append(f'<link rel="alternate" hreflang="x-default" href="{_esc(href_def)}">')
                 html = html.replace("</head>", "\n".join(alts) + "\n</head>", 1)
             except Exception:  # noqa: BLE001
@@ -472,13 +501,26 @@ def json_ld_noticia(fila, canonical, lang="es"):
     }
 
 
+def _fecha_lastmod(lastmod):
+    """Fecha real para lastmod. Sin fecha, no hay etiqueta."""
+    if isinstance(lastmod, datetime):
+        if lastmod.tzinfo is None:
+            lastmod = lastmod.replace(tzinfo=timezone.utc)
+        return lastmod.astimezone(timezone.utc).date().isoformat()
+    if isinstance(lastmod, date):
+        return lastmod.isoformat()
+    if isinstance(lastmod, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", lastmod.strip()[:10]):
+        return lastmod.strip()[:10]
+    return None
+
+
 def _url_entry(loc, freq="weekly", pri="0.6", alternates=None, *, lastmod=None):
     lines = [
         "  <url>",
         f"    <loc>{_xml(loc)}</loc>",
     ]
-    if lastmod:
-        fecha = lastmod.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    fecha = _fecha_lastmod(lastmod)
+    if fecha:
         lines.append(f"    <lastmod>{fecha}</lastmod>")
     lines.append(f"    <changefreq>{freq}</changefreq><priority>{pri}</priority>")
     for lang, href in (alternates or []):
@@ -512,10 +554,9 @@ def entradas_ranking_regional(ruta, **params):
     return _pair_entries({"_path": ruta, **params}, "weekly", "0.8")
 
 
-def entradas_dinamicas(db):
-    """Tops, builds, noticias y temas públicos del foro → URLs indexables."""
-    bloques = ["  <!-- Dinámico: tops / builds / noticias / foro -->"]
-    vistos = set()
+def entradas_dinamicas(db, cupo_noticias=0):
+    """Noticias sueltas, en su idioma real. El cupo evita pasar de 500 URLs en el sitemap."""
+    bloques = ["  <!-- Dinámico: noticias -->"]
 
     def _seguro(nombre, fn):
         try:
@@ -523,89 +564,21 @@ def entradas_dinamicas(db):
         except Exception as e:  # noqa: BLE001
             bloques.append(f"  <!-- {nombre}: {type(e).__name__} -->")
 
-    def _tops():
-        tops = db.todos(
-            """SELECT DISTINCT ON (character_id, server_id)
-                  character_id, server_id, nombre, clase, poder
-               FROM top_log
-               WHERE character_id IS NOT NULL AND character_id <> ''
-                 AND btrim(nombre) <> ''
-               ORDER BY character_id, server_id, semana DESC
-               LIMIT 400"""
-        ) or []
-        for f in tops:
-            clave = (str(f["character_id"]), int(f["server_id"]))
-            vistos.add(clave)
-            bloques.append(_pair_entries({
-                "_path": "build.html",
-                "cid": f["character_id"],
-                "server": int(f["server_id"]),
-            }, "weekly", "0.85"))
-
-    def _ranking():
-        ranking = db.todos(
-            """SELECT character_id, server_id, nombre FROM ranking_pj
-               WHERE COALESCE(poder, 0) > 0
-                 AND character_id IS NOT NULL AND character_id <> ''
-                 AND btrim(nombre) <> ''
-               ORDER BY poder DESC NULLS LAST
-               LIMIT 120"""
-        ) or []
-        for f in ranking:
-            clave = (str(f["character_id"]), int(f["server_id"]))
-            if clave in vistos:
-                continue
-            vistos.add(clave)
-            bloques.append(_pair_entries({
-                "_path": "build.html",
-                "cid": f["character_id"],
-                "server": int(f["server_id"]),
-            }, "weekly", "0.7"))
-
-    def _builds():
-        builds = db.todos(
-            """SELECT id, fuente, actualizado FROM builds WHERE publica
-               ORDER BY CASE WHEN fuente LIKE %s THEN 0 ELSE 1 END, actualizado DESC
-               LIMIT 400""",
-            ("top:%",),
-        ) or []
-        for b in builds:
-            fecha = None if (b["fuente"] or "").startswith("top:") else b["actualizado"]
-            bloques.append(_pair_entries(
-                {"_path": "build.html", "id": int(b["id"])}, "weekly", "0.65", lastmod=fecha,
-            ))
-
     def _noticias():
+        cupo = max(0, int(cupo_noticias or 0))
+        if not cupo:
+            return
         noticias = db.todos(
-            """SELECT id, idioma, actualizado FROM noticias
-               ORDER BY publicado DESC NULLS LAST LIMIT 120"""
+            """SELECT id, idioma, publicado FROM noticias
+               ORDER BY publicado DESC NULLS LAST LIMIT %s""",
+            (cupo,),
         ) or []
         for n in noticias:
-            lang = n["idioma"] if n["idioma"] in ("es", "en") else "es"
+            idioma = (n.get("idioma") or "es").lower()
+            lang = idioma if idioma in LANGS_UI else "es"
             nid = str(n["id"])
             loc = url_pagina("noticia.html", lang, id=nid)
-            bloques.append(_url_entry(loc, "weekly", "0.7", [(lang, loc)], lastmod=n["actualizado"]))
+            bloques.append(_url_entry(loc, "weekly", "0.7", [(lang, loc)], lastmod=n.get("publicado")))
 
-    def _foro():
-        temas = db.todos(
-            """SELECT id, actualizado FROM temas
-               WHERE NOT oculto
-               ORDER BY actualizado DESC
-               LIMIT 500"""
-        ) or []
-        for t in temas:
-            loc = url_pagina("tema.html", "es", id=int(t["id"]))
-            bloques.append(_url_entry(
-                loc,
-                "weekly",
-                "0.5",
-                [("es", loc)],
-                lastmod=t["actualizado"],
-            ))
-
-    _seguro("tops", _tops)
-    _seguro("ranking", _ranking)
-    _seguro("builds", _builds)
     _seguro("noticias", _noticias)
-    _seguro("foro", _foro)
     return "\n".join(bloques)

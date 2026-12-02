@@ -220,15 +220,23 @@ def _actualizar(db):
             _log.warning("Refresco de ranking %s: %s", region, error)
 
 
+def _con_lang(path, lang, **params):
+    q = {k: v for k, v in params.items() if v is not None and v != ""}
+    if lang and lang != "es":
+        q["lang"] = lang
+    qs = urlencode(q)
+    return path + (f"?{qs}" if qs else "")
+
+
 def ruta_espia(region, lang):
-    return "espia.html?" + urlencode({"region": region, "lang": lang})
+    return _con_lang("espia.html", lang, region=region)
 
 
 def enlaces_regiones(lang, activa="", espia=False):
     es = lang == "es"
-    opciones = [("global", "Global", ("espia.html" if espia else "tops.html") + "?" + urlencode({"lang": lang}))]
+    opciones = [("global", "Global", _con_lang("espia.html" if espia else "tops.html", lang))]
     for region, nombre in (("kr", "Corea" if es else "Korea"), ("tw", "Taiwán" if es else "Taiwan")):
-        href = ruta_espia(region, lang) if espia else f"{RUTAS[region]}?lang={lang}"
+        href = ruta_espia(region, lang) if espia else _con_lang(RUTAS[region], lang)
         opciones.append((region, nombre, href))
     enlaces = []
     for region, nombre, href in opciones:
@@ -327,7 +335,7 @@ def pagina(region, lang, args, datos, espia=False):
         f"Find ranked characters from {nombre} by name, class or server and inspect their equipped gear."
         if espia else f"AION 2 combat power rankings in {nombre}. Browse the overall leaderboard and the top characters by class or server."
     )
-    url_tops = f"{RUTAS[region]}?lang={lang}"
+    url_tops = _con_lang(RUTAS[region], lang)
     url_espia = ruta_espia(region, lang)
     seccion = ""
     if not espia:

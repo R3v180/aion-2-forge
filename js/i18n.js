@@ -1137,6 +1137,10 @@ var TEXTOS = {
   "mascotas.almas.nivel3": { es: "Almas en total hasta el nivel 3", en: "Total souls to level 3", fr: "Total d’âmes jusqu’au niveau 3", de: "Seelen insgesamt bis Stufe 3", pt: "Total de almas até o nível 3", ru: "Всего душ до 3-го уровня", ko: "3레벨까지 필요한 영혼 합계", ja: "レベル3までに必要な魂の合計" },
   "mascotas.almas.origen": { es: "Dónde conseguir la mascota o sus almas", en: "Where to get the pet or its souls", fr: "Où obtenir le familier ou ses âmes", de: "Fundorte für den Begleiter oder seine Seelen", pt: "Onde conseguir o mascote ou as suas almas", ru: "Где получить питомца или его души", ko: "펫 또는 영혼 획득처", ja: "ペットや魂の入手先" },
   "mascotas.mapa.puntos": { es: "Puntos de aparición en el mapa", en: "Spawn points on the map", fr: "Points d’apparition sur la carte", de: "Spawnpunkte auf der Karte", pt: "Pontos de aparecimento no mapa", ru: "Точки появления на карте", ko: "지도에 표시된 출현 지점", ja: "マップの出現地点" },
+  "mascotas.monstruos": { es: "Monstruos", en: "Monsters", fr: "Monstres", de: "Monster", pt: "Monstros", ru: "Монстры", ko: "몬스터", ja: "モンスター" },
+  "mascotas.cofres": { es: "Cofres", en: "Chests", fr: "Coffres", de: "Truhen", pt: "Baús", ru: "Сундуки", ko: "상자", ja: "箱" },
+  "mascotas.nv": { es: "Nv.", en: "Lv.", fr: "Nv.", de: "St.", pt: "Nv.", ru: "Ур.", ko: "Lv.", ja: "Lv." },
+  "mascotas.misma": { es: "Misma familia", en: "Same family", fr: "Même famille", de: "Gleiche Familie", pt: "Mesma família", ru: "То же семейство", ko: "같은 계열", ja: "同じ系統" },
   "juego.configuracion_publicada": {
     es: "NCSOFT muestra una sola configuración de habilidades. La ficha no indica cuál es ni si está activa en el juego.",
     en: "NCSOFT shows one skill loadout. The profile does not identify it or confirm whether it is active in the game.",
@@ -1938,7 +1942,8 @@ function langDesdeUrl() {
 }
 function urlConIdioma(lang, href) {
   var u = new URL(href || location.href, location.href);
-  u.searchParams.set("lang", lang);
+  if (lang && lang !== "es") u.searchParams.set("lang", lang);
+  else u.searchParams.delete("lang");
   return u.pathname + u.search + u.hash;
 }
 function idiomaGuardado() {
@@ -1958,7 +1963,7 @@ function urlPublica(lang) {
   q.forEach(function (v, k) {
     if (k !== "lang") u.searchParams.append(k, v);
   });
-  if (lang) u.searchParams.set("lang", lang);
+  if (lang && lang !== "es") u.searchParams.set("lang", lang);
   return u.href;
 }
 var IDIOMA = (function () {
@@ -1972,9 +1977,6 @@ var IDIOMA = (function () {
   return "es";
 })();
 document.documentElement.lang = IDIOMA;
-if (!langDesdeUrl() && idiomaGuardado()) {
-  try { history.replaceState(null, "", urlConIdioma(idiomaGuardado())); } catch (e) {}
-}
 (function enlacesHreflang() {
   if (!document.head) return;
   var langUrl = langDesdeUrl();
