@@ -669,6 +669,10 @@ _VERIF_BUSCADORES = (
     ("yandex-verification", "YANDEX_VERIFICATION"),
 )
 _VERIF_RE = re.compile(r"^[A-Za-z0-9._-]{6,200}$")
+# Tokens públicos (salen en el HTML). La env, si existe, manda.
+_VERIF_DEFECTO = {
+    "BING_SITE_VERIFICATION": "73402F86A2FB0D3E3B46D7B128F320DA",
+}
 
 
 def metas_verificacion_buscadores():
@@ -676,7 +680,7 @@ def metas_verificacion_buscadores():
     import os
     tags = []
     for nombre, env in _VERIF_BUSCADORES:
-        valor = (os.environ.get(env) or "").strip()
+        valor = (os.environ.get(env) or _VERIF_DEFECTO.get(env) or "").strip()
         if not valor or not _VERIF_RE.fullmatch(valor):
             continue
         tags.append(f'<meta name="{nombre}" content="{_esc(valor)}">')
