@@ -22,11 +22,13 @@ ENDPOINT = "https://api.indexnow.org/indexnow"
 HOST = "aion-2-forge.onrender.com"
 LOTE = 1000
 _CLAVE_RE = re.compile(r"^[A-Za-z0-9-]{8,128}$")
+# La clave IndexNow es pública (se sirve en /<clave>.txt). La env, si existe, manda.
+CLAVE_DEFECTO = "20bb85473365409c99727d7d49ba2bef"
 
 
 def clave():
     """Clave IndexNow, o cadena vacía si no hay que avisar."""
-    valor = (os.environ.get("INDEXNOW_KEY") or "").strip()
+    valor = (os.environ.get("INDEXNOW_KEY") or CLAVE_DEFECTO).strip()
     if not _CLAVE_RE.fullmatch(valor):
         return ""
     return valor
