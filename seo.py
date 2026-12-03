@@ -672,6 +672,7 @@ _VERIF_RE = re.compile(r"^[A-Za-z0-9._-]{6,200}$")
 # Tokens públicos (salen en el HTML). La env, si existe, manda.
 _VERIF_DEFECTO = {
     "BING_SITE_VERIFICATION": "73402F86A2FB0D3E3B46D7B128F320DA",
+    "YANDEX_VERIFICATION": "742c8018a386c9bb",
 }
 
 
