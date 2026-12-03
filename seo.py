@@ -1,4 +1,4 @@
-"""SEO: metas SSR, JSON-LD y entradas dinámicas del sitemap (tops, builds, noticias, foro)."""
+"""SEO: metas SSR, JSON-LD y entradas dinámicas del sitemap (builds públicas y noticias)."""
 import html as html_lib
 import json
 import re
@@ -11,6 +11,21 @@ OG_IMAGE_W, OG_IMAGE_H = "1200", "630"
 
 
 LANGS_UI = ("es", "en", "fr", "de", "pt", "ru", "ko", "ja")
+
+# El mismo mapa que seoSocial() en js/i18n.js. Inglés en en_GB: la comunidad es de Europa.
+OG_LOCALE = {
+    "es": "es_ES",
+    "en": "en_GB",
+    "fr": "fr_FR",
+    "de": "de_DE",
+    "pt": "pt_BR",
+    "ru": "ru_RU",
+    "ko": "ko_KR",
+    "ja": "ja_JP",
+}
+
+# Tope del sitemap en vivo. El protocolo admite 50000; por debajo queda margen.
+TOPE_SITEMAP = 10000
 
 
 # Solo estos idiomas tienen banner OG / iconos PWA propios.
@@ -224,7 +239,24 @@ def meta_mascota(ficha, lang="es"):
     return titulo, descripcion
 
 
-def inyectar_head(html, *, titulo, descripcion, keywords=None, canonical=None, json_ld=None, lang=None, langs=LANGS_UI):
+def _poner_meta(html, attr, clave, valor):
+    """Crea o sustituye un <meta property|name>. No duplica si ya está."""
+    if not html or valor is None or valor == "":
+        return html
+    nuevo = f'{attr}="{clave}" content="{_esc(valor)}"'
+    pat = rf'{attr}="{re.escape(clave)}"\s+content="[^"]*"'
+    if re.search(pat, html, flags=re.I):
+        return re.sub(pat, nuevo, html, count=1, flags=re.I)
+    return html.replace("</head>", f"<meta {nuevo}>\n</head>", 1)
+
+
+def idioma_schema(lang):
+    """Código de idioma real de la página para JSON-LD. Sin colapsar todo a en/es."""
+    lang = (lang or "es").lower()
+    return lang if lang in LANGS_UI else "es"
+
+
+def inyectar_head(html, *, titulo, descripcion, keywords=None, canonical=None, json_ld=None, lang=None, langs=LANGS_UI, og_type=None):
     """Sustituye title/description/keywords y añade canonical + JSON-LD para bots."""
     if not html:
         return html
@@ -304,8 +336,18 @@ def inyectar_head(html, *, titulo, descripcion, keywords=None, canonical=None, j
             f'<script type="application/ld+json">{blob}</script>\n</head>',
             1,
         )
+    # Open Graph y Twitter en el HTML del servidor: el bot no ejecuta seoSocial().
+    lang_pag = lang if lang in LANGS_UI else "es"
+    html = _poner_meta(html, "property", "og:type", og_type or "website")
+    html = _poner_meta(html, "property", "og:locale", OG_LOCALE.get(lang_pag, "es_ES"))
+    if canonical:
+        html = _poner_meta(html, "property", "og:url", canonical)
+    if titulo:
+        html = _poner_meta(html, "name", "twitter:title", titulo)
+    if descripcion:
+        html = _poner_meta(html, "name", "twitter:description", descripcion)
     # Imagen social según idioma (Facebook/WhatsApp leen el HTML del servidor)
-    img = og_image(lang if lang in LANGS_UI else "es")
+    img = og_image(lang_pag)
     if re.search(r'property="og:image"', html, re.I):
         html = re.sub(
             r'(property="og:image"\s+content=")[^"]*(")',
@@ -429,7 +471,7 @@ def json_ld_jugador(fila, canonical, lang="es"):
         "@type": "ProfilePage",
         "name": nombre,
         "url": canonical,
-        "inLanguage": "en" if lang == "en" else "es",
+        "inLanguage": idioma_schema(lang),
         "mainEntity": {
             "@type": "Person",
             "name": nombre,
@@ -467,7 +509,7 @@ def json_ld_faq(lang="es"):
     return {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        "inLanguage": "en" if lang == "en" else "es",
+        "inLanguage": idioma_schema(lang),
         "url": url_pagina("faq.html", lang),
         "isPartOf": {"@type": "WebSite", "name": "Aion 2 Forge", "url": BASE + "/"},
         "mainEntity": entities,
@@ -495,7 +537,7 @@ def json_ld_noticia(fila, canonical, lang="es"):
         "headline": fila.get("titulo") or "",
         "datePublished": (fila.get("publicado").isoformat() if hasattr(fila.get("publicado"), "isoformat") else fila.get("publicado")),
         "url": canonical,
-        "inLanguage": "en" if lang == "en" else "es",
+        "inLanguage": idioma_schema(lang),
         "publisher": {"@type": "Organization", "name": "Aion 2 Forge"},
         "isPartOf": {"@type": "WebSite", "name": "Aion 2 Forge", "url": BASE + "/"},
     }
@@ -554,9 +596,14 @@ def entradas_ranking_regional(ruta, **params):
     return _pair_entries({"_path": ruta, **params}, "weekly", "0.8")
 
 
-def entradas_dinamicas(db, cupo_noticias=0):
-    """Noticias sueltas, en su idioma real. El cupo evita pasar de 500 URLs en el sitemap."""
-    bloques = ["  <!-- Dinámico: noticias -->"]
+def entradas_dinamicas(db, cupo=0):
+    """Builds públicas (es+en, solo publica) y noticias en su idioma real.
+
+    ``cupo`` son los huecos que quedan hasta TOPE_SITEMAP. Cada build ocupa dos
+    URLs. lastmod sale de la fila (actualizado, o publicado en noticias).
+    """
+    bloques = []
+    restante = [max(0, int(cupo or 0))]
 
     def _seguro(nombre, fn):
         try:
@@ -564,21 +611,73 @@ def entradas_dinamicas(db, cupo_noticias=0):
         except Exception as e:  # noqa: BLE001
             bloques.append(f"  <!-- {nombre}: {type(e).__name__} -->")
 
+    def _builds():
+        n = restante[0] // 2
+        if n <= 0:
+            return
+        filas = db.todos(
+            """SELECT id, actualizado FROM builds
+               WHERE publica IS TRUE
+               ORDER BY actualizado DESC
+               LIMIT %s""",
+            (n,),
+        ) or []
+        if not filas:
+            return
+        bloques.append("  <!-- Dinámico: builds públicas -->")
+        for fila in filas:
+            bloques.append(_pair_entries(
+                {"_path": "build.html", "id": int(fila["id"])},
+                "weekly",
+                "0.70",
+                lastmod=fila.get("actualizado"),
+            ))
+            restante[0] -= 2
+
     def _noticias():
-        cupo = max(0, int(cupo_noticias or 0))
-        if not cupo:
+        n = restante[0]
+        if n <= 0:
             return
         noticias = db.todos(
-            """SELECT id, idioma, publicado FROM noticias
-               ORDER BY publicado DESC NULLS LAST LIMIT %s""",
-            (cupo,),
+            """SELECT id, idioma, actualizado, publicado FROM noticias
+               ORDER BY actualizado DESC NULLS LAST
+               LIMIT %s""",
+            (n,),
         ) or []
-        for n in noticias:
-            idioma = (n.get("idioma") or "es").lower()
+        if not noticias:
+            return
+        bloques.append("  <!-- Dinámico: noticias -->")
+        for fila in noticias:
+            idioma = (fila.get("idioma") or "es").lower()
             lang = idioma if idioma in LANGS_UI else "es"
-            nid = str(n["id"])
+            nid = str(fila["id"])
             loc = url_pagina("noticia.html", lang, id=nid)
-            bloques.append(_url_entry(loc, "weekly", "0.7", [(lang, loc)], lastmod=n.get("publicado")))
+            bloques.append(_url_entry(
+                loc, "weekly", "0.66", [(lang, loc)],
+                lastmod=fila.get("actualizado") or fila.get("publicado"),
+            ))
+            restante[0] -= 1
 
+    _seguro("builds", _builds)
     _seguro("noticias", _noticias)
     return "\n".join(bloques)
+
+
+_VERIF_BUSCADORES = (
+    ("naver-site-verification", "NAVER_SITE_VERIFICATION"),
+    ("msvalidate.01", "BING_SITE_VERIFICATION"),
+    ("yandex-verification", "YANDEX_VERIFICATION"),
+)
+_VERIF_RE = re.compile(r"^[A-Za-z0-9._-]{6,200}$")
+
+
+def metas_verificacion_buscadores():
+    """Metas de Naver, Bing y Yandex. Solo si la env existe y es un token."""
+    import os
+    tags = []
+    for nombre, env in _VERIF_BUSCADORES:
+        valor = (os.environ.get(env) or "").strip()
+        if not valor or not _VERIF_RE.fullmatch(valor):
+            continue
+        tags.append(f'<meta name="{nombre}" content="{_esc(valor)}">')
+    return "\n".join(tags)

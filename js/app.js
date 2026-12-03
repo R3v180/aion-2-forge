@@ -7,10 +7,10 @@ function esc(s) {
 function param(n) { return new URLSearchParams(location.search).get(n); }
 function $(sel, raiz) { return (raiz || document).querySelector(sel); }
 
-// Sin backend propio: GitHub Pages lee API en Render. El preview :8766 usa proxy local /api → Render.
-// Sesión (entrar, mis builds) siempre en la web principal.
+// Sin backend propio: si alguien abre el clon de GitHub Pages, la API sigue en Render.
+// El preview :8766 usa proxy local /api → Render. Sesión siempre en la web principal.
 var WEB_PRINCIPAL = "https://aion-2-forge.onrender.com";
-// true = github.io redirige a Render (Pages sigue publicada; pon false para volver al espejo).
+// Red de seguridad mientras Pages siga publicada desde main. La canónica es Render.
 var REDIRIGIR_ESCAPARATE_A_RENDER = true;
 var ESCAPARATE = /\.github\.io$/.test(location.hostname) || location.protocol === "file:";
 var PREVIEW_PROXY = location.port === "8766";

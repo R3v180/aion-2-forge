@@ -20,3 +20,12 @@ services:
         sync: false
       - key: TURNSTILE_SECRET_KEY
         sync: false
+      # IndexNow y verificación de buscadores. Vacías hasta crearlas en el dashboard.
+      - key: INDEXNOW_KEY
+        sync: false
+      - key: NAVER_SITE_VERIFICATION
+        sync: false
+      - key: BING_SITE_VERIFICATION
+        sync: false
+      - key: YANDEX_VERIFICATION
+        sync: false

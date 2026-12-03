@@ -22,6 +22,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 import datos as datos_cliente
 import db
+import indexnow
 import juego
 import noticias
 import ranking
@@ -223,6 +224,11 @@ def cabeceras_seguridad(resp):
 
     # COOP - aísla la ventana de popups cross-origin
     resp.headers.setdefault("Cross-Origin-Opener-Policy", "same-origin-allow-popups")
+
+    # Werkzeug añade charset otra vez si el mimetype ya lo traía: text/html; charset=utf-8; charset=utf-8
+    tipo = resp.headers.get("Content-Type") or ""
+    if tipo.lower().count("charset=") > 1:
+        resp.headers["Content-Type"] = tipo.split(";", 1)[0].strip() + "; charset=utf-8"
 
     # CSP básica — permite assets propios, Google Fonts y no bloquea inline necesario
     csp = (
@@ -3105,6 +3111,15 @@ def api_mascota_modelo(pet_id):
 def inicio():
     lang = _lang_req()
     html = _inyectar_faq_home(_leer_html("index.html"), lang)
+    verif = seo.metas_verificacion_buscadores()
+    if verif:
+        ancla = '<meta name="google-site-verification"'
+        pos = html.find(ancla)
+        fin = html.find(">", pos) if pos != -1 else -1
+        if fin != -1:
+            html = html[:fin + 1] + "\n" + verif + html[fin + 1:]
+        else:
+            html = html.replace("</head>", verif + "\n</head>", 1)
     return app.response_class(html, mimetype="text/html; charset=utf-8")
 
 
@@ -3141,18 +3156,35 @@ def site_webmanifest():
     return send_from_directory(RAIZ, nombre, mimetype="application/manifest+json")
 
 
+_MARCA_SITEMAP = "<!-- dinamico: builds y noticias -->"
+
+
+@app.get("/favicon.ico")
+def favicon_ico():
+    """Los navegadores piden /favicon.ico. El icono del sitio es el SVG."""
+    resp = send_from_directory(RAIZ / "img", "aion-2-forge-emblema.svg", max_age=86400)
+    resp.headers["Content-Type"] = "image/svg+xml"
+    return resp
+
+
+@app.get("/<clave>.txt")
+def indexnow_clave_txt(clave):
+    """Fichero de clave IndexNow. 404 si no hay INDEXNOW_KEY o no coincide."""
+    esperada = indexnow.clave()
+    if not esperada or len(clave) != len(esperada) or not secrets.compare_digest(clave, esperada):
+        abort(404)
+    return app.response_class(esperada + "\n", mimetype="text/plain; charset=utf-8")
+
+
 @app.get("/sitemap.xml")
 def sitemap_xml():
-    """Sitemap estático (es+en) más noticias sueltas, sin pasar de 500 URLs."""
+    """Sitemap estático (es+en) más builds públicas y noticias, hasta TOPE_SITEMAP.
+
+    El bloque dinámico entra antes de las mascotas (marcador del generador).
+    """
     base = (RAIZ / "sitemap.xml").read_text(encoding="utf-8")
-    # Quita el cierre para insertar el bloque dinámico
     if "</urlset>" in base:
         base = base.rsplit("</urlset>", 1)[0]
-    cupo = max(0, 500 - base.count("<url>"))
-    try:
-        dinamico = seo.entradas_dinamicas(db, cupo_noticias=cupo)
-    except Exception:  # noqa: BLE001
-        dinamico = "  <!-- dinamico no disponible -->"
     candidatos = [
         ("tops-corea.html", seo.entradas_ranking_regional("tops-corea.html")),
         ("tops-taiwan.html", seo.entradas_ranking_regional("tops-taiwan.html")),
@@ -3160,7 +3192,20 @@ def sitemap_xml():
         ("region=tw", seo.entradas_ranking_regional("espia.html", region="tw")),
     ]
     regionales = "\n".join(bloque for marca, bloque in candidatos if marca not in base)
-    cuerpo = base.rstrip() + "\n" + regionales + "\n" + dinamico + "\n</urlset>\n"
+    usadas = base.count("<url>") + regionales.count("<url>")
+    cupo = max(0, seo.TOPE_SITEMAP - usadas)
+    try:
+        dinamico = seo.entradas_dinamicas(db, cupo=cupo)
+    except Exception:  # noqa: BLE001
+        dinamico = "  <!-- dinamico no disponible -->"
+    extra = "\n".join(parte for parte in (regionales, dinamico) if parte and parte.strip())
+    if _MARCA_SITEMAP in base:
+        pre, post = base.split(_MARCA_SITEMAP, 1)
+        medio = ("\n" + extra + "\n") if extra else "\n"
+        cuerpo = pre.rstrip() + medio + post.lstrip()
+    else:
+        cuerpo = base.rstrip() + ("\n" + extra if extra else "")
+    cuerpo = cuerpo.rstrip() + "\n</urlset>\n"
     return app.response_class(cuerpo, mimetype="application/xml; charset=utf-8")
 
 
@@ -3361,6 +3406,16 @@ def _id_html(valor):
     return int(numero)
 
 
+def _id_build_o_none(valor):
+    """Id de build si es un entero de Postgres. None si falta o no es válido."""
+    if valor is None or str(valor).strip() == "":
+        return None
+    numero = str(valor).strip().lstrip("0")
+    if not re.fullmatch(r"[0-9]{1,10}", numero) or int(numero) > 2147483647:
+        return None
+    return int(numero)
+
+
 def _build_sin_indexar(html, lang):
     html = seo.localizar_assets_html(html, lang).replace(
         '<meta name="robots" content="index,follow">',
@@ -3438,7 +3493,10 @@ def build_html_seo():
     elif pj:
         return _build_sin_indexar(html, lang)
     else:
-        bid = _id_html(bid)
+        # Sin id de build (o con uno que no es un entero) no hay ficha: al listado.
+        bid = _id_build_o_none(bid)
+        if bid is None:
+            return redirect("/" + _href("builds.html", lang), code=301)
         fila = db.uno(
             """SELECT b.id, b.usuario_id, b.nombre, b.clase, b.modo, b.descripcion, b.fuente, b.publica, u.usuario AS autor
                FROM builds b JOIN usuarios u ON u.id = b.usuario_id
@@ -3526,6 +3584,7 @@ def noticia_html_seo():
     html = seo.inyectar_head(
         _leer_html("noticia.html"), titulo=titulo, descripcion=desc, keywords=keys,
         canonical=can, lang=lang_n, langs=(lang_n,), json_ld=seo.json_ld_noticia(fila, can, lang_n),
+        og_type="article",
     )
     html = _intro_html(html, fila["titulo"], desc, lang_n, extra)
     return app.response_class(html, mimetype="text/html; charset=utf-8")

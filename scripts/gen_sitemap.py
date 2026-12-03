@@ -1,51 +1,55 @@
-"""Regenera sitemap.xml (Render) y sitemapgithub.xml (GitHub Pages).
+"""Regenera sitemap.xml de Render.
 
 En <loc> solo español (URL limpia) e inglés, salvo guías y referencia (solo español).
 El hreflang lista los 8 idiomas donde la página existe en los 8.
-Tops regionales y espía por región: solo es+en. Mascotas: solo las de monstruo.
-Sin lastmod inventado. Las noticias sueltas las añade seo.entradas_dinamicas.
+Tops regionales y espía por región: solo es+en. Mascotas (solo monstruo) al final.
+lastmod es el mtime real del HTML o de los datos. Sin fecha inventada.
+Builds públicas y noticias: las inserta seo.entradas_dinamicas en el marcador,
+antes de las mascotas. No incluye temas de foro ni mapa?z=.
 """
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 BASE_RENDER = "https://aion-2-forge.onrender.com"
-BASE_PAGES = "https://r3v180.github.io/aion-2-forge"
+MARCA_DINAMICO = "<!-- dinamico: builds y noticias -->"
 CLASES = [
     "chanter", "cleric", "gladiator", "templar",
     "assassin", "ranger", "sorcerer", "spiritmaster",
 ]
 TOOLS = [
-    ("mejora", "0.8"), ("craft", "0.75"), ("odds", "0.75"), ("drops", "0.75"),
-    ("potential", "0.75"), ("stats", "0.75"), ("pantheon", "0.75"), ("arcana", "0.75"),
+    ("mejora", "0.74"), ("craft", "0.73"), ("odds", "0.73"), ("drops", "0.73"),
+    ("potential", "0.73"), ("stats", "0.73"), ("pantheon", "0.73"), ("arcana", "0.73"),
 ]
+# Orden de rastreo: home, espía, tops, clases, herramientas, builds, noticias.
+# Las mascotas van las últimas (las añade generar() después del marcador dinámico).
 PAGES = [
-    ("", "daily", "1"),
-    ("espia.html", "daily", "0.9"),
-    ("builds.html", "daily", "0.8"),
-    ("clases.html", "weekly", "0.8"),
-    ("mascotas.html", "weekly", "0.85"),
-    ("tops.html", "daily", "0.8"),
-    ("tops-corea.html", "weekly", "0.8"),
-    ("tops-taiwan.html", "weekly", "0.8"),
-    ("espia.html?region=kr", "weekly", "0.85"),
-    ("espia.html?region=tw", "weekly", "0.85"),
-    ("timers.html", "daily", "0.9"),
-    ("herramientas.html", "weekly", "0.9"),
-    ("campo.html", "weekly", "0.85"),
-    ("nota.html", "weekly", "0.85"),
-    ("datos.html", "weekly", "0.9"),
-    ("mapa.html", "weekly", "0.9"),
-    ("guias.html", "weekly", "0.7"),
-    ("faq.html", "weekly", "0.85"),
-    ("noticias.html", "daily", "0.7"),
-    ("foro.html", "daily", "0.6"),
+    ("", "daily", "1.0", ("index.html",)),
+    ("espia.html", "daily", "0.90", ("espia.html",)),
+    ("espia.html?region=kr", "weekly", "0.88", ("espia.html", "tops_regionales.py")),
+    ("espia.html?region=tw", "weekly", "0.88", ("espia.html", "tops_regionales.py")),
+    ("tops.html", "daily", "0.85", ("tops.html",)),
+    ("tops-corea.html", "weekly", "0.84", ("tops.html", "tops_regionales.py")),
+    ("tops-taiwan.html", "weekly", "0.84", ("tops.html", "tops_regionales.py")),
+    ("clases.html", "weekly", "0.80", ("clases.html",)),
+    ("herramientas.html", "weekly", "0.78", ("herramientas.html",)),
+    ("timers.html", "daily", "0.77", ("timers.html",)),
+    ("mapa.html", "weekly", "0.76", ("mapa.html",)),
+    ("datos.html", "weekly", "0.76", ("datos.html",)),
+    ("campo.html", "weekly", "0.75", ("campo.html",)),
+    ("nota.html", "weekly", "0.75", ("nota.html",)),
+    ("builds.html", "daily", "0.72", ("builds.html",)),
+    ("noticias.html", "daily", "0.68", ("noticias.html",)),
+    ("faq.html", "weekly", "0.62", ("data/faq.json", "faq.html")),
+    ("guias.html", "weekly", "0.60", ("data/indice.js", "guias.html")),
+    ("foro.html", "weekly", "0.45", ("foro.html",)),
 ]
 LEGAL_PAGES = [
-    ("legal.html?s=aviso", "yearly", "0.4"),
-    ("legal.html?s=privacidad", "yearly", "0.5"),
-    ("legal.html?s=cookies", "yearly", "0.4"),
+    ("legal.html?s=aviso", "yearly", "0.30"),
+    ("legal.html?s=privacidad", "yearly", "0.30"),
+    ("legal.html?s=cookies", "yearly", "0.30"),
 ]
 LANGS = ("es", "en", "fr", "de", "pt", "ru", "ko", "ja")
 LOC_ES_EN = ("es", "en")
@@ -65,6 +69,50 @@ def xml_url(u: str) -> str:
     return u.replace("&", "&amp;")
 
 
+_CACHE_FECHA: dict[str, str | None] = {}
+
+
+def _fecha_un_fichero(rel: str) -> str | None:
+    """Fecha real del fichero: último commit que lo tocó, o el mtime si git no lo tiene.
+
+    En un clon o en Render el mtime es el del deploy, no el del cambio. El commit
+    sí es la fecha en que el contenido cambió. No se inventa una fecha de hoy.
+    """
+    if rel in _CACHE_FECHA:
+        return _CACHE_FECHA[rel]
+    ruta = RAIZ / rel
+    fecha = None
+    if ruta.is_file():
+        try:
+            import subprocess
+            out = subprocess.check_output(
+                ["git", "log", "-1", "--format=%cI", "--", rel],
+                cwd=RAIZ, stderr=subprocess.DEVNULL, text=True,
+            ).strip()
+            if out[:10] and len(out) >= 10 and out[4] == "-" and out[7] == "-":
+                fecha = out[:10]
+        except (OSError, subprocess.CalledProcessError):
+            fecha = None
+        if not fecha:
+            fecha = datetime.fromtimestamp(ruta.stat().st_mtime, timezone.utc).date().isoformat()
+    _CACHE_FECHA[rel] = fecha
+    return fecha
+
+
+def fecha_archivo(*relativos: str) -> str | None:
+    """Fecha real del primer fichero que exista. Ese es la fuente del contenido.
+
+    Los siguientes solo cubren si el primero no está. No se elige el más reciente
+    a propósito: un retoque del HTML no debe marcar como nuevos cientos de fichas
+    cuya data no cambió, ni al revés inventar una fecha.
+    """
+    for rel in relativos:
+        fecha = _fecha_un_fichero(rel)
+        if fecha:
+            return fecha
+    return None
+
+
 def multi_lang_block(
     base: str,
     path: str,
@@ -72,6 +120,7 @@ def multi_lang_block(
     pri: str,
     href_langs: tuple[str, ...] = LANGS,
     loc_langs: tuple[str, ...] | None = None,
+    lastmod: str | None = None,
 ) -> str:
     """hreflang del cluster y <loc> (por defecto solo es e en, si están en el cluster)."""
     if loc_langs is None:
@@ -82,12 +131,13 @@ def multi_lang_block(
         [f'    <xhtml:link rel="alternate" hreflang="{l}" href="{links[l]}"/>' for l in href_langs]
         + [f'    <xhtml:link rel="alternate" hreflang="x-default" href="{def_x}"/>']
     )
+    fecha = f"\n    <lastmod>{lastmod}</lastmod>" if lastmod else ""
     blocks = []
     for l in loc_langs:
         loc = links[l]
         blocks.append(
             f"""  <url>
-    <loc>{loc}</loc>
+    <loc>{loc}</loc>{fecha}
     <changefreq>{freq}</changefreq><priority>{pri}</priority>
 {alt_links}
   </url>"""
@@ -123,41 +173,67 @@ def _slugs_guia() -> list[str]:
     return vistos
 
 
+def _bloque(base: str, path: str, freq: str, pri: str, ficheros: tuple[str, ...], solo_es_en=False, solo_es=False) -> str:
+    if solo_es:
+        href, loc = ("es",), ("es",)
+    elif solo_es_en or path.startswith("tops-") or "region=" in path:
+        href, loc = LOC_ES_EN, LOC_ES_EN
+    else:
+        href, loc = LANGS, LOC_ES_EN
+    return multi_lang_block(
+        base, path, freq, pri, href, loc, lastmod=fecha_archivo(*ficheros),
+    )
+
+
 def generar(base: str) -> str:
     out = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
         '        xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ]
-    for path, freq, pri in PAGES:
-        # Corea y Taiwán solo tienen texto en español e inglés.
-        if path.startswith("tops-") or "region=" in path:
-            out.append(multi_lang_block(base, path, freq, pri, LOC_ES_EN, LOC_ES_EN))
-        else:
-            out.append(multi_lang_block(base, path, freq, pri, LANGS, LOC_ES_EN))
-    for path, freq, pri in LEGAL_PAGES:
-        out.append(multi_lang_block(base, path, freq, pri, LANGS, LOC_ES_EN))
-    for tool, pri in TOOLS:
-        out.append(multi_lang_block(base, f"herramienta.html?t={tool}", "weekly", pri, LANGS, LOC_ES_EN))
-    for c in CLASES:
-        out.append(multi_lang_block(base, f"clase.html?c={c}", "weekly", "0.6", LANGS, LOC_ES_EN))
-        out.append(multi_lang_block(base, f"referencia.html?c={c}", "weekly", "0.55", ("es",), ("es",)))
-    for pid in _ids_mascota_monstruo():
-        out.append(multi_lang_block(base, f"mascota.html?p={pid}", "weekly", "0.6", LANGS, LOC_ES_EN))
+    for path, freq, pri, ficheros in PAGES:
+        out.append(_bloque(base, path, freq, pri, ficheros))
+        if path == "clases.html":
+            for c in CLASES:
+                out.append(_bloque(
+                    base, f"clase.html?c={c}", "weekly", "0.79",
+                    (f"data/catalogo/{c}.json", "clase.html"),
+                ))
+        elif path == "herramientas.html":
+            for tool, tpri in TOOLS:
+                out.append(_bloque(
+                    base, f"herramienta.html?t={tool}", "weekly", tpri, ("herramienta.html",),
+                ))
     for slug in _slugs_guia():
-        out.append(multi_lang_block(base, f"guia.html?g={slug}", "weekly", "0.65", ("es",), ("es",)))
+        out.append(_bloque(
+            base, f"guia.html?g={slug}", "weekly", "0.55",
+            (f"data/guias/{slug}.js", "data/indice.js", "guia.html"),
+            solo_es=True,
+        ))
+    for c in CLASES:
+        out.append(_bloque(
+            base, f"referencia.html?c={c}", "weekly", "0.40",
+            (f"data/catalogo/{c}.json", "referencia.html"),
+            solo_es=True,
+        ))
+    for path, freq, pri in LEGAL_PAGES:
+        out.append(_bloque(base, path, freq, pri, ("legal.html",)))
+    # Builds públicas y noticias entran aquí, en la respuesta en vivo, antes de las mascotas.
+    out.append(f"  {MARCA_DINAMICO}")
+    out.append(_bloque(base, "mascotas.html", "weekly", "0.58", ("data/mascotas.json", "mascotas.html")))
+    for pid in _ids_mascota_monstruo():
+        out.append(_bloque(
+            base, f"mascota.html?p={pid}", "weekly", "0.50",
+            ("data/mascotas.json", "mascota.html"),
+        ))
     out.append("</urlset>")
     return "\n".join(out) + "\n"
 
 
 def main():
-    for nombre, base in (
-        ("sitemap.xml", BASE_RENDER),
-        ("sitemapgithub.xml", BASE_PAGES),
-    ):
-        text = generar(base)
-        (RAIZ / nombre).write_text(text, encoding="utf-8")
-        print(f"{nombre}: {text.count('<url>')} urls ({base})")
+    text = generar(BASE_RENDER)
+    (RAIZ / "sitemap.xml").write_text(text, encoding="utf-8")
+    print(f"sitemap.xml: {text.count('<url>')} urls ({BASE_RENDER})")
 
 
 if __name__ == "__main__":

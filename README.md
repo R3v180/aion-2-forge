@@ -8,11 +8,10 @@ Comunidad **Aion 2 Forge** de AION 2 Europa (ES/EN). Fan site.
 - Planificador de Daevanion, guías y noticias.
 - Zona privada: crea builds y decide si son públicas o privadas.
 
-Web (API): https://aion-2-forge.onrender.com  
-Escaparate (GitHub Pages): https://r3v180.github.io/aion-2-forge/  
+Web: https://aion-2-forge.onrender.com  
 Repo: https://github.com/R3v180/aion-2-forge  
 
-GitHub Pages sigue publicada. Con `REDIRIGIR_ESCAPARATE_A_RENDER = true` en `js/app.js` redirige a Render; pon `false` para volver al espejo estático.
+La web canónica es Render. El clon de GitHub Pages (`https://r3v180.github.io/aion-2-forge/`) es un duplicado rastreable: hay que apagarlo en el repo (Settings → Pages → Source: None) y cambiar el campo Website del About a `https://aion-2-forge.onrender.com/`. Esos dos ajustes no viven en el código. Mientras Pages siga sirviendo `main`, `js/app.js` redirige `github.io` a Render.
 
 ## Local
 
