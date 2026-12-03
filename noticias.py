@@ -181,9 +181,25 @@ def _imagen_art(art, primera="", permitir_banner=False, evitar=None, thumbs_ok=N
     return ""
 
 
+def _avisar_indexnow(avisos):
+    """Avisa de las noticias recién guardadas. Sin INDEXNOW_KEY no hace nada."""
+    if not avisos:
+        return
+    try:
+        import indexnow
+        import seo
+        indexnow.notificar([
+            seo.url_pagina("noticia.html", idioma if idioma in seo.LANGS_UI else "es", id=aid)
+            for idioma, aid in avisos
+        ])
+    except Exception:  # noqa: BLE001 - un fallo de IndexNow no puede tirar la copia
+        pass
+
+
 def sincronizar():
     """Trae lo nuevo o cambiado de cada tablón. Devuelve cuántas noticias se han guardado."""
     guardadas = 0
+    avisos = []
     existentes = {f["id"]: f["actualizado"] for f in db.todos("SELECT id, actualizado FROM noticias")}
     for idioma, region in IDIOMAS.items():
         for tablon in TABLONES:
@@ -232,6 +248,8 @@ def sincronizar():
                         idioma == "es" and _texto_en_ingles(contenido), _url(art, tablon, region),
                         _fecha(ts.get("postedEpoch")), actualizado))
                 guardadas += 1
+                avisos.append((idioma, aid))
+    _avisar_indexnow(avisos)
     db.uno("""INSERT INTO ajustes (clave, valor) VALUES ('noticias_sync', %s)
               ON CONFLICT (clave) DO UPDATE SET valor = EXCLUDED.valor, cambiado = now() RETURNING clave""",
            (json.dumps({"guardadas": guardadas}),))
