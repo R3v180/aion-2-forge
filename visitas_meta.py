@@ -52,6 +52,32 @@ _SCRIPT = re.compile(
 )
 
 
+_GEO = None
+
+
+def pais_de(ip):
+    """Código de país (ES, US…) a partir de la IP. No se guarda la IP.
+
+    Red local, IP inválida o sin ficha: ``zz``.
+    """
+    global _GEO
+    ip = str(ip or "").strip().split("%")[0]
+    if ip.startswith("[") and ip.endswith("]"):
+        ip = ip[1:-1]
+    if not ip or ip == "x":
+        return "zz"
+    if _GEO is None:
+        from geoip2fast import GeoIP2Fast
+        _GEO = GeoIP2Fast(geoip2fast_data_file="geoip2fast-ipv6.dat.gz")
+    try:
+        code = (_GEO.lookup(ip).country_code or "").upper()
+    except Exception:
+        return "zz"
+    if not re.fullmatch(r"[A-Z]{2}", code):
+        return "zz"
+    return code
+
+
 def cliente_de(ua):
     """Familia de navegador y móvil o escritorio. No se guarda el user-agent."""
     ua = str(ua or "")[:400]

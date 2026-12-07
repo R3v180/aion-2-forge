@@ -305,6 +305,23 @@ CREATE TABLE IF NOT EXISTS visitas_cliente_clave (
   PRIMARY KEY (dia, ambito, navegador, dispositivo, clave)
 );
 
+-- País (código ISO) agregado. La IP no se guarda.
+CREATE TABLE IF NOT EXISTS visitas_pais (
+  dia    DATE NOT NULL,
+  ambito TEXT NOT NULL,
+  pais   TEXT NOT NULL,
+  hits   INTEGER NOT NULL DEFAULT 0,
+  unicos INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (dia, ambito, pais)
+);
+CREATE TABLE IF NOT EXISTS visitas_pais_clave (
+  dia    DATE NOT NULL,
+  ambito TEXT NOT NULL,
+  pais   TEXT NOT NULL,
+  clave  TEXT NOT NULL,
+  PRIMARY KEY (dia, ambito, pais, clave)
+);
+
 -- Votos de builds (registrados) y notificaciones (campanita)
 CREATE TABLE IF NOT EXISTS build_votos (
   build_id   INTEGER NOT NULL REFERENCES builds(id) ON DELETE CASCADE,

@@ -1358,7 +1358,8 @@ label { display: block; font-size: 13px; color: var(--suave); margin: 12px 0 5px
 .visitas-bloque-cifras span { font-size: 11px; color: var(--suave); text-transform: uppercase; letter-spacing: .08em; }
 .visitas-mini { margin: 6px 0 8px; font-size: 12px; color: var(--suave); }
 .visitas-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
-.visitas-sub h3, .visitas-tit { margin: 0 0 10px; font-size: 14px; color: var(--oro2); }
+.visitas-sub h3, .visitas-tit, .visitas-pais h3 { margin: 0 0 10px; font-size: 14px; color: var(--oro2); }
+.visitas-pais { margin-top: 4px; }
 .visitas-tit { margin-top: 4px; }
 .visita-medidor i {
   display: block; height: 3px; margin: -4px 0 10px; border-radius: 3px;

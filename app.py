@@ -1442,7 +1442,7 @@ def _sumar_audiencia(tabla, columnas, valores, tabla_clave, columnas_clave, valo
         )
 
 
-def _anotar_audiencia(hoy, clave, origen, navegador, dispositivo, ambito):
+def _anotar_audiencia(hoy, clave, origen, navegador, dispositivo, ambito, pais):
     _sumar_audiencia(
         "visitas_origen",
         ("dia", "ambito", "origen"),
@@ -1458,6 +1458,14 @@ def _anotar_audiencia(hoy, clave, origen, navegador, dispositivo, ambito):
         "visitas_cliente_clave",
         ("dia", "ambito", "navegador", "dispositivo", "clave"),
         (hoy, ambito, navegador, dispositivo, clave),
+    )
+    _sumar_audiencia(
+        "visitas_pais",
+        ("dia", "ambito", "pais"),
+        (hoy, ambito, pais),
+        "visitas_pais_clave",
+        ("dia", "ambito", "pais", "clave"),
+        (hoy, ambito, pais, clave),
     )
 
 
@@ -1499,7 +1507,10 @@ def registrar_visita(ruta, vid="", origen=""):
     try:
         navegador, dispositivo = visitas_meta.cliente_de(request.headers.get("User-Agent") or "")
         ambito = "login" if ruta == visitas_meta.RUTA_LOGIN else "contenido"
-        _anotar_audiencia(hoy, clave, visitas_meta.origen_de(origen), navegador, dispositivo, ambito)
+        _anotar_audiencia(
+            hoy, clave, visitas_meta.origen_de(origen), navegador, dispositivo, ambito,
+            visitas_meta.pais_de(_ip_cliente()),
+        )
     except Exception:
         logging.getLogger("aion.visitas").exception("audiencia")
     total = db.uno("SELECT coalesce(sum(hits), 0) AS n FROM visitas_dia")
@@ -2636,6 +2647,14 @@ def api_super_visitas(u):
             (desde, ambito),
         )
 
+    def por_pais(ambito):
+        return db.todos(
+            """SELECT pais, sum(hits)::int AS hits, sum(unicos)::int AS unicos
+               FROM visitas_pais WHERE dia >= %s AND ambito = %s
+               GROUP BY pais ORDER BY hits DESC LIMIT 12""",
+            (desde, ambito),
+        )
+
     origen = por_origen("contenido")
     cliente = por_cliente("contenido")
     origen_login = por_origen("login")
@@ -2660,6 +2679,8 @@ def api_super_visitas(u):
         "origen_login": origen_login,
         "origen_login_top": origen_login[0]["origen"] if origen_login else "",
         "cliente_login": cliente_login,
+        "pais": por_pais("contenido"),
+        "pais_login": por_pais("login"),
     })
 
 

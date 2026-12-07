@@ -45,7 +45,7 @@ def localizar_assets_html(html, lang="es"):
     """Cambia og/twitter/PWA al banner del idioma (para bots que no ejecutan JS)."""
     if not html:
         return html
-    html = re.sub(r'(js/i18n-boot\.min\.js\?v=)\d+', r'\g<1>99', html)
+    html = re.sub(r'(js/i18n-boot\.min\.js\?v=)\d+', r'\g<1>100', html)
     lang = lang if lang in LANGS_UI else "es"
     suf = asset_suf(lang)
     img = og_image(lang)

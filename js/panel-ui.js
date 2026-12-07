@@ -553,6 +553,26 @@ function panel() {
     }).join("") + "</div>";
   }
 
+  function tx(clave, fallo) {
+    var s = t(clave);
+    return s && s !== clave ? s : fallo;
+  }
+
+  function nombrePais(code) {
+    var id = String(code || "").toUpperCase();
+    if (!id || id === "ZZ") return tx("super.pais_desconocido", "Sin país");
+    try {
+      var lang = (typeof IDIOMA !== "undefined" && IDIOMA) || "es";
+      var nom = new Intl.DisplayNames([lang], { type: "region" }).of(id);
+      if (nom && nom.toUpperCase() !== id) return nom;
+    } catch (e) {}
+    return id;
+  }
+
+  function filasPais(lista) {
+    return (lista || []).map(function (x) { return { nombre: nombrePais(x.pais), hits: x.hits }; });
+  }
+
   function filasOrigen(lista) {
     return (lista || []).map(function (x) { return { nombre: nombreOrigen(x.origen), hits: x.hits }; });
   }
@@ -572,7 +592,9 @@ function panel() {
           '<div class="visitas-sub">' +
             '<div><h3>' + esc(t("super.visitas_login_origen")) + '</h3><div id="visitas-origen-login"></div></div>' +
             '<div><h3>' + esc(t("super.visitas_login_nav")) + '</h3><div id="visitas-nav-login"></div></div>' +
-          "</div></article>" +
+          "</div>" +
+          '<div class="visitas-pais"><h3>' + esc(tx("super.visitas_pais", "País")) + '</h3><div id="visitas-pais-login"></div></div>' +
+          "</article>" +
         '<article class="visitas-bloque">' +
           '<h3>' + esc(t("super.visitas_bloque_contenido")) + "</h3>" +
           '<div class="visitas-bloque-cifras">' +
@@ -584,7 +606,9 @@ function panel() {
           '<div class="visitas-sub">' +
             '<div><h3>' + esc(t("super.visitas_origen")) + '</h3><div id="visitas-origen"></div></div>' +
             '<div><h3>' + esc(t("super.visitas_navegador")) + '</h3><div id="visitas-nav"></div></div>' +
-          "</div></article>" +
+          "</div>" +
+          '<div class="visitas-pais"><h3>' + esc(tx("super.visitas_pais", "País")) + '</h3><div id="visitas-pais"></div></div>' +
+          "</article>" +
       "</div>" +
       '<h3 class="visitas-tit">' + esc(t("super.visitas_por_ruta")) + '</h3><div id="visitas-rutas"></div>' +
       "</section>";
@@ -605,8 +629,10 @@ function panel() {
       $("#cont-dias").innerHTML = htmlBarras(calendario(d.por_dia, d.hoy_dia, diasN), "");
       $("#visitas-origen-login").innerHTML = listaMedidor(filasOrigen(d.origen_login), t("super.visitas_origen_vacio"));
       $("#visitas-nav-login").innerHTML = listaMedidor(filasNav(d.cliente_login), t("super.visitas_nav_vacio"));
+      $("#visitas-pais-login").innerHTML = listaMedidor(filasPais(d.pais_login), tx("super.visitas_pais_vacio", "Todavía no hay país. Entra con las visitas nuevas."));
       $("#visitas-origen").innerHTML = listaMedidor(filasOrigen(d.origen), t("super.visitas_origen_vacio"));
       $("#visitas-nav").innerHTML = listaMedidor(filasNav(d.cliente), t("super.visitas_nav_vacio"));
+      $("#visitas-pais").innerHTML = listaMedidor(filasPais(d.pais), tx("super.visitas_pais_vacio", "Todavía no hay país. Entra con las visitas nuevas."));
       var paginas = (d.por_ruta || []).filter(function (x) { return x.ruta !== "/entrar.html"; }).map(function (x) {
         var nom = nombreRuta(x.ruta);
         return { nombre: nom, sub: nom === x.ruta ? "" : x.ruta, hits: x.hits };
