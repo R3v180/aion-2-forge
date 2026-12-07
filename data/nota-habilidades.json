@@ -1,0 +1,24 @@
+{
+  "fecha": "2026-10-19",
+  "clases": {
+    "ranger": {
+      "Gloves": {
+        "habilidades": [
+          {"id": "14740000", "p": 76, "nivel": 1, "es": "Ojo concentrado", "en": "Focused Eye"},
+          {"id": "14750000", "p": 74, "nivel": 1, "es": "Determinación de cazador", "en": "Hunter's Resolve"},
+          {"id": "14720000", "p": 1},
+          {"id": "14760000", "p": 0}
+        ],
+        "objetivo": {"combatspeed": 720, "weaponfixingdamage": 22, "perfect": 340, "critical": 30}
+      },
+      "Pants": {
+        "habilidades": [
+          {"id": "14740000", "p": 75, "nivel": 1, "es": "Ojo concentrado", "en": "Focused Eye"},
+          {"id": "14750000", "p": 71, "nivel": 1, "es": "Determinación de cazador", "en": "Hunter's Resolve"},
+          {"id": "14800000", "p": 6}
+        ],
+        "objetivo": {"damageratio": 240, "decreasedamage": 1160, "perfect": 530, "weaponfixingdamage": 31}
+      }
+    }
+  }
+}
