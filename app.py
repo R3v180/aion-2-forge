@@ -167,6 +167,26 @@ def canonico_sin_lang_es():
 
 
 @app.before_request
+def entrar_sin_bucle_ni_meta():
+    """Corta el bucle ?volver=/entrar.html?volver=… y bloquea el crawler de Meta en login."""
+    if request.method not in ("GET", "HEAD"):
+        return None
+    path = (request.path or "").rstrip("/") or "/"
+    if path not in ("/entrar.html", "/entrar"):
+        return None
+    ua = request.headers.get("User-Agent") or ""
+    if re.search(r"meta-externalagent", ua, re.I):
+        abort(403)
+    volver = request.args.get("volver") or ""
+    if "entrar.html" not in volver.lower():
+        return None
+    # Limpiar volver anidado; conservar el resto de query (p. ej. lang).
+    params = [(k, v) for k, v in request.args.items(multi=True) if k != "volver"]
+    query = urllib.parse.urlencode(params, doseq=True)
+    return redirect("/entrar.html" + (f"?{query}" if query else ""), code=301)
+
+
+@app.before_request
 def cors_preflight_visita():
     """Escaparate / preview: permitir ping de visitas sin cookies."""
     if request.method != "OPTIONS" or request.path != "/api/visita":
@@ -1472,6 +1492,10 @@ def _anotar_audiencia(hoy, clave, origen, navegador, dispositivo, ambito, pais):
 def registrar_visita(ruta, vid="", origen=""):
     """Cuenta un hit (con throttle 30 min) y unicos diarios por huella+ruta."""
     ruta = _ruta_visita(ruta)
+    # Bots / crawlers no cuentan. /entrar.html solo entra como ambito login, no contenido.
+    if visitas_meta.es_bot(request.headers.get("User-Agent") or ""):
+        total = db.uno("SELECT coalesce(sum(hits), 0) AS n FROM visitas_dia")
+        return {"ok": True, "contado": False, "total": int(total["n"]) if total else 0}
     clave = _clave_visita(vid)
     hoy = date.today()
     reciente = db.uno(

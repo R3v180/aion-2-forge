@@ -289,11 +289,13 @@ function cabecera(activa) {
       });
       montarCampana();
     } else {
+      var enLogin = /^entrar\.html$/i.test(paginaActual());
       var volver = SIN_SESION_LOCAL ? "/" + paginaActual() + location.search : location.pathname + location.search;
       var hrefEntrar = (SIN_SESION_LOCAL ? WEB_PRINCIPAL + "/" : "") + "entrar.html";
       z.innerHTML = '<a class="boton chico oro" rel="nofollow" href="' + hrefEntrar + '">' + esc(t("nav.entrar")) + "</a>";
       var btnEntrar = z.querySelector("a");
-      if (btnEntrar) btnEntrar.addEventListener("click", function (ev) {
+      // En /entrar.html no añadir ?volver= (Meta y bots anidaban volver=/entrar.html?volver=…).
+      if (btnEntrar && !enLogin) btnEntrar.addEventListener("click", function (ev) {
         if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
         ev.preventDefault();
         location.href = hrefEntrar + "?volver=" + encodeURIComponent(volver);

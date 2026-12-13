@@ -30,10 +30,15 @@ class SitemapEstatico(unittest.TestCase):
         text = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
         root = ET.fromstring(text)
         urls = root.findall("s:url", NS)
-        self.assertGreaterEqual(len(urls), 400)
+        self.assertGreaterEqual(len(urls), 200)
         self.assertLess(len(urls), seo.TOPE_SITEMAP)
         locs = [u.find("s:loc", NS).text for u in urls]
+        self.assertEqual(len(locs), len(set(locs)), "cada página una sola vez en el sitemap")
         self.assertTrue(all(u.find("s:lastmod", NS) is not None for u in urls))
+        # Canónica en español: sin ?lang= en <loc>
+        self.assertTrue(all("lang=" not in (loc or "") for loc in locs))
+        self.assertIn('hreflang="en"', text)
+        self.assertIn('hreflang="x-default"', text)
         self.assertNotIn("tema.html", text)
         self.assertNotIn("mapa.html?z", text)
         self.assertNotIn("github.io", text)
@@ -89,9 +94,11 @@ class Dinamico(unittest.TestCase):
 
         db = Fake()
         xml = seo.entradas_dinamicas(db, cupo=3)
-        self.assertEqual(db.limite_builds, 1)
+        self.assertEqual(db.limite_builds, 3)  # 1 URL por build; pide hasta el cupo
         self.assertIn("build.html?id=9</loc>", xml)
-        self.assertIn("build.html?id=9&amp;lang=en", xml)
+        self.assertNotIn("build.html?id=9&amp;lang=en</loc>", xml)
+        self.assertIn('hreflang="en" href="https://aion-2-forge.onrender.com/build.html?id=9&amp;lang=en"', xml)
+        self.assertEqual(xml.count("build.html?id=9</loc>"), 1)
         self.assertIn("noticia.html?id=abababababababab&amp;lang=fr", xml)
         self.assertIn("<lastmod>2026-11-20</lastmod>", xml)
         self.assertIn("<lastmod>2026-11-15</lastmod>", xml)
@@ -107,7 +114,8 @@ class Dinamico(unittest.TestCase):
 
 class IndexNow(unittest.TestCase):
     def test_sin_clave_no_falla(self):
-        with patch.dict(os.environ, {"INDEXNOW_KEY": ""}, clear=False):
+        with patch.dict(os.environ, {"INDEXNOW_KEY": ""}, clear=False), \
+                patch.object(indexnow, "CLAVE_DEFECTO", ""):
             self.assertEqual(indexnow.clave(), "")
             self.assertEqual(indexnow.notificar(["https://aion-2-forge.onrender.com/"]), {
                 "ok": False, "omitido": "sin_clave", "enviadas": 0, "lotes": 0,
@@ -169,7 +177,7 @@ class Rutas(unittest.TestCase):
         robots = self.client.get("/robots.txt")
         self.assertEqual(robots.status_code, 200)
         cuerpo = robots.get_data(as_text=True)
-        self.assertIn("Allow: /\n", cuerpo)
+        self.assertIn("Allow: /", cuerpo)
         self.assertNotIn("Allow: /espia.html", cuerpo)
         self.assertNotIn("certero.html", cuerpo)
         for ruta in ("/api/", "/entrar.html", "/panel.html", "/panel-super.html", "/mis-builds.html", "/nueva-build.html"):
@@ -182,6 +190,9 @@ class Rutas(unittest.TestCase):
         html = home.get_data(as_text=True)
         self.assertIn('property="og:url" content="https://aion-2-forge.onrender.com/"', html)
         self.assertIn('property="og:locale" content="es_ES"', html)
+        self.assertIn('property="og:site_name" content="Aion 2 Forge"', html)
+        self.assertIn('"@type":"WebSite"', html)
+        self.assertIn('"name":"Aion 2 Forge"', html)
         self.assertIn('name="twitter:title"', html)
         self.assertIn("google-site-verification", html)
         self.assertNotIn("naver-site-verification", html)
@@ -241,7 +252,8 @@ class Rutas(unittest.TestCase):
         text = r.get_data(as_text=True)
         ET.fromstring(text)
         self.assertIn("build.html?id=7</loc>", text)
-        self.assertIn("build.html?id=7&amp;lang=en", text)
+        self.assertNotIn("build.html?id=7&amp;lang=en</loc>", text)
+        self.assertIn('hreflang="en" href="https://aion-2-forge.onrender.com/build.html?id=7&amp;lang=en"', text)
         self.assertIn("noticia.html?id=cdcdcdcdcdcdcdcd&amp;lang=en", text)
         self.assertLess(text.index("build.html?id=7"), text.index("mascotas.html"))
         self.assertNotIn("tema.html?id=", text)

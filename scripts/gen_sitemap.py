@@ -1,9 +1,9 @@
 """Regenera sitemap.xml de Render.
 
-En <loc> solo español (URL limpia) e inglés, salvo guías y referencia (solo español).
-El hreflang lista los 8 idiomas donde la página existe en los 8.
-Tops regionales y espía por región: solo es+en. Mascotas (solo monstruo) al final.
-lastmod es el mtime real del HTML o de los datos. Sin fecha inventada.
+Una <url> por página: <loc> = canónica en español (URL limpia).
+Los idiomas van solo como xhtml:link hreflang (no una entrada por ?lang=).
+Tops regionales y espía por región: hreflang es+en. Guías y referencia: solo es.
+Mascotas (solo monstruo) al final. lastmod = mtime/commit real, sin fecha inventada.
 Builds públicas y noticias: las inserta seo.entradas_dinamicas en el marcador,
 antes de las mascotas. No incluye temas de foro ni mapa?z=.
 """
@@ -52,7 +52,9 @@ LEGAL_PAGES = [
     ("legal.html?s=cookies", "yearly", "0.30"),
 ]
 LANGS = ("es", "en", "fr", "de", "pt", "ru", "ko", "ja")
-LOC_ES_EN = ("es", "en")
+HREF_ES_EN = ("es", "en")
+# Una sola <loc> canónica (español). El resto solo en hreflang.
+LOC_CANONICA = ("es",)
 
 
 def url(base: str, path: str, lang: str) -> str:
@@ -122,9 +124,9 @@ def multi_lang_block(
     loc_langs: tuple[str, ...] | None = None,
     lastmod: str | None = None,
 ) -> str:
-    """hreflang del cluster y <loc> (por defecto solo es e en, si están en el cluster)."""
+    """Una <url> canónica (es) + xhtml:link hreflang del cluster."""
     if loc_langs is None:
-        loc_langs = tuple(l for l in LOC_ES_EN if l in href_langs) or href_langs
+        loc_langs = tuple(l for l in LOC_CANONICA if l in href_langs) or (href_langs[0],)
     links = {l: xml_url(url(base, path, l)) for l in href_langs}
     def_x = links.get("es") or next(iter(links.values()))
     alt_links = "\n".join(
@@ -175,11 +177,11 @@ def _slugs_guia() -> list[str]:
 
 def _bloque(base: str, path: str, freq: str, pri: str, ficheros: tuple[str, ...], solo_es_en=False, solo_es=False) -> str:
     if solo_es:
-        href, loc = ("es",), ("es",)
+        href, loc = ("es",), LOC_CANONICA
     elif solo_es_en or path.startswith("tops-") or "region=" in path:
-        href, loc = LOC_ES_EN, LOC_ES_EN
+        href, loc = HREF_ES_EN, LOC_CANONICA
     else:
-        href, loc = LANGS, LOC_ES_EN
+        href, loc = LANGS, LOC_CANONICA
     return multi_lang_block(
         base, path, freq, pri, href, loc, lastmod=fecha_archivo(*ficheros),
     )

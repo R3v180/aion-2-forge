@@ -15,6 +15,27 @@ _PROPIOS = {
 _GOOGLE = re.compile(r"^(?:[a-z0-9-]+\.)*google(?:\.[a-z]{2,3}){1,2}$")
 _HOST = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?)+")
 _MOVIL = re.compile(r"Mobile|Android|iPhone|iPad|iPod")
+# Bots / crawlers: no cuentan en estadísticas de audiencia.
+_BOT = re.compile(
+    r"bot|crawler|spider|externalagent|facebookexternalhit|googlebot|bingbot|"
+    r"applebot|gptbot|oai-searchbot|baiduspider|yandex|seznambot|daumoa|"
+    r"amazonbot|headless",
+    re.I,
+)
+# Buscadores reconocidos por nombre en el host (antes de devolver el host suelto).
+_BUSCADORES = (
+    ("google", _GOOGLE),
+    ("bing", re.compile(r"(?:^|\.)bing\.com$")),
+    ("duckduckgo", re.compile(r"(?:^|\.)duckduckgo\.com$")),
+    ("yandex", re.compile(r"(?:^|\.)yandex\.(?:[a-z]{2,3})(?:\.[a-z]{2})?$")),
+    ("seznam", re.compile(r"(?:^|\.)seznam\.cz$")),
+    ("daum", re.compile(r"(?:^|\.)daum\.net$")),
+    ("naver", re.compile(r"(?:^|\.)naver\.com$")),
+    ("baidu", re.compile(r"(?:^|\.)baidu\.com$")),
+    ("ecosia", re.compile(r"(?:^|\.)ecosia\.org$")),
+    ("qwant", re.compile(r"(?:^|\.)qwant\.com$")),
+    ("yahoo", re.compile(r"(?:^|\.)(?:yahoo|search\.yahoo)\.(?:[a-z]{2,3})(?:\.[a-z]{2})?$")),
+)
 
 
 def _host(raw):
@@ -30,13 +51,19 @@ def _host(raw):
     return s[:80]
 
 
+def es_bot(ua):
+    """True si el User-Agent parece crawler / bot (no contar en visitas)."""
+    return bool(_BOT.search(str(ua or "")))
+
+
 def origen_de(raw):
-    """Host suelto o «directo». Google, Reddit y Discord van agrupados."""
+    """Host suelto o «directo». Buscadores, Reddit y Discord van agrupados por nombre."""
     s = _host(raw)
     if not s or s == "directo" or s in _PROPIOS:
         return "directo"
-    if _GOOGLE.match(s):
-        return "google"
+    for nombre, patron in _BUSCADORES:
+        if patron.search(s):
+            return nombre
     if s == "reddit.com" or s.endswith(".reddit.com") or s == "redd.it":
         return "reddit"
     if s in ("discord.com", "discord.gg", "discordapp.com") or s.endswith(".discord.com"):

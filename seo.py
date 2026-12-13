@@ -370,12 +370,7 @@ def inyectar_head(html, *, titulo, descripcion, keywords=None, canonical=None, j
             ),
             1,
         )
-    if not re.search(r'property="og:site_name"', html or "", re.I):
-        html = html.replace(
-            "</head>",
-            '<meta property="og:site_name" content="Aion 2 Forge">\n</head>',
-            1,
-        )
+    html = _poner_meta(html, "property", "og:site_name", "Aion 2 Forge")
     html = localizar_assets_html(html, lang if lang in LANGS_UI else "es")
     return html
 
@@ -576,20 +571,21 @@ def _url_entry(loc, freq="weekly", pri="0.6", alternates=None, *, lastmod=None):
 
 
 def _pair_entries(path_params, freq, pri, *, lastmod=None):
-    """path_params: dict without lang, path is first key '_path'."""
+    """Una <url> canónica (es) + hreflang es/en. path_params lleva '_path'."""
     path = path_params.pop("_path")
     es = url_pagina(path, "es", **path_params)
     en = url_pagina(path, "en", **path_params)
     alts = [("es", es), ("en", en)]
-    return "\n".join(_url_entry(href, freq, pri, alts, lastmod=lastmod) for _, href in alts)
+    return _url_entry(es, freq, pri, alts, lastmod=lastmod)
 
 
 def _lang_entries(path_params, freq, pri, *, lastmod=None):
-    """Una URL por idioma de la interfaz, con hreflang cruzado."""
+    """Una <url> canónica (es) + hreflang de todos los idiomas de la interfaz."""
     params = dict(path_params)
     path = params.pop("_path")
     alts = [(lang, url_pagina(path, lang, **params)) for lang in LANGS_UI]
-    return "\n".join(_url_entry(href, freq, pri, alts, lastmod=lastmod) for _, href in alts)
+    es = next(h for l, h in alts if l == "es")
+    return _url_entry(es, freq, pri, alts, lastmod=lastmod)
 
 
 def entradas_ranking_regional(ruta, **params):
@@ -597,10 +593,10 @@ def entradas_ranking_regional(ruta, **params):
 
 
 def entradas_dinamicas(db, cupo=0):
-    """Builds públicas (es+en, solo publica) y noticias en su idioma real.
+    """Builds públicas (canónica es + hreflang en) y noticias en su idioma real.
 
-    ``cupo`` son los huecos que quedan hasta TOPE_SITEMAP. Cada build ocupa dos
-    URLs. lastmod sale de la fila (actualizado, o publicado en noticias).
+    ``cupo`` son los huecos que quedan hasta TOPE_SITEMAP. Cada build ocupa una
+    URL. lastmod sale de la fila (actualizado, o publicado en noticias).
     """
     bloques = []
     restante = [max(0, int(cupo or 0))]
@@ -612,7 +608,7 @@ def entradas_dinamicas(db, cupo=0):
             bloques.append(f"  <!-- {nombre}: {type(e).__name__} -->")
 
     def _builds():
-        n = restante[0] // 2
+        n = restante[0]
         if n <= 0:
             return
         filas = db.todos(
@@ -632,7 +628,7 @@ def entradas_dinamicas(db, cupo=0):
                 "0.70",
                 lastmod=fila.get("actualizado"),
             ))
-            restante[0] -= 2
+            restante[0] -= 1
 
     def _noticias():
         n = restante[0]

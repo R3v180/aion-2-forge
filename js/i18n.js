@@ -2037,6 +2037,7 @@ function seoSocial(opts) {
   _metaSet("property", "og:title", titulo);
   _metaSet("property", "og:description", desc);
   _metaSet("property", "og:type", "website");
+  _metaSet("property", "og:site_name", "Aion 2 Forge");
   var ogLocale = { es: "es_ES", en: "en_GB", fr: "fr_FR", de: "de_DE", pt: "pt_BR", ru: "ru_RU", ko: "ko_KR", ja: "ja_JP" };
   _metaSet("property", "og:locale", ogLocale[IDIOMA] || "es_ES");
   try {
