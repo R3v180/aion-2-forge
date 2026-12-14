@@ -76,6 +76,8 @@ class HeadYSchema(unittest.TestCase):
         self.assertIn('"inLanguage":"ko"', html)
         self.assertNotIn('"inLanguage":"es"', html)
         self.assertEqual(html.count('property="og:locale"'), 1)
+        self.assertEqual(html.count(seo.script_json_ld_website()), 1)
+        self.assertIn('"@type":"FAQPage"', html)
 
 
 class Dinamico(unittest.TestCase):

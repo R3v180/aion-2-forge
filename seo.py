@@ -256,6 +256,63 @@ def idioma_schema(lang):
     return lang if lang in LANGS_UI else "es"
 
 
+# WebSite canónico (un bloque propio por página; no mezclar con FAQPage/NewsArticle).
+JSON_LD_WEBSITE = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Aion 2 Forge",
+    "alternateName": "Aion2Forge",
+    "url": f"{BASE}/",
+}
+
+_LD_JSON_SCRIPT_RE = re.compile(
+    r'<script\s+type=["\']application/ld\+json["\']\s*>(.*?)</script>',
+    re.I | re.S,
+)
+
+
+def script_json_ld_website():
+    """Etiqueta <script> con el WebSite exacto (compacto, sin espacios)."""
+    blob = json.dumps(JSON_LD_WEBSITE, ensure_ascii=False, separators=(",", ":"))
+    return f'<script type="application/ld+json">{blob}</script>'
+
+
+def _es_website_raiz(obj):
+    if not isinstance(obj, dict):
+        return False
+    tipo = obj.get("@type")
+    if tipo == "WebSite":
+        return True
+    return isinstance(tipo, list) and "WebSite" in tipo
+
+
+def asegurar_website_ld(html):
+    """Deja exactamente un bloque WebSite válido con el JSON canónico."""
+    if not html:
+        return html
+    script = script_json_ld_website()
+    sitios = []
+    for m in _LD_JSON_SCRIPT_RE.finditer(html):
+        try:
+            data = json.loads(m.group(1))
+        except (TypeError, ValueError, json.JSONDecodeError):
+            continue
+        if _es_website_raiz(data):
+            sitios.append((m, data))
+    if len(sitios) == 1 and sitios[0][1] == JSON_LD_WEBSITE:
+        return html
+    for m, _ in reversed(sitios):
+        ini, fin = m.start(), m.end()
+        if fin < len(html) and html[fin] == "\n":
+            fin += 1
+        elif ini > 0 and html[ini - 1] == "\n":
+            ini -= 1
+        html = html[:ini] + html[fin:]
+    if "</head>" not in html:
+        return html
+    return html.replace("</head>", script + "\n</head>", 1)
+
+
 def inyectar_head(html, *, titulo, descripcion, keywords=None, canonical=None, json_ld=None, lang=None, langs=LANGS_UI, og_type=None):
     """Sustituye title/description/keywords y añade canonical + JSON-LD para bots."""
     if not html:
@@ -372,7 +429,7 @@ def inyectar_head(html, *, titulo, descripcion, keywords=None, canonical=None, j
         )
     html = _poner_meta(html, "property", "og:site_name", "Aion 2 Forge")
     html = localizar_assets_html(html, lang if lang in LANGS_UI else "es")
-    return html
+    return asegurar_website_ld(html)
 
 
 def meta_jugador(fila, lang="es", puestos=None):
