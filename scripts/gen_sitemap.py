@@ -17,7 +17,7 @@ BASE_RENDER = "https://aion-2-forge.onrender.com"
 MARCA_DINAMICO = "<!-- dinamico: builds y noticias -->"
 CLASES = [
     "chanter", "cleric", "gladiator", "templar",
-    "assassin", "ranger", "sorcerer", "spiritmaster",
+    "assassin", "ranger", "sorcerer", "spiritmaster", "brawler",
 ]
 TOOLS = [
     ("mejora", "0.74"), ("craft", "0.73"), ("odds", "0.73"), ("drops", "0.73"),

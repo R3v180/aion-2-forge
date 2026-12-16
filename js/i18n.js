@@ -402,14 +402,14 @@ var TEXTOS = {
   "tops.sec_general_antetitulo": { es: "Ranking Global", en: "Global Leaderboard", fr: "Classement Global", de: "Globales Ranking", pt: "Ranking Global", ru: "Глобальный рейтинг", ko: "글로벌 랭킹", ja: "グローバルランキング" },
   "tops.sec_top_clases": { es: "Top 4 por clase", en: "Top 4 by class", fr: "Top 4 par classe", de: "Top 4 pro Klasse", pt: "Top 4 por classe", ru: "Топ-4 по классам", ko: "클래스별 Top 4", ja: "クラス別 Top 4" },
   "tops.sec_top_clases_sub": {
-    es: "Los 4 mejores personajes de cada una de las 8 clases.",
-    en: "The top 4 characters for each of the 8 classes.",
-    fr: "Les 4 meilleurs personnages pour chacune des 8 classes.",
-    de: "Die 4 besten Charaktere jeder der 8 Klassen.",
-    pt: "Os 4 melhores personagens de cada uma das 8 classes.",
-    ru: "4 лучших персонажа для каждого из 8 классов.",
-    ko: "8개 클래스별 상위 4명의 캐릭터.",
-    ja: "全8クラスそれぞれの上位4キャラクター。"
+    es: "Los 4 mejores personajes de cada una de las 9 clases.",
+    en: "The top 4 characters for each of the 9 classes.",
+    fr: "Les 4 meilleurs personnages pour chacune des 9 classes.",
+    de: "Die 4 besten Charaktere jeder der 9 Klassen.",
+    pt: "Os 4 melhores personagens de cada uma das 9 classes.",
+    ru: "4 лучших персонажа для каждого из 9 классов.",
+    ko: "9개 클래스별 상위 4명의 캐릭터.",
+    ja: "全9クラスそれぞれの上位4キャラクター。"
   },
   "tops.sec_clases_antetitulo": { es: "Especializaciones", en: "Specializations", fr: "Spécialisations", de: "Spezialisierungen", pt: "Especializações", ru: "Специализации", ko: "직업별 순위", ja: "クラス別ランキング" },
   "tops.login": { es: "Entra con tu cuenta para ver los tops.", en: "Sign in to view the tops.", fr: "Connectez-vous pour voir les tops.", de: "Melden Sie sich an, um die Tops zu sehen.", pt: "Inicie sessão para ver os topos.", ru: "Войдите, чтобы увидеть вершины.", ko: "상단을 볼 수 있습니다.", ja: "トップを見るためにサインインします。" },
@@ -718,7 +718,7 @@ var TEXTOS = {
   "inicio.card.clases": { es: "Clases", en: "Classes", fr: "Classees", de: "Klassen", pt: "Classes", ru: "Классы", ko: "직업", ja: "クラス" },
   "inicio.card.mascotas": { es: "Mascotas", en: "Pets", fr: "Familiers", de: "Pets", pt: "Mascotes", ru: "Питомцы", ko: "펫", ja: "ペット" },
   "inicio.card.mascotas_txt": { es: "Familias, almas y dónde farmearlas", en: "Families, souls and where to farm them", fr: "Familles, âmes et où les farmer", de: "Familien, Seelen und wo man sie farmt", pt: "Famílias, almas e onde farmá-las", ru: "Семьи, души и где их фармить", ko: "종족, 영혼, 파밍 위치", ja: "種族、魂、狩場" },
-  "inicio.card.clases_txt": { es: "Las 8 clases, skills y builds", en: "All 8 classes, skills and builds", fr: "Tous 8 Classees, Compétences et Builds", de: "Alle 8 Klassen, Fähigkeiten und Builds", pt: "Todas as 8 classes, habilidades e construções", ru: "Все 8 классов, умений и навыков", ko: "모든 8 클래스, 기술 및 빌드", ja: "全8クラス、スキル、ビルド" },
+  "inicio.card.clases_txt": { es: "Las 9 clases, skills y builds", en: "All 9 classes, skills and builds", fr: "Tous 9 Classees, Compétences et Builds", de: "Alle 9 Klassen, Fähigkeiten und Builds", pt: "Todas as 9 classes, habilidades e construções", ru: "Все 9 классов, умений и навыков", ko: "모든 9 클래스, 기술 및 빌드", ja: "全9クラス、スキル、ビルド" },
   "inicio.card.comunidad": { es: "Comunidad", en: "Community", fr: "Communauté", de: "Community", pt: "Comunidade", ru: "Сообщество", ko: "커뮤니티", ja: "コミュニティ" },
   "inicio.card.comunidad_txt": { es: "Foro y chat de la comunidad", en: "Community forum and chat", fr: "Communauté Forum et Chat", de: "Community Forum und Chat", pt: "Fórum comunitário e chat", ru: "Общественный форум и чат", ko: "커뮤니티 포럼 및 채팅", ja: "コミュニティフォーラムとチャット" },
   "inicio.card.faq": { es: "Preguntas frecuentes", en: "FAQ", fr: "Foire aux questions", de: "FAQ", pt: "Perguntas Frequentes", ru: "Частые вопросы", ko: "자주 묻는 질문", ja: "よくある質問" },
@@ -1913,7 +1913,8 @@ var CLASES_INFO = [
   { id: "sorcerer", es: "Hechicero", en: "Sorcerer", fr: "Sorcier", de: "Zauberer", pt: "Feiticeiro", ru: "Волшебник", ko: "마도성", ja: "スペルウイング", rol: { es: "DPS mágico", en: "Magic DPS", fr: "DPS magique", de: "Magie-DPS", pt: "DPS mágico", ru: "Магический DPS", ko: "마법 DPS", ja: "魔法DPS" } },
   { id: "spiritmaster", es: "Espiritualista", en: "Spiritmaster", fr: "Spiritualiste", de: "Beschwörer", pt: "Invocador", ru: "Заклинатель", ko: "정령성", ja: "スピリットウイング", rol: { es: "DPS invocador", en: "Summoner DPS", fr: "DPS invocateur", de: "Beschwörer-DPS", pt: "DPS invocador", ru: "Призыватель (DPS)", ko: "소환수 DPS", ja: "召喚DPS" } },
   { id: "cleric", es: "Clérigo", en: "Cleric", fr: "Clerc", de: "Kleriker", pt: "Clérigo", ru: "Целитель", ko: "치유성", ja: "キュアウイング", rol: { es: "Sanador", en: "Healer", fr: "Soigneur", de: "Heiler", pt: "Curandeiro", ru: "Целитель", ko: "힐러", ja: "ヒーラー" } },
-  { id: "chanter", es: "Cantor", en: "Chanter", fr: "Chanter", de: "Kantor", pt: "Cantor", ru: "Чародей", ko: "호법성", ja: "チャントウイング", rol: { es: "Apoyo / ataque", en: "Support / damage", fr: "Soutien / dégâts", de: "Unterstützung / Schaden", pt: "Suporte / dano", ru: "Поддержка / урон", ko: "서포터 / 딜러", ja: "サポート / 攻撃" } }
+  { id: "chanter", es: "Cantor", en: "Chanter", fr: "Chanter", de: "Kantor", pt: "Cantor", ru: "Чародей", ko: "호법성", ja: "チャントウイング", rol: { es: "Apoyo / ataque", en: "Support / damage", fr: "Soutien / dégâts", de: "Unterstützung / Schaden", pt: "Suporte / dano", ru: "Поддержка / урон", ko: "서포터 / 딜러", ja: "サポート / 攻撃" } },
+  { id: "brawler", es: "Luchador", en: "Brawler", fr: "Bagarreur", de: "Raufbold", pt: "Lutador", ru: "Боец", ko: "권성", ja: "ファイター", rol: { es: "DPS cuerpo a cuerpo", en: "Melee DPS", fr: "DPS mêlée", de: "Nahkampf-DPS", pt: "DPS corpo a corpo", ru: "Ближний бой (DPS)", ko: "근거리 DPS", ja: "近接DPS" } }
 ];
 
 /** Idiomas activos en el selector. Banderas SVG (Windows no pinta emoji). */
@@ -2093,8 +2094,5 @@ function traducirPagina(raiz) {
 function claseInfo(id) {
   var conocida = CLASES_INFO.filter(function (c) { return c.id === id; })[0];
   if (conocida) return conocida;
-  if (id === "brawler") {
-    return { id: "brawler", es: "Luchador", en: "Brawler", fr: "Bagarreur", de: "Faustkämpfer", pt: "Lutador", ru: "Кулачник", ko: "권투사", ja: "ナックル", rol: {} };
-  }
   return { id: id, es: id, en: id, rol: {} };
 }

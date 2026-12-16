@@ -11,7 +11,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent
 DIR = RAIZ / "data" / "equipo"
 ARMA = {"gladiator": "greatsword", "templar": "sword", "assassin": "dagger", "ranger": "bow", "sorcerer": "magicbook",
-        "spiritmaster": "orb", "cleric": "mace", "chanter": "staff"}
+        "spiritmaster": "orb", "cleric": "mace", "chanter": "staff", "brawler": "gauntlet"}
 RANURAS = {"MainHand": None, "SubHand": "guarder", "Helmet": "helmet", "Shoulder": "shoulder", "Torso": "torso", "Pants": "pants",
            "Gloves": "gloves", "Boots": "boots", "Cape": "cape", "Belt": "belt", "Necklace": "necklace", "Earring1": "earring",
            "Earring2": "earring", "Ring1": "ring", "Ring2": "ring", "Bracelet1": "bracelet", "Bracelet2": "bracelet",

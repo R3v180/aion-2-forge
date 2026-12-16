@@ -287,7 +287,7 @@ def _tarjetas(filas, lang, por_clase=False):
             '<span class="espia-sin-foto"></span>'
         )
         foto_clase = (
-            f'<img class="espia-clase" src="icons/clases/{pj["clase"]}.webp" alt="">' if pj["clase"] != "brawler" else ""
+            f'<img class="espia-clase" src="icons/clases/{pj["clase"]}.webp" alt="">'
         )
         raza = pj["raza"] if pj["raza"] in ("elyos", "asmodian") else "x"
         medalla = f" top-{posicion}" if posicion <= 3 else ""

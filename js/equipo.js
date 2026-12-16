@@ -84,7 +84,7 @@ var EQ = (function () {
     Boots: "boots", Cape: "cape", Belt: "belt", Necklace: "necklace", Amulet: "amulet", Earring1: "earring", Earring2: "earring",
     Ring1: "ring", Ring2: "ring", Bracelet1: "bracelet", Bracelet2: "bracelet", Rune1: "rune", Rune2: "rune" };
   var ARMA = { gladiator: "greatsword", templar: "sword", assassin: "dagger", ranger: "bow", sorcerer: "magicbook",
-    spiritmaster: "orb", cleric: "mace", chanter: "staff" };
+    spiritmaster: "orb", cleric: "mace", chanter: "staff", brawler: "gauntlet" };
   var GRADO = { 11: "Common", 21: "Rare", 31: "Legend", 41: "Unique", 51: "Epic", 61: "Mythic", 71: "Special" };
   var FUERA = { weaponmindamage: 1, maxweaponblock: 1, decreaseweaponblock: 1 };
   var PRIMERO = ["weaponfixingdamage", "weaponaccuracy", "critical", "armordefense", "hpmax", "mpmax"];

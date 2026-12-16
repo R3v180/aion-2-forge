@@ -13,7 +13,7 @@
     "datos.receta_de": fila("Receta:", "Recette :", "Rezept:", "Receita:", "Рецепт:", "제작법:", "レシピ:"),
     "datos.hab_de": fila("Habilidad de", "Compétence de", "Fertigkeit von", "Habilidade de", "Умение:", "스킬:", "スキル:"),
     "datos.comun": fila("Común", "Commune", "Gemeinsam", "Comum", "Общий", "공용", "共通"),
-    "datos.brawler": fila("Luchador", "Bagarreur", "Faustkämpfer", "Lutador", "Кулачник", "권투사", "ナックル")
+    "datos.brawler": fila("Luchador", "Bagarreur", "Raufbold", "Lutador", "Боец", "권성", "ファイター")
   };
 
   var RANGO = {
@@ -26,7 +26,8 @@
 
   var CLASE = {
     Gladiator: "gladiator", Templar: "templar", Assassin: "assassin", Ranger: "ranger",
-    Sorcerer: "sorcerer", Spiritmaster: "spiritmaster", Cleric: "cleric", Chanter: "chanter"
+    Sorcerer: "sorcerer", Spiritmaster: "spiritmaster", Cleric: "cleric", Chanter: "chanter",
+    Brawler: "brawler"
   };
 
   var CAT = {

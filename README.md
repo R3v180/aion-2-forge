@@ -3,7 +3,7 @@
 Comunidad **Aion 2 Forge** de AION 2 Europa (ES/EN). Fan site.
 
 - Espía Builds, tops, timers, mapa y calculadoras.
-- Builds de las 8 clases con habilidades, especializaciones y estigmas.
+- Builds de las 9 clases con habilidades, especializaciones y estigmas.
 - Barra de habilidades, macro y hasta 3 presets por build.
 - Planificador de Daevanion, guías y noticias.
 - Zona privada: crea builds y decide si son públicas o privadas.

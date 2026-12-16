@@ -80,42 +80,42 @@ def localizar_assets_html(html, lang="es"):
 CLASE_ES = {
     "gladiator": "Gladiador", "templar": "Templario", "assassin": "Asesino",
     "ranger": "Arquero", "sorcerer": "Hechicero", "spiritmaster": "Espiritualista",
-    "cleric": "Clérigo", "chanter": "Cantor",
+    "cleric": "Clérigo", "chanter": "Cantor", "brawler": "Luchador",
 }
 CLASE_EN = {
     "gladiator": "Gladiator", "templar": "Templar", "assassin": "Assassin",
     "ranger": "Ranger", "sorcerer": "Sorcerer", "spiritmaster": "Spiritmaster",
-    "cleric": "Cleric", "chanter": "Chanter",
+    "cleric": "Cleric", "chanter": "Chanter", "brawler": "Brawler",
 }
 CLASE_FR = {
     "gladiator": "Gladiateur", "templar": "Templier", "assassin": "Assassin",
     "ranger": "Ranger", "sorcerer": "Sorcier", "spiritmaster": "Spiritualiste",
-    "cleric": "Clerc", "chanter": "Chanter",
+    "cleric": "Clerc", "chanter": "Chanter", "brawler": "Bagarreur",
 }
 CLASE_DE = {
     "gladiator": "Gladiator", "templar": "Templer", "assassin": "Assassine",
     "ranger": "Jäger", "sorcerer": "Zauberer", "spiritmaster": "Beschwörer",
-    "cleric": "Kleriker", "chanter": "Kantor",
+    "cleric": "Kleriker", "chanter": "Kantor", "brawler": "Raufbold",
 }
 CLASE_PT = {
     "gladiator": "Gladiador", "templar": "Templário", "assassin": "Assassino",
     "ranger": "Arqueiro", "sorcerer": "Feiticeiro", "spiritmaster": "Invocador",
-    "cleric": "Clérigo", "chanter": "Cantor",
+    "cleric": "Clérigo", "chanter": "Cantor", "brawler": "Lutador",
 }
 CLASE_RU = {
     "gladiator": "Гладиатор", "templar": "Страж", "assassin": "Убийца",
     "ranger": "Стрелок", "sorcerer": "Волшебник", "spiritmaster": "Заклинатель",
-    "cleric": "Целитель", "chanter": "Чародей",
+    "cleric": "Целитель", "chanter": "Чародей", "brawler": "Боец",
 }
 CLASE_KO = {
     "gladiator": "검성", "templar": "수호성", "assassin": "살성",
     "ranger": "궁성", "sorcerer": "마도성", "spiritmaster": "정령성",
-    "cleric": "치유성", "chanter": "호법성",
+    "cleric": "치유성", "chanter": "호법성", "brawler": "권성",
 }
 CLASE_JA = {
     "gladiator": "ソードウイング", "templar": "シールドウイング", "assassin": "シャドウウイング",
     "ranger": "ボウウイング", "sorcerer": "スペルウイング", "spiritmaster": "スピリットウイング",
-    "cleric": "キュアウイング", "chanter": "チャントウイング",
+    "cleric": "キュアウイング", "chanter": "チャントウイング", "brawler": "ファイター",
 }
 
 CLASES_MAP = {

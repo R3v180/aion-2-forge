@@ -1267,7 +1267,7 @@ def api_tops():
 
     por_clase = None
     if not clase:
-        # Top 4 por cada una de las 8 clases respetando región, ámbito y orden
+        # Top 4 por cada una de las 9 clases respetando región, ámbito y orden
         sql_clases = (
             "SELECT * FROM ("
             "  SELECT character_id, server_id, region, nombre, servidor, clase, raza, nivel, poder, nivel_objeto, imagen, actualizado, "

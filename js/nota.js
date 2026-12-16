@@ -23,7 +23,7 @@
   var adicionales = {};
   var catalogos = {};
   var ARMAS = { gladiator: "greatsword", templar: "sword", assassin: "dagger", ranger: "bow",
-    sorcerer: "magicbook", spiritmaster: "orb", cleric: "mace", chanter: "staff" };
+    sorcerer: "magicbook", spiritmaster: "orb", cleric: "mace", chanter: "staff", brawler: "gauntlet" };
   var TEXTOS_TARJETA = {
     es: ["Tus atributos", "Atributos recomendados", "Uso entre los tops", "Comparar", "Ver mi pieza", "Buscar primero", "No hay referencia para este hueco."],
     en: ["Your current lines","Target lines for your class","Usage among top players","Compare","View my item","Look for first","No reference for this slot."],

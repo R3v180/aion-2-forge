@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://aion-2-forge.onrender.com/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq><priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/?lang=en"/>
@@ -17,7 +17,7 @@
   </url>
   <url>
     <loc>https://aion-2-forge.onrender.com/espia.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq><priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/espia.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/espia.html?lang=en"/>
@@ -31,7 +31,7 @@
   </url>
   <url>
     <loc>https://aion-2-forge.onrender.com/espia.html?region=kr</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq><priority>0.88</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/espia.html?region=kr"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/espia.html?region=kr&amp;lang=en"/>
@@ -39,7 +39,7 @@
   </url>
   <url>
     <loc>https://aion-2-forge.onrender.com/espia.html?region=tw</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq><priority>0.88</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/espia.html?region=tw"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/espia.html?region=tw&amp;lang=en"/>
@@ -47,7 +47,7 @@
   </url>
   <url>
     <loc>https://aion-2-forge.onrender.com/tops.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq><priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/tops.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/tops.html?lang=en"/>
@@ -61,7 +61,7 @@
   </url>
   <url>
     <loc>https://aion-2-forge.onrender.com/tops-corea.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq><priority>0.84</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/tops-corea.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/tops-corea.html?lang=en"/>
@@ -69,7 +69,7 @@
   </url>
   <url>
     <loc>https://aion-2-forge.onrender.com/tops-taiwan.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq><priority>0.84</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/tops-taiwan.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/tops-taiwan.html?lang=en"/>
@@ -77,7 +77,7 @@
   </url>
   <url>
     <loc>https://aion-2-forge.onrender.com/clases.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq><priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/clases.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/clases.html?lang=en"/>
@@ -202,8 +202,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aion-2-forge.onrender.com/clase.html?c=spiritmaster"/>
   </url>
   <url>
+    <loc>https://aion-2-forge.onrender.com/clase.html?c=brawler</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq><priority>0.79</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/clase.html?c=brawler"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/clase.html?c=brawler&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aion-2-forge.onrender.com/clase.html?c=brawler&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aion-2-forge.onrender.com/clase.html?c=brawler&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aion-2-forge.onrender.com/clase.html?c=brawler&amp;lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aion-2-forge.onrender.com/clase.html?c=brawler&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aion-2-forge.onrender.com/clase.html?c=brawler&amp;lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aion-2-forge.onrender.com/clase.html?c=brawler&amp;lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aion-2-forge.onrender.com/clase.html?c=brawler"/>
+  </url>
+  <url>
     <loc>https://aion-2-forge.onrender.com/herramientas.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq><priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/herramientas.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/herramientas.html?lang=en"/>
@@ -217,7 +231,7 @@
   </url>
   <url>
     <loc>https://aion-2-forge.onrender.com/herramienta.html?t=mejora</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq><priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/herramienta.html?t=mejora"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/herramienta.html?t=mejora&amp;lang=en"/>
@@ -231,7 +245,7 @@
   </url>
   <url>
     <loc>https://aion-2-forge.onrender.com/herramienta.html?t=craft</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq><priority>0.73</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/herramienta.html?t=craft"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/herramienta.html?t=craft&amp;lang=en"/>
@@ -245,7 +259,7 @@
   </url>
   <url>
     <loc>https://aion-2-forge.onrender.com/herramienta.html?t=odds</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq><priority>0.73</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/herramienta.html?t=odds"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/herramienta.html?t=odds&amp;lang=en"/>
@@ -259,7 +273,7 @@
   </url>
   <url>
     <loc>https://aion-2-forge.onrender.com/herramienta.html?t=drops</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq><priority>0.73</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/herramienta.html?t=drops"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/herramienta.html?t=drops&amp;lang=en"/>
@@ -273,7 +287,7 @@
   </url>
   <url>
     <loc>https://aion-2-forge.onrender.com/herramienta.html?t=potential</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq><priority>0.73</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/herramienta.html?t=potential"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/herramienta.html?t=potential&amp;lang=en"/>
@@ -287,7 +301,7 @@
   </url>
   <url>
     <loc>https://aion-2-forge.onrender.com/herramienta.html?t=stats</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq><priority>0.73</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/herramienta.html?t=stats"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/herramienta.html?t=stats&amp;lang=en"/>
@@ -301,7 +315,7 @@
   </url>
   <url>
     <loc>https://aion-2-forge.onrender.com/herramienta.html?t=pantheon</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq><priority>0.73</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/herramienta.html?t=pantheon"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/herramienta.html?t=pantheon&amp;lang=en"/>
@@ -315,7 +329,7 @@
   </url>
   <url>
     <loc>https://aion-2-forge.onrender.com/herramienta.html?t=arcana</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq><priority>0.73</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/herramienta.html?t=arcana"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/herramienta.html?t=arcana&amp;lang=en"/>
@@ -329,7 +343,7 @@
   </url>
   <url>
     <loc>https://aion-2-forge.onrender.com/timers.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq><priority>0.77</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/timers.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/timers.html?lang=en"/>
@@ -343,7 +357,7 @@
   </url>
   <url>
     <loc>https://aion-2-forge.onrender.com/mapa.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq><priority>0.76</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/mapa.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/mapa.html?lang=en"/>
@@ -357,7 +371,7 @@
   </url>
   <url>
     <loc>https://aion-2-forge.onrender.com/datos.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq><priority>0.76</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/datos.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/datos.html?lang=en"/>
@@ -371,7 +385,7 @@
   </url>
   <url>
     <loc>https://aion-2-forge.onrender.com/campo.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq><priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/campo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/campo.html?lang=en"/>
@@ -385,7 +399,7 @@
   </url>
   <url>
     <loc>https://aion-2-forge.onrender.com/nota.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq><priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/nota.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/nota.html?lang=en"/>
@@ -399,7 +413,7 @@
   </url>
   <url>
     <loc>https://aion-2-forge.onrender.com/builds.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq><priority>0.72</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/builds.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/builds.html?lang=en"/>
@@ -413,7 +427,7 @@
   </url>
   <url>
     <loc>https://aion-2-forge.onrender.com/noticias.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq><priority>0.68</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/noticias.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/noticias.html?lang=en"/>
@@ -455,7 +469,7 @@
   </url>
   <url>
     <loc>https://aion-2-forge.onrender.com/foro.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq><priority>0.45</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/foro.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/foro.html?lang=en"/>
@@ -895,8 +909,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aion-2-forge.onrender.com/referencia.html?c=spiritmaster"/>
   </url>
   <url>
+    <loc>https://aion-2-forge.onrender.com/referencia.html?c=brawler</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq><priority>0.40</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/referencia.html?c=brawler"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aion-2-forge.onrender.com/referencia.html?c=brawler"/>
+  </url>
+  <url>
     <loc>https://aion-2-forge.onrender.com/legal.html?s=aviso</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>yearly</changefreq><priority>0.30</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/legal.html?s=aviso"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/legal.html?s=aviso&amp;lang=en"/>
@@ -910,7 +931,7 @@
   </url>
   <url>
     <loc>https://aion-2-forge.onrender.com/legal.html?s=privacidad</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>yearly</changefreq><priority>0.30</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/legal.html?s=privacidad"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/legal.html?s=privacidad&amp;lang=en"/>
@@ -924,7 +945,7 @@
   </url>
   <url>
     <loc>https://aion-2-forge.onrender.com/legal.html?s=cookies</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>yearly</changefreq><priority>0.30</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://aion-2-forge.onrender.com/legal.html?s=cookies"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aion-2-forge.onrender.com/legal.html?s=cookies&amp;lang=en"/>

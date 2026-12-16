@@ -13,9 +13,9 @@ RAIZ = Path(__file__).resolve().parent.parent
 FUENTES = RAIZ / "scripts" / "fuentes" / "questlog"
 API = "https://questlog.gg/aion-2/api/trpc/"
 CDN = "https://cdn.questlog.gg/aion-2"
-# questlog llama "elementalist" al Espiritualista; "fighter" es el Brawler, aún sin habilidades
+# questlog llama "elementalist" al Espiritualista; "fighter" es el Brawler
 CLASES = {"gladiator": "gladiator", "templar": "templar", "assassin": "assassin", "ranger": "ranger", "sorcerer": "sorcerer",
-          "elementalist": "spiritmaster", "cleric": "cleric", "chanter": "chanter"}
+          "elementalist": "spiritmaster", "cleric": "cleric", "chanter": "chanter", "fighter": "brawler"}
 REFRESCAR = "--refrescar" in sys.argv
 
 

@@ -24,6 +24,7 @@ CLASE_NC = {
     "elementalist": "spiritmaster", "spiritmaster": "spiritmaster", "espiritualista": "spiritmaster",
     "cleric": "cleric", "clérigo": "cleric", "clerigo": "cleric",
     "chanter": "chanter", "cantor": "chanter", "conjurador": "chanter",
+    "brawler": "brawler", "luchador": "brawler", "fighter": "brawler",
 }
 # pcId de NC: cada clase tiene IDs distintos por facción (y a veces variantes).
 PCID_NC = {
@@ -42,6 +43,7 @@ CLASE_PCIDS = {
     "ranger": (13, 14, 15, 16), "assassin": (17, 18, 19, 20),
     "spiritmaster": (21, 22, 23, 24), "sorcerer": (25, 26, 27, 28),
     "cleric": (29, 30, 31, 32), "chanter": (33, 34, 35, 36),
+    "brawler": (45, 46, 47, 48),
 }
 RAZA_NC = {1: "elyos", 2: "asmodian"}
 RAZA_ID = {"elyos": 1, "asmodian": 2}
@@ -716,7 +718,7 @@ def leer(character_id, server_id, forzar=False, region=None):
             clase = PCID_NC.get(int(perfil.get("pcId") or 0), "")
         except (TypeError, ValueError):
             clase = ""
-    if clase not in reglas.CLASES and clase != "brawler":
+    if clase not in reglas.CLASES:
         raise JuegoError("clase_no_soportada")
     habilidades = {}
     for s in ((eq.get("skill") or {}).get("skillList") or [])[:80]:

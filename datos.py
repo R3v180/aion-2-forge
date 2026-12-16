@@ -624,7 +624,7 @@ _CLASES_TXT = {
     "Cleric": ("Clérigo", "Clerc", "Kleriker", "Clérigo", "Целитель", "치유성", "キュアウイング", "Cleric"),
     "Chanter": ("Cantor", "Chanter", "Kantor", "Cantor", "Чародей", "호법성", "チャントウイング", "Chanter"),
     "Shared": ("Común", "Commune", "Gemeinsam", "Comum", "Общий", "공용", "共通", "Shared"),
-    "Brawler": ("Luchador", "Bagarreur", "Faustkämpfer", "Lutador", "Кулачник", "권투사", "ナックル", "Brawler"),
+    "Brawler": ("Luchador", "Bagarreur", "Raufbold", "Lutador", "Боец", "권성", "ファイター", "Brawler"),
 }
 _HAB = ("habilidades", "compétences", "Fertigkeiten", "habilidades", "умений", "스킬", "スキル", "skills")
 _IDX_EN = None

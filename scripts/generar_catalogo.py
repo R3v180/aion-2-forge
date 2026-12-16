@@ -39,6 +39,8 @@ CLASES = {
     "spiritmaster": "elementalist",
     "cleric": "cleric",
     "chanter": "chanter",
+    # Questlog llama "fighter" al Brawler; aún sin skills en skillBuilder (catálogo hecho a mano).
+    "brawler": "fighter",
 }
 EXPCARRY = {c: f"https://expcarry.com/aion-2-{c}-guide" for c in CLASES}
 TIPOS = {"active": "activa", "stigma": "estigma", "passive": "pasiva"}

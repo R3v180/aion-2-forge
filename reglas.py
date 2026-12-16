@@ -5,7 +5,7 @@ from functools import lru_cache
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
-CLASES = ["gladiator", "templar", "assassin", "ranger", "sorcerer", "spiritmaster", "cleric", "chanter"]
+CLASES = ["gladiator", "templar", "assassin", "ranger", "sorcerer", "spiritmaster", "cleric", "chanter", "brawler"]
 MODOS = ["pve", "pvp", "farm", "otro"]
 NIVEL_MAX = 20
 NIVEL_MAX_HABILIDAD = 10

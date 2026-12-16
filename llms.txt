@@ -11,6 +11,8 @@
 - [Timers de jefes](https://aion-2-forge.onrender.com/timers.html)
 - [Herramientas](https://aion-2-forge.onrender.com/herramientas.html)
 - [Clases de AION 2](https://aion-2-forge.onrender.com/clases.html)
+- [Luchador / Brawler](https://aion-2-forge.onrender.com/clase.html?c=brawler)
+- [Referencia Luchador](https://aion-2-forge.onrender.com/referencia.html?c=brawler)
 - [Guias de juego](https://aion-2-forge.onrender.com/guias.html)
 - [Noticias](https://aion-2-forge.onrender.com/noticias.html)
 - [Foro comunidad](https://aion-2-forge.onrender.com/foro.html)

@@ -1,0 +1,226 @@
+{
+ "clase": "brawler",
+ "nombre": "Luchador",
+ "resumen": "**PROVISIONAL Global (16/12/2026).** DPS cuerpo a cuerpo con guanteletes. Genera Furia con **Aluvión**, entra en **Frenesí** y descarga **Puño explosivo** / **Golpe ascendente** (instantáneos a carga máxima durante Frenesí). **Golpe encadenado** ya no exige crítico en Global; **Ataque circular** baja 1 s el enfriamiento de Golpe encadenado. **Ráfaga de Tifón** solo con Tambaleo. No hay builds top Global aún; no copies macros KR post-11/11 (투기 / espíritu marcial no está en Global).",
+ "pros": [
+  "Ventana de Frenesí con cargas instantáneas de Puño explosivo y Golpe ascendente.",
+  "Guanteletes: combate cuerpo a cuerpo con movilidad (Golpe de Vendaval, Embestida con el hombro).",
+  "Control de grupos con Golpe de superficie y Patada barredora."
+ ],
+ "contras": [
+  "Depende de Furia y de ventanas de Frenesí bien alineadas.",
+  "Sin 투기 (KR desde 11/11): no copies builds/macros coreanas posteriores sin adaptar.",
+  "Referencia aún provisional: faltan tops Global y descripciones ES oficiales de habilidades."
+ ],
+ "presets": [
+  {
+   "nombre_en": "Easy macro (charges in macro)",
+   "nombre": "Macro FÁCIL (cargas en macro)",
+   "uso": "Aprendizaje: Puño explosivo y Golpe ascendente van en la macro."
+  },
+  {
+   "nombre_en": "Pro macro (charges by hand)",
+   "nombre": "Macro PRO (cargas a mano)",
+   "uso": "Dentro de Frenesí lanzas a mano Puño explosivo y luego Golpe ascendente."
+  }
+ ],
+ "tecla_macro": "Clic der. (Ajustes → Configuración de teclas → General → Macro). Clic izq. = Aluvión. Nunca Q/E.",
+ "macros_por_preset": [],
+ "secciones": {
+  "equipo": [
+   {
+    "titulo": "Arma",
+    "tipo": "aviso",
+    "texto": "Arma = **guanteletes** (NCSOFT: Fist / Guanteletes). En `data/equipo/` aún no hay `gauntlet.json` (pendiente generar desde catálogo). Prioriza ataque del arma, velocidad de combate y amplificación de daño."
+   },
+   {
+    "tipo": "aviso",
+    "texto": "Fuente de progresión: guía personal + Gamers Together / nerfplz Global. Marca provisional."
+   }
+  ],
+  "habilidades": [
+   {
+    "titulo": "Activas (nombres oficiales NCSOFT)",
+    "tipo": "tabla",
+    "columnas": [
+     "Orden",
+     "Habilidad",
+     "Uso Global"
+    ],
+    "filas": [
+     [
+      "1",
+      "Frenesí",
+      "Ventana fuerte con Furia alta"
+     ],
+     [
+      "2",
+      "Puño explosivo",
+      "Durante Frenesí sale instantáneo a carga máx."
+     ],
+     [
+      "3",
+      "Ataque circular",
+      "Relleno; −1 s CD de Golpe encadenado"
+     ],
+     [
+      "4",
+      "Golpe encadenado",
+      "Sin exigir crítico en Global"
+     ],
+     [
+      "5",
+      "Aluvión",
+      "Ataque básico / generar Furia (clic izq.)"
+     ],
+     [
+      "6",
+      "Golpe ascendente",
+      "Tras Puño explosivo en Frenesí"
+     ],
+     [
+      "7",
+      "Eliminación de impacto",
+      "Desde nivel 16"
+     ],
+     [
+      "8",
+      "Golpe de superficie",
+      "Control / grupos"
+     ],
+     [
+      "9",
+      "Ráfaga de Tifón",
+      "Solo con Tambaleo"
+     ],
+     [
+      "10",
+      "Patada barredora",
+      "Tras bloqueo"
+     ],
+     [
+      "11",
+      "Golpe de Vendaval",
+      "Entrada / recolocar (a mano)"
+     ],
+     [
+      "12",
+      "Embestida con el hombro",
+      "Cierre de distancia"
+     ]
+    ]
+   },
+   {
+    "tipo": "aviso",
+    "texto": "Descripciones detalladas y especializaciones: pendiente de catálogo oficial ES (hoy solo nombres + EN de cliente parcial)."
+   }
+  ],
+  "estigmas": [
+   {
+    "titulo": "Estigmas (nombres oficiales)",
+    "tipo": "tabla",
+    "columnas": [
+     "Prioridad guía",
+     "Estigma",
+     "Notas"
+    ],
+    "filas": [
+     [
+      "1",
+      "Furia",
+      "Antes de ventana fuerte"
+     ],
+     [
+      "2",
+      "Clon",
+      "Con daño de Frenesí"
+     ],
+     [
+      "3",
+      "Pulverización",
+      "Jefes y grupos"
+     ],
+     [
+      "4",
+      "Bloqueo concentrado",
+      "Supervivencia"
+     ],
+     [
+      "5",
+      "Corte impetuoso",
+      "Entrada / tambaleo"
+     ],
+     [
+      "—",
+      "Corte sanguíneo",
+      "Solo / absorción"
+     ],
+     [
+      "—",
+      "Descarga de energía",
+      "Pendiente confirmar nombre ES en cliente (API rara)"
+     ],
+     [
+      "—",
+      "Imparable / Paso súbito / Terremoto / Fuerza máxima / Golpe de asalto / Invocación de Área",
+      "Según contenido"
+     ]
+    ]
+   }
+  ],
+  "daevanion": [
+   {
+    "tipo": "aviso",
+    "texto": "Tableros Nezekan/Zikel/Vaizel/Triniel/Ariel/Azphel desde Questlog (categoría fighter). Marchután está en la guía personal (visor local); no figura en el planificador web de las otras clases."
+   }
+  ],
+  "rotacion": [
+   {
+    "id": "formato",
+    "tipo": "aviso",
+    "texto": "Columnas **6, 7 y 8**. Hasta 4 habilidades de **abajo hacia arriba** (1 = abajo = más prioridad). Secuencia **6 → 7 → 8**, **10 ms** entre pasos, máx. 20 pasos. **Clic der.** = macro; **clic izq.** = Aluvión. Nunca Q/E."
+   },
+   {
+    "id": "macro-facil",
+    "titulo": "MACRO FÁCIL (cargas en macro)",
+    "tipo": "lista",
+    "items": [
+     "Columna 6 (abajo→arriba): 1. Puño explosivo · 2. Golpe ascendente · 3. Ataque circular",
+     "Columna 7: 1. Golpe encadenado · 2. Patada barredora · 3. Embestida con el hombro",
+     "Columna 8: 1. Golpe de superficie",
+     "Secuencia 6→7→8, 10 ms. Der: macro. Izq: Aluvión.",
+     "A mano: Frenesí (Furia alta), Golpe de Vendaval (lanzarte/recolocar), Ráfaga de Tifón (Tambaleo), Eliminación de impacto (desde 16)."
+    ]
+   },
+   {
+    "id": "macro-pro",
+    "titulo": "MACRO PRO (cargas a mano)",
+    "tipo": "lista",
+    "items": [
+     "Columna 6: 1. Ataque circular",
+     "Columna 7: 1. Golpe encadenado · 2. Patada barredora",
+     "Columna 8: 1. Golpe de superficie · 2. Embestida con el hombro",
+     "Secuencia 6→7→8, 10 ms. Der: macro. Izq: Aluvión.",
+     "A mano: Frenesí (Furia alta); dentro del Frenesí, Puño explosivo listo y justo después Golpe ascendente; Golpe de Vendaval; Ráfaga de Tifón (Tambaleo); Eliminación de impacto (desde 16).",
+     "Golpe de Vendaval y habilidades que desplazan van a mano."
+    ]
+   },
+   {
+    "tipo": "aviso",
+    "texto": "KR desde 11/11 usa 투기 tras bloqueo: **no existe en Global**. No copies esas macros."
+   }
+  ],
+  "coleccionables": [
+   {
+    "tipo": "aviso",
+    "texto": "Pendiente: líneas de arcanas/afinación confirmadas en Global para Luchador."
+   }
+  ],
+  "mascotas": [
+   {
+    "tipo": "aviso",
+    "texto": "Orientación PvE: Ataque, Ataque JcE, Crítico, Precisión. Confirmar en cliente."
+   }
+  ]
+ }
+}
