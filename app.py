@@ -406,6 +406,7 @@ def build_publica(fila, con_datos=True, mi_voto=None):
             "poder": poder,
             "nivel_objeto": ilvl,
             "servidor": (meta.get("servidor") or "").strip() or None,
+            "region": (meta.get("region") or "").strip() or None,
         }
         # Nombre limpio para UI (sin «Top #1 · …»)
         b["nombre"] = b["top"]["nombre"]
@@ -796,6 +797,7 @@ def api_build(bid):
             "rank": top.get("rank"), "character_id": top.get("character_id"),
             "server_id": top.get("server_id"), "poder": top.get("poder"),
             "nombre": top.get("nombre"), "servidor": top.get("servidor"),
+            "region": (top.get("region") or "").strip() or None,
             "semana": top.get("semana"), "vigente": bool(top.get("vigente")),
         }
         b["modo"] = None  # no inventar JcE/JcJ en tops
@@ -1201,6 +1203,24 @@ def api_juego_vista():
     })
 
 
+def _tarjeta_ranking(f, puesto, region_defecto):
+    return {
+        "puesto": puesto,
+        "character_id": f["character_id"],
+        "server_id": f["server_id"],
+        "region": f.get("region") or region_defecto,
+        "nombre": f["nombre"],
+        "servidor": f["servidor"],
+        "clase": f["clase"],
+        "raza": f["raza"],
+        "nivel": f["nivel"],
+        "poder": f["poder"],
+        "nivel_objeto": f["nivel_objeto"],
+        "imagen": f.get("imagen") or "",
+        "actualizado": iso(f["actualizado"]) if f.get("actualizado") else None,
+    }
+
+
 @app.get("/api/tops")
 def api_tops():
     """Ranking comunitario de carnets avistados en Espía (no es el top oficial de NC)."""
@@ -1259,23 +1279,7 @@ def api_tops():
         "SELECT count(*) AS n FROM ranking_pj WHERE " + " AND ".join(where),
         tuple(params[:-1]),
     )
-    lista = []
-    for i, f in enumerate(filas or [], 1):
-        lista.append({
-            "puesto": i,
-            "character_id": f["character_id"],
-            "server_id": f["server_id"],
-            "region": f.get("region") or region,
-            "nombre": f["nombre"],
-            "servidor": f["servidor"],
-            "clase": f["clase"],
-            "raza": f["raza"],
-            "nivel": f["nivel"],
-            "poder": f["poder"],
-            "nivel_objeto": f["nivel_objeto"],
-            "imagen": f["imagen"],
-            "actualizado": iso(f["actualizado"]),
-        })
+    lista = [_tarjeta_ranking(f, i, region) for i, f in enumerate(filas or [], 1)]
 
     por_clase = None
     if not clase:
@@ -1292,27 +1296,31 @@ def api_tops():
         for f in filas_clases:
             cl = f.get("clase")
             if cl in por_clase:
-                por_clase[cl].append({
-                    "puesto": f["puesto_clase"],
-                    "character_id": f["character_id"],
-                    "server_id": f["server_id"],
-                    "region": f.get("region") or region,
-                    "nombre": f["nombre"],
-                    "servidor": f["servidor"],
-                    "clase": cl,
-                    "raza": f["raza"],
-                    "nivel": f["nivel"],
-                    "poder": f["poder"],
-                    "nivel_objeto": f["nivel_objeto"],
-                    "imagen": f["imagen"],
-                    "actualizado": iso(f["actualizado"]),
-                })
+                por_clase[cl].append(_tarjeta_ranking(f, f["puesto_clase"], region))
+
+    # Luchador: Global no tiene ranking de nivel alto. Se añaden Corea y Taiwán
+    # (shugo.gg, ficha confirmada en NC), sin mezclarlos con el top general.
+    lista_krtw = []
+    brawler_krtw = False
+    if ambito != "server" and (clase == "brawler" or not clase):
+        referencia = lista if clase == "brawler" else (por_clase or {}).get("brawler") or []
+        if tops_builds.global_sin_luchador_alto(referencia):
+            bruto = tops_builds.tops_brawler_fuera_de_global(12 if clase == "brawler" else 4)
+            if ambito in ("elyos", "asmodian"):
+                bruto = [f for f in bruto if f.get("raza") == ambito]
+            lista_krtw = [_tarjeta_ranking(f, i, f.get("region") or "kr") for i, f in enumerate(bruto, 1)]
+            brawler_krtw = bool(lista_krtw)
+            if brawler_krtw and por_clase is not None:
+                por_clase["brawler"] = lista_krtw[:4]
 
     return jsonify({
         "lista": lista,
+        "lista_krtw": lista_krtw if clase == "brawler" else [],
+        "brawler_krtw": brawler_krtw,
         "general": lista[:10] if not clase else [],
         "por_clase": por_clase,
         "total": int((total_n or {}).get("n") or 0),
+        "total_krtw": len(lista_krtw) if clase == "brawler" else 0,
         "region": region,
         "ambito": ambito,
         "orden": orden,

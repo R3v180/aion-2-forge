@@ -77,8 +77,8 @@ def _marcar(extra=None):
 
 def _tops_clase(clase):
     # KR/TW tienen su página (shugo.gg) y un poder que no es comparable.
-    # Si entran aquí, juego.leer sin región falla y vacía el hueco del global.
-    return db.todos(
+    # Si entran en el top general, juego.leer sin región falla y vacía el hueco.
+    filas = db.todos(
         """SELECT character_id, server_id, region, nombre, servidor, clase, raza, nivel, poder, nivel_objeto
            FROM ranking_pj
            WHERE clase = %s AND region = ANY(%s) AND COALESCE(poder, 0) > 0
@@ -86,6 +86,49 @@ def _tops_clase(clase):
            LIMIT %s""",
         (clase, list(juego.REGIONES), TOP_N + 6),
     ) or []
+    if clase != "brawler" or not global_sin_luchador_alto(filas):
+        return filas
+    # Global no tiene ranking público de Luchador de nivel alto. Los huecos
+    # de esa clase salen de Corea/Taiwán (shugo.gg, ficha confirmada en NC).
+    fuera = tops_brawler_fuera_de_global(TOP_N + 6)
+    return fuera or filas
+
+
+def global_sin_luchador_alto(filas):
+    """True si en Global nadie de la lista llega al nivel de otras clases (45)."""
+    for f in filas or []:
+        try:
+            nivel = int(f.get("nivel") or 0)
+            poder = int(f.get("poder") or 0)
+        except (TypeError, ValueError):
+            continue
+        if nivel >= 45 and poder > 0:
+            return False
+    return True
+
+
+def tops_brawler_fuera_de_global(limite=12):
+    """Luchadores de nivel 50+ en Corea y Taiwán, por poder de su propia región."""
+    return db.todos(
+        """SELECT character_id, server_id, region, nombre, servidor, clase, raza, nivel, poder, nivel_objeto, imagen, actualizado
+           FROM ranking_pj
+           WHERE clase = 'brawler' AND region = ANY(%s)
+             AND COALESCE(nivel, 0) >= 50
+             AND COALESCE(poder, 0) > 0
+           ORDER BY poder DESC NULLS LAST, nivel DESC NULLS LAST, actualizado DESC
+           LIMIT %s""",
+        (list(juego.REGIONES_LOCALES), max(1, int(limite))),
+    ) or []
+
+
+def _lugar(fila):
+    region = str((fila or {}).get("region") or "")
+    servidor = str((fila or {}).get("servidor") or "")
+    if region == "kr":
+        return ("Corea · " + servidor) if servidor else "Corea"
+    if region == "tw":
+        return ("Taiwán · " + servidor) if servidor else "Taiwán"
+    return servidor or "EU"
 
 
 def _tops_general():
@@ -213,6 +256,7 @@ def _actualizar_meta_poder(build_id, fila, semana, rank, clase_slot="clase"):
         "server_id": int(fila["server_id"]),
         "nombre": fila["nombre"],
         "servidor": fila.get("servidor") or top.get("servidor") or "",
+        "region": fila.get("region") or top.get("region") or "",
         "poder": fila.get("poder"),
         "nivel_objeto": fila.get("nivel_objeto"),
     })
@@ -222,13 +266,13 @@ def _actualizar_meta_poder(build_id, fila, semana, rank, clase_slot="clase"):
     if clase_slot == "general":
         desc = (
             f"Top #{rank} General de la semana {semana} (ranking comunitario Espía). "
-            f"{fila.get('servidor') or 'EU'} · poder {poder if poder is not None else '—'} · "
+            f"{_lugar(fila)} · poder {poder if poder is not None else '—'} · "
             f"iLvl {ilvl if ilvl is not None else '—'}."
         )
     else:
         desc = (
             f"Top #{rank} semanal {semana} (ranking comunitario Espía). "
-            f"{fila.get('servidor') or 'EU'} · poder {poder if poder is not None else '—'} · "
+            f"{_lugar(fila)} · poder {poder if poder is not None else '—'} · "
             f"iLvl {ilvl if ilvl is not None else '—'}."
         )
     nombre = str(fila["nombre"] or "Top")[:80]
@@ -247,13 +291,13 @@ def _crear_live(uid, clase, rank, fila, semana, datos):
     if clase == "general":
         desc = (
             f"Top #{rank} General de la semana {semana} (ranking comunitario Espía). "
-            f"{fila.get('servidor') or 'EU'} · poder {poder if poder is not None else '—'} · "
+            f"{_lugar(fila)} · poder {poder if poder is not None else '—'} · "
             f"iLvl {ilvl if ilvl is not None else '—'}. Vota esta instantánea."
         )
     else:
         desc = (
             f"Top #{rank} semanal {semana} (ranking comunitario Espía). "
-            f"{fila.get('servidor') or 'EU'} · poder {poder if poder is not None else '—'} · "
+            f"{_lugar(fila)} · poder {poder if poder is not None else '—'} · "
             f"iLvl {ilvl if ilvl is not None else '—'}. Vota esta instantánea."
         )
     datos = dict(datos or {})
@@ -267,6 +311,7 @@ def _crear_live(uid, clase, rank, fila, semana, datos):
         "server_id": int(fila["server_id"]),
         "nombre": fila["nombre"],
         "servidor": fila.get("servidor") or "",
+        "region": fila.get("region") or "",
         "poder": poder,
         "nivel_objeto": ilvl,
     }

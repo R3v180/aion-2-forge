@@ -264,7 +264,7 @@
     if (ESCAPARATE && !B.juego) botones += '<a class="boton oro" href="' + enPrincipal("build.html?id=" + B.id) + '">' + esc(t("build.abrir_principal")) + "</a>";
     if (B.publica) botones += '<button class="boton" id="compartir">' + esc(t("build.compartir")) + "</button>";
     if (B.top && B.top.character_id) {
-      var topReg = (B.personaje && B.personaje.region) || region || "eu";
+      var topReg = (B.top && B.top.region) || (B.personaje && B.personaje.region) || region || "eu";
       botones += '<a class="boton" href="build.html?cid=' + encodeURIComponent(B.top.character_id) +
         '&server=' + encodeURIComponent(B.top.server_id) +
         '&region=' + encodeURIComponent(topReg) + '">' + esc(t("build.ver_espia")) + "</a>";

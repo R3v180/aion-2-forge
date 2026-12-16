@@ -75,6 +75,7 @@ function tarjetaBuildTop(b) {
       "</div>";
   }
   var sub = [];
+  if (top.region === "kr" || top.region === "tw") sub.push(t("region." + top.region));
   if (top.servidor) sub.push(top.servidor);
   if (semana) sub.push(semana);
   return '<a class="tarjeta-build tarjeta-top con-arte" href="build.html?id=' + b.id + '">' +
