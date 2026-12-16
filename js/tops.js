@@ -88,29 +88,6 @@ function pintarCardTop(p, puesto) {
     "</div></a>";
 }
 
-function notaBrawlerOrigen() {
-  var notas = {
-    es: "Global aún no tiene un ranking público de Luchador de nivel alto. Estos nombres son de Corea y Taiwán (shugo.gg), contrastados con la armería de NC. Su poder no es el de EU.",
-    en: "Global has no public high-level Brawler ranking yet. These names are from Korea and Taiwan (shugo.gg), checked on the NC armory. Their combat power is not EU power.",
-    fr: "Global n’a pas encore de classement public de Bagarreur de haut niveau. Ces noms viennent de Corée et de Taïwan (shugo.gg), vérifiés dans l’armurerie NC. Leur puissance n’est pas celle de l’EU.",
-    de: "Global hat noch kein öffentliches High-Level-Ranking für den Raufbold. Diese Namen stammen aus Korea und Taiwan (shugo.gg) und sind mit der NC-Rüstkammer abgeglichen. Ihre Kraft ist nicht die der EU.",
-    pt: "Global ainda não tem um ranking público de Lutador de nível alto. Estes nomes são da Coreia e de Taiwan (shugo.gg), conferidos na armaria da NC. O poder não é o da EU.",
-    ru: "В Global ещё нет публичного рейтинга Бойца высокого уровня. Эти имена из Кореи и Тайваня (shugo.gg), сверены с арсеналом NC. Их мощь не сравнима с EU.",
-    ko: "글로벌에는 아직 고레벨 권성 공개 랭킹이 없습니다. 이 이름은 한국·대만(shugo.gg)이며 NC 아머리에서 확인했습니다. 전투력은 EU와 비교하지 않습니다.",
-    ja: "グローバルにはまだ高レベルのファイター公開ランキングがありません。これらは韓国・台湾（shugo.gg）の名前で、NCのアーモリーと照合済みです。戦闘力はEUのものではありません。"
-  };
-  return notas[typeof IDIOMA !== "undefined" ? IDIOMA : "es"] || notas.es;
-}
-
-function htmlTopsKrtw(data) {
-  var extra = (data && data.lista_krtw) || [];
-  if (!extra.length) return "";
-  return '<p class="suave tops-aviso">' + esc(notaBrawlerOrigen()) + "</p>" +
-    '<div class="tops-res">' + extra.map(function (p, i) {
-      return pintarCardTop(p, i + 1);
-    }).join("") + "</div>";
-}
-
 function pintarListaTops(caja, data, claseFiltro, region, regional) {
   var lista = (data && data.lista) || [];
   if (!lista.length && (!data || !data.por_clase)) {
@@ -120,17 +97,9 @@ function pintarListaTops(caja, data, claseFiltro, region, regional) {
 
   // Si hay filtro por clase específica, pintamos la lista directa de esa clase
   if (claseFiltro || !data.por_clase) {
-    var krtw = claseFiltro === "brawler" ? htmlTopsKrtw(data) : "";
-    var local = "";
-    if (lista.length) {
-      local = '<div class="tops-res">' + lista.map(function (p) {
-        return pintarCardTop(p);
-      }).join("") + "</div>";
-      if (krtw) local = "<h2>" + esc(t("region." + region)) + "</h2>" + local;
-    } else if (!krtw) {
-      local = '<p class="suave">' + esc(t("tops.vacio")) + "</p>";
-    }
-    caja.innerHTML = krtw + local;
+    caja.innerHTML = lista.length
+      ? '<div class="tops-res">' + lista.map(function (p) { return pintarCardTop(p); }).join("") + "</div>"
+      : '<p class="suave">' + esc(t("tops.vacio")) + "</p>";
     return;
   }
 
@@ -177,7 +146,6 @@ function pintarListaTops(caja, data, claseFiltro, region, regional) {
       "<div>" +
       "<h3>" + esc(tr(c)) + "</h3>" +
       (c.rol ? '<small class="suave">' + esc(tr(c.rol) || "") + "</small>" : "") +
-      (c.id === "brawler" && data.brawler_krtw ? '<p class="suave">' + esc(notaBrawlerOrigen()) + "</p>" : "") +
       "</div>" +
       "</div>" +
       '<div class="tops-res tops-res-clase">' +
@@ -282,10 +250,9 @@ function paginaTops() {
         api("GET", "/api/tops?" + p.toString());
       consulta.then(function (data) {
         var lista = (data && data.lista) || [];
-        var nKrtw = (data.lista_krtw || []).length;
         estado.textContent = t("tops.resultado")
-          .replace("{n}", String(lista.length + nKrtw))
-          .replace("{total}", String((data.total || 0) + (data.total_krtw || nKrtw)));
+          .replace("{n}", String(lista.length))
+          .replace("{total}", String(data.total || 0));
         pintarListaTops(caja, data, clase, p.get("region"), regional);
       }).catch(function (er) {
 

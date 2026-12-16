@@ -1298,29 +1298,11 @@ def api_tops():
             if cl in por_clase:
                 por_clase[cl].append(_tarjeta_ranking(f, f["puesto_clase"], region))
 
-    # Luchador: Global no tiene ranking de nivel alto. Se añaden Corea y Taiwán
-    # (shugo.gg, ficha confirmada en NC), sin mezclarlos con el top general.
-    lista_krtw = []
-    brawler_krtw = False
-    if ambito != "server" and (clase == "brawler" or not clase):
-        referencia = lista if clase == "brawler" else (por_clase or {}).get("brawler") or []
-        if tops_builds.global_sin_luchador_alto(referencia):
-            bruto = tops_builds.tops_brawler_fuera_de_global(12 if clase == "brawler" else 4)
-            if ambito in ("elyos", "asmodian"):
-                bruto = [f for f in bruto if f.get("raza") == ambito]
-            lista_krtw = [_tarjeta_ranking(f, i, f.get("region") or "kr") for i, f in enumerate(bruto, 1)]
-            brawler_krtw = bool(lista_krtw)
-            if brawler_krtw and por_clase is not None:
-                por_clase["brawler"] = lista_krtw[:4]
-
     return jsonify({
         "lista": lista,
-        "lista_krtw": lista_krtw if clase == "brawler" else [],
-        "brawler_krtw": brawler_krtw,
         "general": lista[:10] if not clase else [],
         "por_clase": por_clase,
         "total": int((total_n or {}).get("n") or 0),
-        "total_krtw": len(lista_krtw) if clase == "brawler" else 0,
         "region": region,
         "ambito": ambito,
         "orden": orden,

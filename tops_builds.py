@@ -76,48 +76,15 @@ def _marcar(extra=None):
 
 
 def _tops_clase(clase):
-    # KR/TW tienen su página (shugo.gg) y un poder que no es comparable.
-    # Si entran en el top general, juego.leer sin región falla y vacía el hueco.
-    filas = db.todos(
+    # KR/TW tienen su pestaña (tops-corea / tops-taiwan). Su poder no se mezcla
+    # con Global: si entran aquí, el top de la clase enseña otra región.
+    return db.todos(
         """SELECT character_id, server_id, region, nombre, servidor, clase, raza, nivel, poder, nivel_objeto
            FROM ranking_pj
            WHERE clase = %s AND region = ANY(%s) AND COALESCE(poder, 0) > 0
            ORDER BY poder DESC NULLS LAST, nivel_objeto DESC NULLS LAST, actualizado DESC
            LIMIT %s""",
         (clase, list(juego.REGIONES), TOP_N + 6),
-    ) or []
-    if clase != "brawler" or not global_sin_luchador_alto(filas):
-        return filas
-    # Global no tiene ranking público de Luchador de nivel alto. Los huecos
-    # de esa clase salen de Corea/Taiwán (shugo.gg, ficha confirmada en NC).
-    fuera = tops_brawler_fuera_de_global(TOP_N + 6)
-    return fuera or filas
-
-
-def global_sin_luchador_alto(filas):
-    """True si en Global nadie de la lista llega al nivel de otras clases (45)."""
-    for f in filas or []:
-        try:
-            nivel = int(f.get("nivel") or 0)
-            poder = int(f.get("poder") or 0)
-        except (TypeError, ValueError):
-            continue
-        if nivel >= 45 and poder > 0:
-            return False
-    return True
-
-
-def tops_brawler_fuera_de_global(limite=12):
-    """Luchadores de nivel 50+ en Corea y Taiwán, por poder de su propia región."""
-    return db.todos(
-        """SELECT character_id, server_id, region, nombre, servidor, clase, raza, nivel, poder, nivel_objeto, imagen, actualizado
-           FROM ranking_pj
-           WHERE clase = 'brawler' AND region = ANY(%s)
-             AND COALESCE(nivel, 0) >= 50
-             AND COALESCE(poder, 0) > 0
-           ORDER BY poder DESC NULLS LAST, nivel DESC NULLS LAST, actualizado DESC
-           LIMIT %s""",
-        (list(juego.REGIONES_LOCALES), max(1, int(limite))),
     ) or []
 
 
