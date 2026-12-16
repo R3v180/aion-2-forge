@@ -51,12 +51,16 @@ def _hace_falta():
         return False
     _ultima["t"] = time.time()
     f = db.uno("SELECT valor, extract(epoch FROM now() - cambiado) AS s FROM ajustes WHERE clave = %s", (CLAVE,))
-    if not f or f["s"] is None or float(f["s"]) > CADA:
-        return True
     try:
-        prev = json.loads(f["valor"] or "{}")
+        prev = json.loads(f["valor"] or "{}") if f else {}
     except (TypeError, ValueError, json.JSONDecodeError):
         prev = {}
+    edad = float(f["s"]) if f and f["s"] is not None else 10**9
+    # Un fallo de NC no debe esperar un día: reintenta, sin martillar.
+    if int(prev.get("fallos") or 0) > 0 and edad > 15 * 60:
+        return True
+    if not f or f["s"] is None or edad > CADA:
+        return True
     return prev.get("semana") != semana_iso()
 
 
@@ -72,24 +76,26 @@ def _marcar(extra=None):
 
 
 def _tops_clase(clase):
+    # KR/TW tienen su página (shugo.gg) y un poder que no es comparable.
+    # Si entran aquí, juego.leer sin región falla y vacía el hueco del global.
     return db.todos(
-        """SELECT character_id, server_id, nombre, servidor, clase, raza, nivel, poder, nivel_objeto
+        """SELECT character_id, server_id, region, nombre, servidor, clase, raza, nivel, poder, nivel_objeto
            FROM ranking_pj
-           WHERE clase = %s AND COALESCE(poder, 0) > 0
+           WHERE clase = %s AND region = ANY(%s) AND COALESCE(poder, 0) > 0
            ORDER BY poder DESC NULLS LAST, nivel_objeto DESC NULLS LAST, actualizado DESC
            LIMIT %s""",
-        (clase, TOP_N + 6),
+        (clase, list(juego.REGIONES), TOP_N + 6),
     ) or []
 
 
 def _tops_general():
     return db.todos(
-        """SELECT character_id, server_id, nombre, servidor, clase, raza, nivel, poder, nivel_objeto
+        """SELECT character_id, server_id, region, nombre, servidor, clase, raza, nivel, poder, nivel_objeto
            FROM ranking_pj
-           WHERE COALESCE(poder, 0) > 0
+           WHERE region = ANY(%s) AND COALESCE(poder, 0) > 0
            ORDER BY poder DESC NULLS LAST, nivel_objeto DESC NULLS LAST, actualizado DESC
            LIMIT %s""",
-        (TOP_GENERAL_N + 6,),
+        (list(juego.REGIONES), TOP_GENERAL_N + 6),
     ) or []
 
 
@@ -290,9 +296,11 @@ def _asegurar_hueco(uid, clase, rank, fila, semana):
         _actualizar_meta_poder(actual["id"], fila, semana, rank, clase)
         _registrar_log(semana, clase, rank, fila, actual["id"], vigente=True)
         return actual["id"], False
+    # Leer antes de archivar: si NC falla, el hueco vivo se queda como está.
+    region = fila.get("region") or juego.resolver_region(None, fila.get("server_id"))
+    leido = juego.leer(fila["character_id"], fila["server_id"], region=region)
     if actual:
         _archivar_live(uid, clase, rank)
-    leido = juego.leer(fila["character_id"], fila["server_id"])
     ficha = juego.completar_ficha(leido["clase"], leido.get("ficha") or {})
     datos = juego.datos_desde_ficha(leido["clase"], ficha, leido.get("nivel"))
     if leido.get("poder") is not None:
@@ -318,19 +326,15 @@ def _vaciar_hueco(uid, clase, rank, semana):
     )
 
 
-def refrescar():
-    uid = _usuario_sistema()
-    semana = semana_iso()
+def _rellenar(uid, clase, tops, tope, semana):
+    """Ocupa huecos en orden. Si NC falla, no sigue ni borra lo que ya había."""
     ok = fallos = nuevas = 0
-
-    # 1) Top 10 General
-    tops_gen = _tops_general()
     rank = 1
-    for fila in tops_gen:
-        if rank > TOP_GENERAL_N:
+    for fila in tops:
+        if rank > tope:
             break
         try:
-            _, creada = _asegurar_hueco(uid, "general", rank, fila, semana)
+            _, creada = _asegurar_hueco(uid, clase, rank, fila, semana)
             ok += 1
             rank += 1
             if creada:
@@ -339,48 +343,51 @@ def refrescar():
         except Exception:  # noqa: BLE001
             fallos += 1
             time.sleep(PAUSA)
-    while rank <= TOP_GENERAL_N:
-        _vaciar_hueco(uid, "general", rank, semana)
-        rank += 1
+            break
+    if fallos == 0:
+        while rank <= tope:
+            _vaciar_hueco(uid, clase, rank, semana)
+            rank += 1
+    return ok, fallos, nuevas
+
+
+def refrescar():
+    uid = _usuario_sistema()
+    semana = semana_iso()
+    ok = fallos = nuevas = 0
+
+    # 1) Top 10 General (regiones globales; KR/TW tienen su propia página)
+    o, f, n = _rellenar(uid, "general", _tops_general(), TOP_GENERAL_N, semana)
+    ok += o
+    fallos += f
+    nuevas += n
 
     # 2) Top 4 por clase
     for clase in reglas.CLASES:
-        tops = _tops_clase(clase)
-        rank = 1
-        for fila in tops:
-            if rank > TOP_N:
-                break
-            try:
-                _, creada = _asegurar_hueco(uid, clase, rank, fila, semana)
-                ok += 1
-                rank += 1
-                if creada:
-                    nuevas += 1
-                    time.sleep(PAUSA)
-            except Exception:  # noqa: BLE001
-                fallos += 1
-                time.sleep(PAUSA)
-        while rank <= TOP_N:
-            _vaciar_hueco(uid, clase, rank, semana)
-            rank += 1
+        o, f, n = _rellenar(uid, clase, _tops_clase(clase), TOP_N, semana)
+        ok += o
+        fallos += f
+        nuevas += n
 
     # Limpiar cualquier live huérfano de otro usuario
     with db.pool().connection() as c:
         c.execute("DELETE FROM builds WHERE usuario_id != %s AND fuente LIKE %s", (uid, "top:live:%"))
 
-    # Cualquier live de otra semana residual → archivar
-    vivos = db.todos(
-        """SELECT id, clase, fuente, datos FROM builds
-           WHERE usuario_id = %s AND fuente LIKE %s""",
-        (uid, "top:live:%"),
-    ) or []
-    for b in vivos:
-        top = _meta_top(b["datos"])
-        if top.get("semana") and top.get("semana") != semana:
-            partes = str(b["fuente"]).split(":")
-            # top:live:clase:rank
-            if len(partes) >= 4:
-                _archivar_live(uid, partes[2], int(partes[3]))
+    # Solo archiva restos de otra semana si esta pasada terminó sin fallos.
+    # Si NC falló, se dejan los huecos vivos para no dejar la lista vacía.
+    if fallos == 0:
+        vivos = db.todos(
+            """SELECT id, clase, fuente, datos FROM builds
+               WHERE usuario_id = %s AND fuente LIKE %s""",
+            (uid, "top:live:%"),
+        ) or []
+        for b in vivos:
+            top = _meta_top(b["datos"])
+            if top.get("semana") and top.get("semana") != semana:
+                partes = str(b["fuente"]).split(":")
+                # top:live:clase:rank
+                if len(partes) >= 4:
+                    _archivar_live(uid, partes[2], int(partes[3]))
     _marcar({"ok": ok, "fallos": fallos, "nuevas": nuevas, "top_n": TOP_N, "top_gen_n": TOP_GENERAL_N, "semana": semana})
     return {"ok": ok, "fallos": fallos, "nuevas": nuevas, "semana": semana}
 

@@ -664,29 +664,41 @@ def api_borrar_cuenta(u):
 
 
 # ---------- builds ----------
-@app.get("/api/builds")
-def api_builds_publicas():
-    tops_builds.al_dia()
-    clase, modo, q = request.args.get("clase"), request.args.get("modo"), (request.args.get("q") or "").strip()
+def _builds_publicas_filas(extra, extra_params, orden, limite, clase, modo, q):
+    """Una tanda de builds públicas. El archivo semanal no puede tapar al resto."""
     sql, params = SELECT_BUILD + " WHERE b.publica", []
     if clase in reglas.CLASES:
         sql += " AND b.clase = %s"
         params.append(clase)
+    if q:
+        sql += " AND (b.nombre ILIKE %s OR u.usuario ILIKE %s)"
+        params += ["%" + q[:60] + "%"] * 2
     if modo in reglas.MODOS:
         # JcE/JcJ/… solo aplica a builds de la gente (y referencias). Los tops no tienen modo de juego.
         sql += " AND (b.fuente IS NULL OR b.fuente NOT LIKE %s) AND b.modo = %s"
         params.extend(["top:%", modo])
-    if q:
-        sql += " AND (b.nombre ILIKE %s OR u.usuario ILIKE %s)"
-        params += ["%" + q[:60] + "%"] * 2
-    # Tops de la semana → ex-tops (votos conservados) → resto por likes
-    sql += """ ORDER BY CASE
-                 WHEN b.fuente LIKE %s THEN 0
-                 WHEN b.fuente LIKE %s THEN 1
-                 ELSE 2 END,
-               likes DESC, b.actualizado DESC LIMIT 200"""
-    params.extend(["top:live:%", "top:was:%"])
-    return jsonify([build_publica(f, False) for f in db.todos(sql, params)])
+    sql += extra + orden + " LIMIT %s"
+    params.extend(extra_params)
+    params.append(limite)
+    return db.todos(sql, params)
+
+
+@app.get("/api/builds")
+def api_builds_publicas():
+    tops_builds.al_dia()
+    clase, modo, q = request.args.get("clase"), request.args.get("modo"), (request.args.get("q") or "").strip()
+    if modo in reglas.MODOS:
+        filas = _builds_publicas_filas("", [], " ORDER BY likes DESC, b.actualizado DESC", 200, clase, modo, q)
+        return jsonify([build_publica(f, False) for f in filas])
+    # Tres tandas: si se pide un único LIMIT, los ~1000 ex-tops se comen referencias y comunidad.
+    live = _builds_publicas_filas(
+        " AND b.fuente LIKE %s", ["top:live:%"], " ORDER BY b.fuente", 80, clase, modo, q)
+    comunidad = _builds_publicas_filas(
+        " AND (b.fuente IS NULL OR b.fuente NOT LIKE %s)", ["top:%"],
+        " ORDER BY likes DESC, b.actualizado DESC", 100, clase, modo, q)
+    archivo = _builds_publicas_filas(
+        " AND b.fuente LIKE %s", ["top:was:%"], " ORDER BY b.actualizado DESC", 60, clase, modo, q)
+    return jsonify([build_publica(f, False) for f in [*live, *comunidad, *archivo]])
 
 
 def resumen_build(datos):
