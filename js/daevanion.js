@@ -10,7 +10,12 @@ function valorStat(s, v) {
   return { nombre: e ? tr(e) : s, valor: (v >= 0 ? "+" : "") + txt };
 }
 var GRADOS = { 0: "inicio", 11: "comun", 21: "raro", 31: "leyenda", 41: "unico" };
-var PUNTOS_DAEV = { daevanion_crystal: "cristal", battle_crystal: "batalla", conquest_crystal: "conquista" };
+var PUNTOS_DAEV = {
+  daevanion_crystal: "cristal",
+  battle_crystal: "batalla",
+  conquest_crystal: "conquista",
+  marchutan_crystal: "marchutan"
+};
 function etiquetaPunto(k) {
   var slug = PUNTOS_DAEV[k];
   return slug ? t("dae.p_" + slug) : (k || t("dae.puntos"));
