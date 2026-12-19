@@ -731,7 +731,7 @@ def leer(character_id, server_id, forzar=False, region=None):
             "aprendida": bool(s.get("acquired")),
             "cat": CAT_NC.get(str(s.get("category") or "").lower(), "activa"),
         }
-    piezas = ((eq.get("equipment") or {}).get("equipmentList") or [])[:24]
+    piezas = (eq.get("equipment") or {}).get("equipmentList") or []
     with ThreadPoolExecutor(max_workers=6) as ex:
         detalles = list(ex.map(lambda p: _detalle_item(cid, server_id, p, region), piezas))
         nodos = []
