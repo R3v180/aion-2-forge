@@ -25,6 +25,8 @@ cache/
 
 # Herramienta y fichas personales
 /personal/
+/data/.catalogos-auto.json
+/data/.catalogos-auto.json.tmp
 /ncsoft-*.json
 /certero.html
 /remedios.html

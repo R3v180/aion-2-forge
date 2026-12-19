@@ -31,6 +31,7 @@ import seo
 import tops_builds
 import tops_regionales
 import visitas_meta
+import catalogos_auto
 
 RAIZ = db.RAIZ
 CARPETAS_PUBLICAS = {"css", "js", "data", "icons", "i18n", "img"}
@@ -201,6 +202,18 @@ def cors_preflight_visita():
     resp.headers["Access-Control-Max-Age"] = "86400"
     resp.headers.add("Vary", "Origin")
     return resp
+
+
+@app.before_request
+def refresco_semanal_catalogos():
+    # Cualquier visita de navegador a una página puede iniciar el refresco,
+    # pero la petición continúa sin esperar a las consultas externas.
+    if request.method in {"GET", "HEAD"} and "text/html" in request.headers.get("Accept", ""):
+        try:
+            catalogos_auto.iniciar_si_corresponde(RAIZ)
+        except Exception:
+            logging.exception("No se pudo programar la actualización de catálogos")
+    return None
 
 
 @app.after_request
@@ -4038,6 +4051,14 @@ def estatico(carpeta, ruta):
     if carpeta not in CARPETAS_PUBLICAS:
         abort(404)
     resp = send_from_directory(RAIZ / carpeta, ruta, max_age=604800)
+    ruta_data = ruta.replace("\\", "/")
+    catalogo_dinamico = carpeta == "data" and (
+        ruta_data == "estadisticas.json"
+        or ruta_data.startswith(("catalogo/", "daevanion/", "equipo/"))
+    )
+    if catalogo_dinamico:
+        resp.headers["Cache-Control"] = "public, max-age=0, must-revalidate"
+        return resp
     # Las URLs llevan ?v= y cambian cuando cambia el archivo.
     if request.args.get("v"):
         resp.headers["Cache-Control"] = "public, max-age=31536000, immutable"
